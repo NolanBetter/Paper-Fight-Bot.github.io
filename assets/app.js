@@ -352,11 +352,12 @@ function mountNav() {
       el("small", { textContent: (state.user && state.user.email) || "" })));
     const out = html("button", { type: "button", className: "dd-item" }, svg("out") + "<span>Sign out</span>");
     out.addEventListener("click", () => signOut(auth));
-    mePanel.replaceChildren(head,
+    // (replaceChildren writes a null out as the word "null" - so none goes in)
+    mePanel.replaceChildren(...[head,
       item("account.html", "user", "Your account"),
       isOwner() ? null : item("reports.html", "inbox", "Your reports", myN),
       item("extensions.html#mine", "upload", "Your uploads"),
-      el("div", { className: "dd-sep" }), out);
+      el("div", { className: "dd-sep" }), out].filter(Boolean));
     if (!mePanel.firstChild) return;
     paintUnread();   // in case the count arrived before the nav existed
     barChanged();
@@ -600,6 +601,49 @@ const FIELDS = ["mcname", "pluginver", "server", "what", "steps", "console", "pl
    which would need a billing account. A document can hold 1MB, so the log is
    capped well under that to leave room for everything else. */
 const LOG_CAP = 150000;
+/** Of a log too long to keep whole: this much of its start (versions, plugins, config) is kept, and the end. */
+const LOG_HEAD = 30000;
+const keepOf = text => text.length <= LOG_CAP ? text
+  : text.slice(0, LOG_HEAD) + "\n\n[... " + Math.round((text.length - LOG_CAP) / 1000) + "KB from the middle left out ...]\n\n" + text.slice(-(LOG_CAP - LOG_HEAD - 80));
+
+/**
+ * What a FightBot debug log says about the server it came from:
+ * { fb: "6.4.12", server: "Paper 26.3", plugins: ["FightBot 6.4.12", ...] or null, pluginsHidden }.
+ * Read from the first part of the log, where /fb debug on writes how the server stands.
+ */
+function readDebugLog(text) {
+  const out = { fb: "", server: "", plugins: null, pluginsHidden: false };
+  const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n").slice(0, 2500);
+  if (!lines.some(l => /^# FightBot debug log/.test(l) || /^== FightBot ==/.test(l))) return out;
+  let section = "";
+  for (const raw of lines) {
+    const l = raw.trimEnd();
+    const sec = l.match(/^== (.+?) ==$/);
+    if (sec) {
+      if (section === "Plugins" && out.plugins) break;     // read once - the end of the log repeats it
+      section = sec[1];
+      if (section === "Plugins") out.plugins = [];
+      continue;
+    }
+    if (/^Left out \(debug\.include/.test(l) && /plugins/.test(l)) out.pluginsHidden = true;
+    if (section === "FightBot" && !out.fb) {
+      const m = l.match(/^Version: ([0-9][\w.\-]*)/);
+      if (m) out.fb = m[1];
+    } else if (section === "Server" && !out.server) {
+      // "Software: Paper 26.3-262-827eeeb (MC: 26.3)" -> "Paper 26.3"
+      const m = l.match(/^Software: (\S+) (.*)$/);
+      if (m) {
+        const mc = m[2].match(/\(MC: ([^)]+)\)/);
+        out.server = (m[1] + " " + (mc ? mc[1] : m[2].split(" ")[0])).slice(0, 60);
+      }
+    } else if (section === "Plugins") {
+      const m = l.match(/^\s{2}(\(off\) )?(\S.*)$/);
+      if (m && out.plugins.length < 300) out.plugins.push((m[1] ? "(off) " : "") + m[2].slice(0, 80));
+    }
+  }
+  if (out.plugins && !out.plugins.length) out.plugins = null;
+  return out;
+}
 
 const NEEDS = {
   logs:    "a debug log",
@@ -621,9 +665,42 @@ function mountReportForm() {
     const nameEl = document.getElementById("mcname");
     if (nameEl && !nameEl.value && mc) nameEl.value = mc;
     const ver = document.getElementById("pluginver");
-    if (ver && !ver.value && typeof CONFIG !== "undefined") ver.value = CONFIG.version || "";
+    if (ver && !ver.value && typeof CONFIG !== "undefined") { ver.value = CONFIG.version || ""; ver.dataset.auto = "1"; }
   });
 
+  // 6.4.12: the debug log first - it fills in the versions and plugins
+  const filled = $("#logFilled");
+  const fillFrom = text => {
+    const got = readDebugLog(text);
+    const said = [];
+    // a field is filled if it's empty, or was filled in for you before
+    const put = (id, v) => {
+      const e = document.getElementById(id);
+      if (!e || !v) return false;
+      if (e.value && !e.dataset.auto) return false;
+      e.value = v; e.dataset.auto = "1";
+      return true;
+    };
+    if (put("pluginver", got.fb)) said.push("FightBot " + got.fb);
+    if (put("server", got.server)) said.push(got.server);
+    if (got.plugins && put("plugins", got.plugins.join("\n"))) said.push(got.plugins.length === 1 ? "1 plugin" : got.plugins.length + " plugins");
+    if (filled) {
+      filled.hidden = false;
+      filled.textContent = got.fb || got.server
+        ? (said.length ? "Filled in from the log: " + said.join(", ") + "." : "Read the log - what it says is already filled in.")
+          + (got.pluginsHidden ? " Its plugin list was left out (debug.include.plugins)." : "")
+        : "That doesn't look like a FightBot debug log, so nothing was filled in. It's still sent with your report.";
+    }
+  };
+  ["pluginver", "server", "plugins"].forEach(id => {
+    const e = document.getElementById(id);
+    if (e) e.addEventListener("input", () => { delete e.dataset.auto; });   // typed by hand: yours, left alone
+  });
+  const logBox = document.getElementById("logs");
+  if (logBox) {
+    let t = 0;
+    logBox.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => logBox.value.trim() && fillFrom(logBox.value), 400); });
+  }
   const fileInput = $("#logFile");
   if (fileInput) {
     fileInput.addEventListener("change", async () => {
@@ -631,10 +708,11 @@ function mountReportForm() {
       if (!f) return;
       try {
         const text = await f.text();
+        fillFrom(text);            // read from the whole file, before any of it is cut
         const box = document.getElementById("logs");
-        box.value = text.length > LOG_CAP ? text.slice(-LOG_CAP) : text;
+        box.value = keepOf(text);
         when(status, text.length > LOG_CAP
-          ? "Log is long, so the last " + Math.round(LOG_CAP / 1000) + "KB was kept. That is usually the useful end."
+          ? "The log is long, so its start and its last " + Math.round((LOG_CAP - LOG_HEAD) / 1000) + "KB were kept. That's where the useful parts are."
           : "Loaded " + f.name + ".");
       } catch (e) {
         when(status, "Could not read that file.", true);
@@ -656,7 +734,7 @@ function mountReportForm() {
         createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
         lastAt: serverTimestamp(), lastBy: "reporter"   // so staff see a dot
       };
-      FIELDS.forEach(f => payload[f] = val(f).slice(0, f === "logs" ? LOG_CAP : 20000));
+      FIELDS.forEach(f => payload[f] = f === "logs" ? keepOf(val(f)) : val(f).slice(0, 20000));
       const ref = await addDoc(collection(db, "reports"), payload);
       location.href = "reports.html?id=" + ref.id;
     } catch (e) {
@@ -689,9 +767,9 @@ async function loadReports() {
     }
 
     list.innerHTML = rows.map(r => `
-      <a class="rep" data-id="${r.id}" href="reports.html?id=${r.id}">
+      <a class="rep" data-id="${esc(r.id)}" href="reports.html?id=${encodeURIComponent(r.id)}">
         <span class="rep-top">
-          <span class="rep-status ${r.status || "open"}">${(r.status || "open").replace("-", " ")}</span>
+          <span class="rep-status ${statusOf(r)}">${statusOf(r).replace("-", " ")}</span>
           <span class="rep-new" style="display:none">new</span>
         </span>
         <span class="rep-what">${esc((r.what || "").slice(0, 90))}</span>
@@ -703,7 +781,12 @@ async function loadReports() {
   }
 }
 
-const esc = s => String(s || "").replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
+// Everything a reporter typed is escaped before it goes into the page: it's
+// shown to staff, and HTML in it must never run in their browser.
+const esc = s => String(s || "").replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;" }[c]));
+const lines = s => esc(s).replace(/\n/g, "<br>");
+const STATUSES = ["open", "answered", "needs-info", "in-progress", "fixed", "closed", "wont-fix"];
+const statusOf = r => STATUSES.includes(r.status) ? r.status : "open";
 
 async function loadThread(id) {
   const wrap = $("#thread");
@@ -723,23 +806,23 @@ async function loadThread(id) {
 
     wrap.innerHTML = `
       <div class="rep-head">
-        <span class="rep-status ${r.status || "open"}">${(r.status || "open").replace("-", " ")}</span>
-        <div class="rep-meta">${r.mcname || "someone"} &middot; ${r.pluginver || "?"} on ${r.server || "?"} &middot; ${stamp(r.createdAt)}</div>
+        <span class="rep-status ${statusOf(r)}">${statusOf(r).replace("-", " ")}</span>
+        <div class="rep-meta">${esc(r.mcname || "someone")} &middot; ${esc(r.pluginver || "?")} on ${esc(r.server || "?")} &middot; ${stamp(r.createdAt)}</div>
       </div>
       <h2>What went wrong</h2>
-      <p>${(r.what || "").replace(/\n/g, "<br>")}</p>
-      ${r.steps ? `<h2>Steps to reproduce</h2><p>${r.steps.replace(/\n/g, "<br>")}</p>` : ""}
+      <p>${lines(r.what)}</p>
+      ${r.steps ? `<h2>Steps to reproduce</h2><p>${lines(r.steps)}</p>` : ""}
       ${r.console ? `<h2>Console output</h2><pre>${esc(r.console)}</pre>` : ""}
       ${r.plugins ? `<h2>Plugins</h2><pre>${esc(r.plugins)}</pre>` : ""}
       ${r.logs ? `<details class="port"><summary>Debug log (${Math.round(r.logs.length / 1000)}KB)</summary>
         <div class="port-body"><pre style="max-height:420px;overflow:auto">${esc(r.logs)}</pre></div></details>` : ""}
       ${Array.isArray(r.needs) && r.needs.length ? `<div class="note gold"><b>Waiting on you.</b> Staff asked for ${
-        r.needs.map(n => NEEDS[n] || n).join(", ")}.</div>` : ""}
+        r.needs.map(n => NEEDS[n] || esc(n)).join(", ")}.</div>` : ""}
       <h2>Replies</h2>
       <div class="msgs">${msgs.length ? msgs.map(x => `
         <div class="msg ${x.isStaff ? "staff" : ""}">
-          <div class="msg-who">${x.name || "someone"}${x.isStaff ? ' <span class="badge">staff</span>' : ""} <span class="msg-when">${stamp(x.createdAt)}</span></div>
-          <div class="msg-body">${(x.body || "").replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c])).replace(/\n/g, "<br>")}</div>
+          <div class="msg-who">${esc(x.name || "someone")}${x.isStaff ? ' <span class="badge">staff</span>' : ""} <span class="msg-when">${stamp(x.createdAt)}</span></div>
+          <div class="msg-body">${lines(x.body)}</div>
         </div>`).join("") : '<p class="lede">No replies yet.</p>'}</div>`;
 
     const box = $("#replyBox");

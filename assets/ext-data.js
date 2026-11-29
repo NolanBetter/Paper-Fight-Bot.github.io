@@ -65,6 +65,7 @@ export async function getProject(id) {
 export async function getSkins(id) {
   const snap = await getDocs(query(collection(db, "projects", id, "skins"), limit(LIMITS.skins)));
   return snap.docs.map(d => Object.assign({ id: d.id }, d.data(), { at: ms(d.data().at) }))
+    .map(s => Object.assign(s, { name: String(s.name || "skin") }))      // one without a name never stops the pack loading
     .sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 }
 
@@ -195,8 +196,7 @@ export async function readSkin(file) {
     c.width = w; c.height = h;
     const g = c.getContext("2d", { willReadFrequently: true });
     g.drawImage(img, 0, 0);
-    const alpha = (x, y) => g.getImageData(x, y, 1, 1).data[3];
-    const slim = h === 64 && alpha(47, 20) === 0 && alpha(55, 20) === 0;
+    const slim = h === 64 && slimIn(g);
     const png = c.toDataURL("image/png");
     if (png.length > LIMITS.png) return { name, error: "is too detailed to store" };
     return { name, png, slim };
@@ -205,6 +205,62 @@ export async function readSkin(file) {
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+/** Files dropped, folders and all (folders are read through, one level after another). */
+export async function droppedFiles(dt) {
+  const items = [...(dt.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  if (!items.length) return [...(dt.files || [])];
+  const out = [];
+  const walk = async entry => {
+    if (out.length > LIMITS.skins) return;
+    if (entry.isFile) { out.push(await new Promise(ok => entry.file(ok, () => ok(null)))); return; }
+    if (entry.isDirectory) {
+      const reader = entry.createReader();
+      for (;;) {
+        const batch = await new Promise(ok => reader.readEntries(ok, () => ok([])));
+        if (!batch.length) break;
+        for (const e of batch) await walk(e);
+      }
+    }
+  };
+  for (const e of items) await walk(e);
+  return out.filter(Boolean);
+}
+
+/** Who to show as having shared it: "Staff" for the site's owner, else their Minecraft name. */
+export const STAFF = "Staff";
+export const sharerName = who => (who && who.owner ? STAFF : (who && who.name) || "");
+
+/**
+ * A slim (Alex-style) skin? Its arms are 3 pixels wide, not 4, so the last two
+ * columns of the right arm's back and of its underside are empty. (6.4.12:
+ * the old check looked at a pixel a slim arm uses, and called most slim skins
+ * wide - which is why they showed gaps in 3D.) g: a 2D context with the skin.
+ */
+export function slimIn(g) {
+  const empty = (x0, y0, w, h) => {
+    const d = g.getImageData(x0, y0, w, h).data;
+    for (let i = 3; i < d.length; i += 4) if (d[i] !== 0) return false;
+    return true;
+  };
+  return empty(54, 20, 2, 12) && empty(50, 16, 2, 4);
+}
+
+/** The same, from a loaded image (one canvas, reused). */
+let slimCanvas = null;
+export function slimOfImage(img) {
+  if (img.naturalWidth !== 64 || img.naturalHeight !== 64) return false;
+  if (!slimCanvas) { slimCanvas = document.createElement("canvas"); slimCanvas.width = 64; slimCanvas.height = 64; }
+  const g = slimCanvas.getContext("2d", { willReadFrequently: true });
+  g.clearRect(0, 0, 64, 64);
+  g.drawImage(img, 0, 0);
+  return slimIn(g);
+}
+
+/** The same, from a skin's PNG: true, false, or null if it couldn't be looked at. */
+export async function slimOf(png) {
+  try { return slimOfImage(await loadImage(png)); } catch (e) { return null; }
 }
 
 /** An icon from any picture: cropped square and redrawn as a small PNG. */
@@ -243,8 +299,8 @@ export async function readConfigFile(file) {
   return text;
 }
 
-/** A skin's face (with its hat layer) drawn small, for lists. */
-export function headCanvas(png, px = 48) {
+/** A skin's face (with its hat layer) drawn small, for lists. onImage(img) once it has loaded. */
+export function headCanvas(png, px = 48, onImage) {
   const c = document.createElement("canvas");
   c.width = px; c.height = px;
   c.className = "sk-head";
@@ -253,6 +309,7 @@ export function headCanvas(png, px = 48) {
   loadImage(png).then(img => {
     g.drawImage(img, 8, 8, 8, 8, 0, 0, px, px);
     g.drawImage(img, 40, 8, 8, 8, 0, 0, px, px);
+    if (onImage) onImage(img);
   }).catch(() => {});
   return c;
 }

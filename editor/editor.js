@@ -1764,6 +1764,9 @@ function skinViewer(url, { label, slim = false, flat = true, info = [] } = {}) {
   const slimSw = mcSwitch({
     checked: slim, label: "slim arms", onChange: v => model.setSlim(v)
   });
+  const deepSw = mcSwitch({
+    checked: true, label: "3D layers", onChange: v => model.setLayers3d(v)
+  });
   const spinBtn = el("button", { class: "btn sm ghost", text: "Spin it",
     onclick: () => { spinBtn.textContent = model.spin() ? "Stop spinning" : "Spin it"; } });
 
@@ -1781,6 +1784,7 @@ function skinViewer(url, { label, slim = false, flat = true, info = [] } = {}) {
     ...info.map(line => el("p", { class: "sk-tip", text: line })),
     el("h3", { class: "ed-sub", text: "Show" }),
     el("div", { class: "ed-row" }, el("span", { class: "ed-lab", text: "Second layer" }), layers),
+    el("div", { class: "ed-row" }, el("span", { class: "ed-lab", text: "3D layers" }), deepSw),
     el("div", { class: "ed-row" }, el("span", { class: "ed-lab", text: "Slim arms" }), slimSw),
     el("div", { class: "ed-row" }, spinBtn,
       el("button", { class: "btn sm ghost", text: "Face me", onclick: () => model.reset() })));
@@ -1957,6 +1961,205 @@ $("skinUpload").addEventListener("click", async () => {
     btn.disabled = false;
   }
 });
+
+// ======================================================= skin packs (6.4.12)
+/* Skin packs people shared on the website's Extensions page, read straight
+   from the site's database (anyone may read what's live - no sign in), and
+   sent to this server in batches: added to its skins, or in their place.
+   Only 64x64 PNG skins go, and the server checks each one again. */
+
+const FIRESTORE = "https://firestore.googleapis.com/v1/projects/pfbwebsite-45ce2/databases/(default)/documents";
+const PACK_BATCH = 20;
+
+const fsVal = v => v == null ? null
+  : "stringValue" in v ? v.stringValue
+  : "integerValue" in v ? Number(v.integerValue)
+  : "doubleValue" in v ? v.doubleValue
+  : "booleanValue" in v ? v.booleanValue
+  : "timestampValue" in v ? Date.parse(v.timestampValue) : null;
+const fsDoc = d => {
+  const o = { id: String(d.name || "").split("/").pop() };
+  for (const [k, v] of Object.entries(d.fields || {})) o[k] = fsVal(v);
+  return o;
+};
+
+async function livePacks() {
+  const eq = (f, v) => ({ fieldFilter: { field: { fieldPath: f }, op: "EQUAL", value: { stringValue: v } } });
+  const r = await fetch(FIRESTORE + ":runQuery", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "projects" }],
+      where: { compositeFilter: { op: "AND", filters: [eq("kind", "skins"), eq("status", "live")] } }, limit: 300 } })
+  });
+  if (!r.ok) throw new Error("The website's skin packs didn't load (" + r.status + ").");
+  return (await r.json()).filter(x => x.document).map(x => fsDoc(x.document))
+    .filter(p => p.count > 0).sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+}
+
+async function packSkins(id) {
+  const out = [];
+  let token = "";
+  do {
+    const r = await fetch(FIRESTORE + "/projects/" + encodeURIComponent(id) + "/skins?pageSize=300"
+      + (token ? "&pageToken=" + encodeURIComponent(token) : ""));
+    if (!r.ok) throw new Error("That pack's skins didn't load (" + r.status + ").");
+    const j = await r.json();
+    for (const d of j.documents || []) out.push(fsDoc(d));
+    token = j.nextPageToken || "";
+  } while (token && out.length < 2000);
+  return out.filter(s => typeof s.png === "string" && s.png.startsWith("data:image/png;base64,"))
+    .map(s => Object.assign(s, { name: String(s.name || "skin") }))
+    .sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
+}
+
+/** One more download on the website (anyone may add one to something live). */
+function countPackDownload(id) {
+  fetch(FIRESTORE.replace(/\/documents$/, "/documents:commit"), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ writes: [{ transform: {
+      document: FIRESTORE.replace("https://firestore.googleapis.com/v1/", "") + "/projects/" + id,
+      fieldTransforms: [{ fieldPath: "downloads", increment: { integerValue: "1" } }] } }] })
+  }).catch(() => {});
+}
+
+/** A skin's face from its data: URL, small. */
+function packHead(png, px = 40) {
+  const c = el("canvas", { class: "ed-packhead", width: String(px), height: String(px) });
+  const g = c.getContext("2d");
+  g.imageSmoothingEnabled = false;
+  const img = new Image();
+  img.onload = () => { g.drawImage(img, 8, 8, 8, 8, 0, 0, px, px); g.drawImage(img, 40, 8, 8, 8, 0, 0, px, px); };
+  img.src = png;
+  return c;
+}
+
+let packs = null;
+
+function openPacks() {
+  $("packCard").hidden = false;
+  $("packTitle").textContent = "Skin packs";
+  $("packCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  showPackList();
+}
+
+$("packOpen").addEventListener("click", openPacks);
+$("packBack").addEventListener("click", () => {
+  if ($("packCard").dataset.view === "one") { $("packTitle").textContent = "Skin packs"; showPackList(); }
+  else $("packCard").hidden = true;
+});
+
+async function showPackList() {
+  const body = $("packBody");
+  $("packCard").dataset.view = "list";
+  body.replaceChildren(el("div", { class: "ed-busy" }, el("span", { class: "sword", "aria-hidden": "true" }), " Loading the website's skin packs…"));
+  try {
+    if (!packs) packs = await livePacks();
+  } catch (e) {
+    body.replaceChildren(el("p", { class: "lede", text: e.message }));
+    return;
+  }
+  if (!packs.length) {
+    body.replaceChildren(el("p", { class: "lede", text: "Nobody has shared a skin pack yet." }));
+    return;
+  }
+  const find = el("input", { type: "search", class: "ed-input", placeholder: "Find a pack", "aria-label": "find a skin pack" });
+  const list = el("div", { class: "ed-packs" });
+  const draw = () => {
+    const q = find.value.trim().toLowerCase();
+    list.replaceChildren(...packs.filter(p => !q || (p.title + " " + (p.summary || "") + " " + (p.ownerName || "")).toLowerCase().includes(q))
+      .map(p => el("button", { class: "ed-pack", type: "button", onclick: () => showPack(p) },
+        p.icon && String(p.icon).startsWith("data:image/png;base64,")
+          ? el("img", { class: "ed-packicon", src: p.icon, alt: "" })
+          : el("span", { class: "ed-packicon none", "aria-hidden": "true", text: "\u{1F9CD}" }),
+        el("span", { class: "ed-packtext" },
+          el("b", { text: p.title || "A skin pack" }),
+          el("small", { text: [p.count === 1 ? "1 skin" : (p.count || 0) + " skins",
+            p.ownerName === "Staff" ? "by FightBot staff" : p.ownerName ? "by " + p.ownerName : null].filter(Boolean).join(" · ") }),
+          p.summary ? el("small", { class: "muted", text: p.summary }) : null))));
+    if (!list.firstChild) list.append(el("p", { class: "lede", text: "No pack matches that." }));
+  };
+  find.addEventListener("input", draw);
+  draw();
+  body.replaceChildren(el("div", { class: "ed-row" }, find), list);
+}
+
+async function showPack(p) {
+  const body = $("packBody");
+  $("packCard").dataset.view = "one";
+  $("packTitle").textContent = p.title || "A skin pack";
+  body.replaceChildren(el("div", { class: "ed-busy" }, el("span", { class: "sword", "aria-hidden": "true" }), " Loading its skins…"));
+  let skins;
+  try { skins = await packSkins(p.id); }
+  catch (e) { body.replaceChildren(el("p", { class: "lede", text: e.message })); return; }
+  if (!skins.length) { body.replaceChildren(el("p", { class: "lede", text: "This pack has no skins in it." })); return; }
+
+  const heads = el("div", { class: "ed-packheads" }, ...skins.slice(0, 48).map(s => {
+    const h = packHead(s.png);
+    h.title = s.name;
+    return h;
+  }), skins.length > 48 ? el("span", { class: "muted", text: "and " + (skins.length - 48) + " more" }) : null);
+  const choice = name => el("input", { type: "radio", name: "packHow", value: name });
+  const add = choice("add"), replace = choice("replace");
+  add.checked = true;
+  const go = el("button", { class: "btn sm", type: "button", disabled: readOnly,
+    text: "Add " + (skins.length === 1 ? "1 skin" : skins.length + " skins") });
+  const bar = el("div", { class: "ed-packbar", hidden: true }, el("span"));
+  const said = el("p", { class: "lede", hidden: true });
+  const old = !atLeast("6.4.12");
+  replace.addEventListener("change", () => { go.textContent = "Replace them with " + (skins.length === 1 ? "1 skin" : skins.length + " skins"); go.classList.add("danger"); });
+  add.addEventListener("change", () => { go.textContent = "Add " + (skins.length === 1 ? "1 skin" : skins.length + " skins"); go.classList.remove("danger"); });
+
+  go.addEventListener("click", async () => {
+    if (old) return toast("Adding a whole pack needs FightBot 6.4.12 or newer on the server.", true);
+    const clear = replace.checked;
+    if (clear && !confirm("Delete every skin in this server's skins folder, then add the " + skins.length + " from " + (p.title || "this pack") + "?")) return;
+    go.disabled = true;
+    bar.hidden = false; said.hidden = false;
+    const fill = bar.firstChild;
+    let added = 0, already = 0, cleared = 0, last = null;
+    const failed = [];
+    try {
+      for (let i = 0; i < skins.length; i += PACK_BATCH) {
+        const batch = skins.slice(i, i + PACK_BATCH);
+        said.textContent = "Sending skins: " + i + " of " + skins.length + "…";
+        const r = await ed.request("skins.add", {
+          skins: batch.map(s => ({ name: s.name, data: s.png.slice(s.png.indexOf(",") + 1) })),
+          clear: clear && i === 0, last: i + PACK_BATCH >= skins.length
+        }, { timeout: 120000 });
+        added += r.added || 0; already += r.already || 0; cleared += r.cleared || 0;
+        (r.failed || []).forEach(f => failed.push(f));
+        fill.style.width = Math.round(Math.min(skins.length, i + PACK_BATCH) / skins.length * 100) + "%";
+        last = r;
+      }
+      countPackDownload(p.id);
+      const parts = [(added === 1 ? "1 skin" : added + " skins") + " added from " + (p.title || "the pack") + "."];
+      if (cleared) parts.unshift("Cleared " + cleared + " old skin file" + (cleared === 1 ? "" : "s") + ".");
+      if (already) parts.push(already + " were there already.");
+      if (failed.length) parts.push(failed.length + " left out: " + failed.slice(0, 3).join("; ") + (failed.length > 3 ? "…" : "") + ".");
+      parts.push(last && last.folderMode
+        ? "They're being signed now - a few seconds each - and bots wear each one once it is."
+        : "Bots wear the skins folder only while identity.skin-source is folder (Settings: “Where skins come from”).");
+      said.textContent = parts.join(" ");
+      if (last && last.files) showSkins(last);
+      toast(added + " skins added.");
+    } catch (e) {
+      said.textContent = "Stopped: " + e.message + (added ? " (" + added + " went in before that)" : "");
+      toast(e.message, true);
+    } finally {
+      go.disabled = readOnly;
+    }
+  });
+
+  // (replaceChildren writes a null out as the word "null" - so none goes in)
+  body.replaceChildren(...[
+    el("p", { class: "lede", text: [p.summary, (skins.length === 1 ? "1 skin" : skins.length + " skins"),
+      p.ownerName === "Staff" ? "by FightBot staff" : p.ownerName ? "by " + p.ownerName : null].filter(Boolean).join(" · ") }),
+    heads,
+    el("div", { class: "ed-packhow", role: "radiogroup", "aria-label": "how to add them" },
+      el("label", { class: "ed-radio" }, add, el("span", {}, el("b", { text: "Add them" }), el("small", { text: "Keep the skins already here, and add these." }))),
+      el("label", { class: "ed-radio" }, replace, el("span", {}, el("b", { text: "Replace every skin" }), el("small", { text: "Delete the skins in the folder first, so bots wear only these." })))),
+    old ? el("p", { class: "lede small-note", text: "This server runs FightBot " + ((status && status.fightbot) || "?") + ". Adding a whole pack needs 6.4.12 or newer - it updates itself on the next restart." }) : null,
+    el("div", { class: "ed-row" }, go), bar, said].filter(Boolean));
+}
 
 // ================================================================= voice
 

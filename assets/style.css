@@ -443,6 +443,14 @@ tr:last-child td{border-bottom:0}
 .form textarea{resize:vertical}
 .form textarea.mono{font-family:var(--mono);font-size:15px}
 .form .hint{color:var(--text-2);font-size:16px;margin:26px 0 14px}
+.form .rep-log{border-radius:var(--r);padding:18px 20px;margin:0 0 6px;border:1px solid rgba(127,227,198,.28);
+  background:linear-gradient(160deg,rgba(53,201,166,.10),rgba(255,255,255,.02))}
+.form .rep-log label{margin-top:0}
+.form .rep-filled{margin:12px 0 0;color:var(--ender);font-weight:600}
+.rep-logmore{margin-top:12px}
+.rep-logmore summary{cursor:pointer;color:var(--text-2);font-size:15.5px}
+.rep-logmore summary:hover{color:#fff}
+.rep-logmore textarea{width:100%}
 .form .btn{width:100%}
 .form .status{margin:16px 0 0;font-size:16.5px}
 .form #fallback{margin-top:26px}
@@ -907,6 +915,9 @@ img.ex-icon{image-rendering:pixelated}
 .sk-box{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
 .sk-face{position:absolute;left:50%;top:50%;background-repeat:no-repeat;image-rendering:pixelated;backface-visibility:hidden}
 .sk-3d.sk-waiting .sk-model{opacity:.25}
+/* 3D layers: a face of the second layer with its walls, and the walls themselves */
+.sk-face.vox{transform-style:preserve-3d}
+.sk-wall{position:absolute;backface-visibility:visible}
 .sk-3d.sk-nope::after{content:"that image would not load";color:var(--text-2);font-size:16px}
 .sk-tip{color:var(--text-3);font-size:15px;margin:10px 0;text-align:center}
 
@@ -965,6 +976,14 @@ img.ex-icon{image-rendering:pixelated}
 .form-grid textarea.ed-input{resize:vertical;min-height:90px}
 .form-grid .sel,.form-grid .sel select{width:100%}
 .form-grid .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .lab{display:block;font-size:15.5px;color:var(--text-2);font-weight:500;margin:0 0 6px}
+.drop.drop-sm{padding:16px;margin:0;border:1.5px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
+.drop.drop-sm .drop-big{font-size:19px}
+.drop.drop-sm .hint{max-width:46ch}
+.staff-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:12.5px;font-weight:700;
+  letter-spacing:.02em;color:#1b1206;background:linear-gradient(135deg,#ffd36b,#ff9f43);box-shadow:0 0 0 1px rgba(255,200,90,.45),0 4px 12px rgba(255,160,60,.25)}
+.staff-badge::before{content:"";width:10px;height:11px;background:currentColor;
+  clip-path:polygon(50% 0,100% 18%,100% 55%,50% 100%,0 55%,0 18%)}
 .opt{color:var(--text-3);font-weight:400}
 .hint{color:var(--text-3);font-size:15px;line-height:1.5;margin:0}
 .hint.bad,.form-note.bad{color:#ff9a8c}

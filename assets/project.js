@@ -10,7 +10,7 @@ import { segmented, ago, shortNum, longDate, el, loadingLine } from "./ui.js";
 import {
   KINDS, catLabel, LIMITS, getProject, getSkins, getVersions, saveDetails, setCount, askApproval, takeDown, approve,
   countDownload, addSkins, renameSkin, deleteSkin, addVersion, deleteProject, readSkin, headCanvas, readConfigFile,
-  skinNameOf, onAuth, askSignIn
+  skinNameOf, onAuth, askSignIn, droppedFiles, sharerName, STAFF, slimOf, slimOfImage
 } from "./ext-data.js";
 import { openForm, ask } from "./ext-form.js";
 import { read, compare, asYaml, scrub, looksLikeFightBot } from "./fbconfig.js";
@@ -36,6 +36,11 @@ const headImg = name => {
   img.src = "https://mc-heads.net/avatar/" + encodeURIComponent(name) + "/26";
   return img;
 };
+/** "by Funnyfam14" with their head - or the Staff badge, for what the site's owner shared. */
+function byLine(pr, cls, px) {
+  if (pr.ownerName === STAFF) return el("p", { className: cls }, el("span", { className: "staff-badge", textContent: "Staff" }), el("span", { textContent: "by FightBot staff" }));
+  return el("p", { className: cls }, pr.ownerName ? headImg(pr.ownerName) : null, el("span", { textContent: pr.ownerName ? "by " + pr.ownerName : "by a player" }));
+}
 const iconOf = (pr, size) => pr.icon && pr.icon.startsWith("data:image/png;base64,")
   ? el("img", { className: "ex-icon", src: pr.icon, alt: "", width: size, height: size })
   : el("span", { className: "ex-icon none " + pr.kind, ariaHidden: "true", textContent: (KINDS[pr.kind] || {}).icon || "?" });
@@ -87,7 +92,7 @@ function gone(text, signIn) {
 // ── the page ────────────────────────────────────────────────────────────
 
 function draw() {
-  const k = KINDS[p.kind];
+  const k = KINDS[p.kind] || KINDS.skins;
   const body = $("pjBody");
   const parts = [];
 
@@ -118,9 +123,9 @@ function draw() {
       el("p", { className: "pj-kind", textContent: k.label.replace(/s$/, "") + " · " + catLabel(p.kind, p.category) }),
       el("h1", { textContent: p.title }),
       p.summary ? el("p", { className: "pj-sum", textContent: p.summary }) : null,
-      el("p", { className: "pj-by" }, p.ownerName ? headImg(p.ownerName) : null, el("span", { textContent: p.ownerName ? "by " + p.ownerName : "by a player" })),
+      byLine(p, "pj-by", 26),
       el("div", { className: "ex-chips" },
-        p.kind === "skins" ? el("span", { className: "chip", textContent: (p.count === 1 ? "1 skin" : p.count + " skins") }) : null,
+        p.kind === "skins" ? el("span", { className: "chip", textContent: (p.count === 1 ? "1 skin" : (p.count || 0) + " skins") }) : null,
         p.kind === "configs" && p.fb ? el("span", { className: "chip new", textContent: "FightBot " + p.fb }) : null,
         p.version ? el("span", { className: "chip", textContent: "Version " + p.version }) : null,
         el("span", { className: "chip quiet", textContent: "⬇ " + shortNum(p.downloads || 0) + " downloads" }),
@@ -161,9 +166,9 @@ function standing() {
     if (boss()) row.append(button("Put it back up", "ghost", () => moderate("live")));
     box.append(row);
   } else if (p.status === "pending") {
-    box.append(el("h2", { textContent: "Waiting for approval" }),
+    box.append(...[el("h2", { textContent: "Waiting for approval" }),
       p.reason ? el("p", { className: "why" }, el("b", { textContent: "It was taken down for: " }), p.reason) : null,
-      el("p", { textContent: mine() ? "You sent it back to be looked at. Until it's approved, only you and the site's owner can see it." : "Its owner fixed it and sent it back." }));
+      el("p", { textContent: mine() ? "You sent it back to be looked at. Until it's approved, only you and the site's owner can see it." : "Its owner fixed it and sent it back." })].filter(Boolean));
     if (boss()) box.append(el("div", { className: "row" },
       button("Approve", "", () => moderate("live")), button("Keep it down", "ghost danger-text", () => moderate("removed"))));
   }
@@ -186,9 +191,10 @@ async function moderate(to) {
 
 function editDetails() {
   openForm(p.kind, p, async f => {
-    await saveDetails(ID, f, who.name || p.ownerName);
+    const by = sharerName(who) || p.ownerName;
+    await saveDetails(ID, f, by);
     Object.assign(p, { title: f.title.trim(), summary: f.summary.trim(), about: f.about.trim(), icon: f.icon,
-      version: f.version.trim(), fb: f.fb.trim(), category: f.category, ownerName: who.name || p.ownerName, updated: Date.now() });
+      version: f.version.trim(), fb: f.fb.trim(), category: f.category, ownerName: by, updated: Date.now() });
     draw();
     toast("Saved.");
   });
@@ -215,9 +221,12 @@ function skinSection() {
   const find = el("input", { type: "search", className: "ed-input", placeholder: "Find a skin" });
   const grid = el("div", { className: "sk-grid" });
   const tiles = skins.map(s => {
+    // slim or not is worked out from the picture itself - packs shared before
+    // 6.4.12 were often marked wrong
+    const badge = el("span", { className: "sk-slim", textContent: "slim", hidden: !s.slim });
     const t = el("button", { type: "button", className: "sk-tile", title: s.name },
-      headCanvas(s.png, 56), el("span", { className: "sk-name", textContent: s.name }),
-      s.slim ? el("span", { className: "sk-slim", textContent: "slim" }) : null);
+      headCanvas(s.png, 56, img => { s.slim = slimOfImage(img); badge.hidden = !s.slim; }),
+      el("span", { className: "sk-name", textContent: s.name }), badge);
     t.addEventListener("click", () => viewSkin(s));
     t.dataset.name = s.name.toLowerCase();
     return t;
@@ -259,27 +268,6 @@ function dropZone() {
   });
   if (params.get("new") === "1" && !skins) setTimeout(() => zone.scrollIntoView({ block: "center" }), 300);
   return zone;
-}
-
-/** Files dropped, folders and all (folders are read through, one level after another). */
-async function droppedFiles(dt) {
-  const items = [...(dt.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
-  if (!items.length) return [...(dt.files || [])];
-  const out = [];
-  const walk = async entry => {
-    if (out.length > LIMITS.skins) return;
-    if (entry.isFile) { out.push(await new Promise(ok => entry.file(ok, () => ok(null)))); return; }
-    if (entry.isDirectory) {
-      const reader = entry.createReader();
-      for (;;) {
-        const batch = await new Promise(ok => reader.readEntries(ok, () => ok([])));
-        if (!batch.length) break;
-        for (const e of batch) await walk(e);
-      }
-    }
-  };
-  for (const e of items) await walk(e);
-  return out.filter(Boolean);
 }
 
 let adding = false;
@@ -330,13 +318,20 @@ function viewSkin(s) {
   const x = el("button", { type: "button", className: "x", ariaLabel: "Close", textContent: "×" });
   const arms = el("label", { className: "tick" }, el("input", { type: "checkbox", checked: !!s.slim }), el("span", { className: "tick-box", ariaHidden: "true" }), "Slim arms");
   arms.querySelector("input").addEventListener("change", e => model.setSlim(e.target.checked));
+  // worked out from the picture - packs shared before 6.4.12 were often marked wrong
+  slimOf(s.png).then(v => {
+    if (v == null || v === arms.querySelector("input").checked) return;
+    arms.querySelector("input").checked = v; s.slim = v; model.setSlim(v);
+  });
+  const deep = el("label", { className: "tick" }, el("input", { type: "checkbox", checked: true }), el("span", { className: "tick-box", ariaHidden: "true" }), "3D layers");
+  deep.querySelector("input").addEventListener("change", e => model.setLayers3d(e.target.checked));
   const foot = el("div", { className: "modal-foot" }, dl);
   const d = el("dialog", { className: "modal sk-view" },
     el("div", { className: "modal-in" },
       el("div", { className: "modal-head" }, name, x),
       model,
       el("p", { className: "sk-tip", textContent: "Drag to turn it round." }),
-      el("div", { className: "row center" }, arms),
+      el("div", { className: "row center" }, deep, arms),
       foot));
   if (mine()) {
     foot.prepend(button("Rename", "ghost", async () => {
@@ -433,11 +428,14 @@ function changes(v) {
   const c = compare(theirs, defaults);
   const lines = asYaml(c.changed, it => "default: " + (it.def === "" ? '""' : it.def));
   const text = lines.map(l => l.text).join("\n");
-  box.append(el("div", { className: "cfg-head" },
+  // (append writes a null out as the word "null" - so only what's there goes in)
+  box.append(...[el("div", { className: "cfg-head" },
     el("h2", { textContent: c.changed.length ? (c.changed.length === 1 ? "It changes 1 setting" : "It changes " + c.changed.length + " settings") : "It changes nothing" }),
     c.changed.length ? copyButton(text) : null),
-    el("p", { className: "hint", textContent: "Compared with FightBot's own config today. Everything else is left as FightBot has it." }),
-    c.changed.length ? codeBox(lines, "changes") : null);
+    el("p", { className: "hint", textContent: c.changed.length
+      ? "Compared with FightBot's own config today. Everything else is left as FightBot has it."
+      : "Every setting in it is the same as FightBot's own config today." }),
+    c.changed.length ? codeBox(lines, "changes") : null].filter(Boolean));
   // what its owner changed since the version before this one
   const i = versions.indexOf(v), prev = i >= 0 ? versions[i + 1] : null;
   if (prev) {
@@ -527,7 +525,7 @@ function uploadVersion() {
       await addVersion(ID, { fb: fb.value || p.fb, label: label.value, note: note.value, yaml });
       versions = await getVersions(ID);
       await setCount(ID, versions.length);
-      if (fb.value && fb.value !== p.fb) await saveDetails(ID, Object.assign({}, p, { fb: fb.value }), who.name || p.ownerName);
+      if (fb.value && fb.value !== p.fb) await saveDetails(ID, Object.assign({}, p, { fb: fb.value }), sharerName(who) || p.ownerName);
       p.fb = fb.value || p.fb; p.count = versions.length; p.updated = Date.now();
       showing = versions[0]; cfgTab = "changes";
       draw(); toast("New version up.");

@@ -104,6 +104,10 @@ service cloud.firestore {
               && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('mcName', '') == n)
         || n == '';
     }
+    function staffName(n) {
+      // what the site's owner shares shows as "Staff"
+      return n == 'Staff' && isOwner();
+    }
     function projectOk(d) {
       return d.keys().hasOnly(['kind', 'title', 'summary', 'about', 'icon', 'version', 'fb', 'category',
                                'owner', 'ownerName', 'status', 'reason', 'count', 'downloads', 'createdAt', 'updatedAt'])
@@ -123,7 +127,10 @@ service cloud.firestore {
       function visible(d) {
         return d.status == 'live' || (signedIn() && (d.owner == request.auth.uid || isOwner()));
       }
-      allow read: if visible(resource.data);
+      // a pack that doesn't exist: say so (the page shows "deleted, or the
+      // link is wrong") - it gives away nothing that's taken down or waiting
+      allow get: if resource == null || visible(resource.data);
+      allow list: if visible(resource.data);
 
       allow create: if signedIn()
         && projectOk(request.resource.data)
@@ -131,7 +138,7 @@ service cloud.firestore {
         && request.resource.data.status == 'live' && request.resource.data.reason == ''
         && request.resource.data.count == 0 && request.resource.data.downloads == 0
         && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
-        && myName(request.resource.data.ownerName);
+        && (myName(request.resource.data.ownerName) || staffName(request.resource.data.ownerName));
 
       allow update: if
         // whoever shared it: its details - never who owns it, its downloads,
@@ -141,7 +148,8 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).unchangedKeys()
                .hasAll(['kind', 'owner', 'downloads', 'createdAt', 'reason'])
           && request.resource.data.updatedAt == request.time
-          && (request.resource.data.ownerName == resource.data.ownerName || myName(request.resource.data.ownerName))
+          && (request.resource.data.ownerName == resource.data.ownerName || myName(request.resource.data.ownerName)
+              || staffName(request.resource.data.ownerName))
           && (request.resource.data.status == resource.data.status
               || (resource.data.status == 'removed' && request.resource.data.status == 'pending')))
         // the owner of the site: take it down with a reason, or put it live again

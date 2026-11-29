@@ -8,7 +8,10 @@
    from textures.minecraft.net.
 
    The second layer (hat, jacket, sleeves, trousers) is the same boxes again,
-   a little bigger, exactly as the game draws them.
+   a little bigger, exactly as the game draws them. With 3D layers on (as the
+   "3D Skin Layers" mod does), that layer gets depth: wherever one of its
+   pixels sits beside an empty one, a little wall in that pixel's colour runs
+   back down to the skin, so hair, hoods and armour stand out.
    --------------------------------------------------------------------------- */
 
 const el = (tag, props = {}, ...kids) => {
@@ -62,8 +65,56 @@ function parts(slim) {
 
 const SIDES = ["top", "bottom", "right", "front", "left", "back"];
 
+/** The skin's own pixels, for the 3D layers: { alpha(x, y), color(x, y) }, or null if the image won't say. */
+function readPixels(url) {
+  return new Promise(ok => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data, W = c.width;
+        ok({
+          alpha: (x, y) => d[(y * W + x) * 4 + 3],
+          // a touch darker than the pixel, so the walls read as sides
+          color: (x, y) => { const i = (y * W + x) * 4; return "rgba(" + Math.round(d[i] * .82) + "," + Math.round(d[i + 1] * .82) + "," + Math.round(d[i + 2] * .82) + "," + (d[i + 3] / 255).toFixed(2) + ")"; }
+        });
+      } catch (e) { ok(null); }          // the image wouldn't let us look
+    };
+    img.onerror = () => ok(null);
+    img.src = url;
+  });
+}
+
+/** The walls of one face of the second layer: one wherever a pixel meets an empty one. */
+function addWalls(face, r, k, t, px) {
+  // only solid pixels stand out: a see-through edge (a faint shadow, say) stays flat
+  const on = (x, y) => px.alpha(r.u + x, r.v + y) >= 200;
+  const wall = (vertical, x, y, color) => {
+    const w = document.createElement("div");
+    w.className = "sk-wall";
+    w.style.cssText = vertical
+      ? "left:" + x + "px;top:" + y + "px;width:" + t + "px;height:" + k + "px;transform-origin:0 50%;transform:rotateY(90deg);background:" + color
+      : "left:" + x + "px;top:" + y + "px;width:" + k + "px;height:" + t + "px;transform-origin:50% 0;transform:rotateX(-90deg);background:" + color;
+    face.append(w);
+  };
+  let n = 0;
+  for (let y = 0; y < r.h; y++) {
+    for (let x = 0; x < r.w; x++) {
+      const me = on(x, y);
+      // the edge to its right, and the one below it - inside this face
+      if (x + 1 < r.w && me !== on(x + 1, y)) { wall(true, (x + 1) * k, y * k, px.color(r.u + (me ? x : x + 1), r.v + y)); n++; }
+      if (y + 1 < r.h && me !== on(x, y + 1)) { wall(false, x * k, (y + 1) * k, px.color(r.u + x, r.v + (me ? y : y + 1))); n++; }
+    }
+  }
+  if (n) face.classList.add("vox");
+}
+
 /** One box of the model, as six divs facing six ways. */
-function box(part, uv, { s, texW, texH, grow = 0, mirror = false }) {
+function box(part, uv, { s, texW, texH, grow = 0, mirror = false, px = null }) {
   const w = (part.w + grow * 2) * s;
   const h = (part.h + grow * 2) * s;
   const d = (part.d + grow * 2) * s;
@@ -109,6 +160,7 @@ function box(part, uv, { s, texW, texH, grow = 0, mirror = false }) {
     f.style.marginLeft = (-fw / 2) + "px";
     f.style.marginTop = (-fh / 2) + "px";
     f.style.transform = place + flip;
+    if (px && grow > 0) addWalls(f, r, k, grow * s, px);
     wrap.append(f);
   }
   return wrap;
@@ -128,9 +180,15 @@ export function detectSlim(url) {
         c.width = 64; c.height = 64;
         const g = c.getContext("2d", { willReadFrequently: true });
         g.drawImage(img, 0, 0);
-        const at = (x, y) => g.getImageData(x, y, 1, 1).data[3];
-        // these two pixels are part of a wide arm and empty on a narrow one
-        ok(at(47, 20) === 0 && at(55, 20) === 0);
+        // a slim arm is 3 pixels wide: the last two columns of the right
+        // arm's back and underside are empty (6.4.12: the old check looked at
+        // a pixel slim arms use too, and called most slim skins wide)
+        const empty = (x0, y0, w, h) => {
+          const d = g.getImageData(x0, y0, w, h).data;
+          for (let i = 3; i < d.length; i += 4) if (d[i] !== 0) return false;
+          return true;
+        };
+        ok(empty(54, 20, 2, 12) && empty(50, 16, 2, 4));
       } catch (e) {
         ok(null);                     // the image would not let us look
       }
@@ -143,12 +201,13 @@ export function detectSlim(url) {
 /**
  * Build the model.
  * @param url      the skin image: https://textures.minecraft.net/texture/… or a data: URL
- * @param opts     { slim, layers, height (px of the whole figure), label }
- * @returns an element, with .setSlim(), .setLayers(), .spin() and .reset() on it
+ * @param opts     { slim, layers, layers3d, height (px of the whole figure), label }
+ * @returns an element, with .setSlim(), .setLayers(), .setLayers3d(), .spin() and .reset() on it
  */
-export function skinModel(url, { slim = false, layers = true, height = 300, label = "skin" } = {}) {
+export function skinModel(url, { slim = false, layers = true, layers3d = true, height = 300, label = "skin" } = {}) {
   let texW = 64, texH = 64;         // until the real image says otherwise
-  let isSlim = !!slim, showLayers = !!layers;
+  let isSlim = !!slim, showLayers = !!layers, deep = !!layers3d;
+  let pixels = null;                // the skin's pixels, once read (for the 3D layers)
   const s = height / 32;            // the figure is 32 skin pixels tall
 
   const model = el("div", { class: "sk-model" });
@@ -166,7 +225,9 @@ export function skinModel(url, { slim = false, layers = true, height = 300, labe
       model.append(box(p, old || p.skin, { s, texW, texH, mirror: !!old && !!p.mirror }));
       // an old skin has only the hat as a second layer
       if (showLayers && (texH === 64 || p.id === "head")) {
-        model.append(box(p, p.over, { s, texW, texH, grow: p.grow }));
+        // 3D layers: a little further out, with walls back down to the skin
+        const use3d = deep && pixels;
+        model.append(box(p, p.over, { s, texW, texH, grow: use3d ? p.grow * 1.35 : p.grow, px: use3d ? pixels : null }));
       }
     }
     for (const f of model.querySelectorAll(".sk-face")) f.style.backgroundImage = "url(" + url + ")";
@@ -223,6 +284,7 @@ export function skinModel(url, { slim = false, layers = true, height = 300, labe
     texH = img.naturalHeight || 64;
     root.classList.remove("sk-waiting");
     build();
+    readPixels(url).then(p => { pixels = p; root.has3d = !!p; if (p && deep && showLayers) build(); });
   };
   img.onerror = () => {
     root.classList.remove("sk-waiting");
@@ -236,6 +298,7 @@ export function skinModel(url, { slim = false, layers = true, height = 300, labe
 
   root.setSlim = v => { isSlim = !!v; build(); };
   root.setLayers = v => { showLayers = !!v; build(); };
+  root.setLayers3d = v => { deep = !!v; build(); };
   root.spin = spin;
   root.stop = () => { cancelAnimationFrame(raf); spinning = false; };
   root.reset = () => { yaw = 28; pitch = -8; draw(); };

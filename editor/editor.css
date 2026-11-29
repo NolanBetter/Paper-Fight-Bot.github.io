@@ -404,6 +404,9 @@ select.ed-input option{background:#1b1622;color:var(--text)}
 .sk-face{position:absolute;left:50%;top:50%;background-repeat:no-repeat;
   image-rendering:pixelated;backface-visibility:hidden}
 .sk-3d.sk-waiting .sk-model{opacity:.25}
+/* 3D layers: a face of the second layer with its walls, and the walls themselves */
+.sk-face.vox{transform-style:preserve-3d}
+.sk-wall{position:absolute;backface-visibility:visible}
 .sk-3d.sk-nope::after{content:"that image would not load";color:var(--text-2);font-size:16px}
 
 /* the panel the model sits in */
@@ -502,3 +505,33 @@ select.ed-input option{background:#1b1622;color:var(--text)}
 
 /* dragging bots about never selects the words round the grid */
 #fmStage,#fmTray,.fm-cell,.fm-bot{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---- skin packs from the website (6.4.12) */
+.ed-packline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;
+  padding-top:16px;border-top:1px solid var(--edge)}
+.ed-packline .lede{margin:0;flex:1;min-width:240px}
+.ed-packline a{color:var(--gold)}
+.ed-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:6px}
+.ed-pack{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;cursor:pointer;
+  border:1px solid var(--edge);background:rgba(255,255,255,.04);color:var(--text);font:inherit;
+  transition:background .18s,border-color .18s,transform .18s}
+.ed-pack:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);transform:translateY(-1px)}
+.ed-pack:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.ed-packicon{width:52px;height:52px;border-radius:12px;flex:none;image-rendering:pixelated;object-fit:cover}
+.ed-packicon.none{display:grid;place-items:center;font-size:26px;background:var(--well)}
+.ed-packtext{display:grid;gap:2px;min-width:0}
+.ed-packtext b{color:#fff;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-packtext small{color:var(--text-2);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-packheads{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 16px}
+.ed-packhead{width:40px;height:40px;border-radius:7px;image-rendering:pixelated;background:var(--well)}
+.ed-packhow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 14px}
+.ed-radio{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;cursor:pointer;
+  border:1px solid var(--edge);background:rgba(255,255,255,.03);transition:border-color .18s,background .18s}
+.ed-radio:has(input:checked){border-color:rgba(232,184,90,.6);background:rgba(232,184,90,.08)}
+.ed-radio input{margin-top:4px;accent-color:var(--gold);width:18px;height:18px;flex:none}
+.ed-radio span{display:grid;gap:3px}
+.ed-radio b{color:#fff;font-size:16.5px}
+.ed-radio small{color:var(--text-2);font-size:14.5px}
+.ed-packbar{width:min(100%,460px);height:8px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden;margin:6px 0 10px}
+.ed-packbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd98a);transition:width .25s}
+@media (max-width:560px){.ed-packs{grid-template-columns:1fr}}

@@ -2,7 +2,7 @@
    The tabs: Extensions (on the way), Skins, Configs, and Yours once you're in. */
 
 import { segmented, ago, shortNum, longDate, el, loadingLine } from "./ui.js";
-import { KINDS, catLabel, listLive, listMine, createProject, addVersion, setCount, onAuth, askSignIn } from "./ext-data.js";
+import { KINDS, catLabel, listLive, listMine, createProject, addVersion, addSkins, setCount, onAuth, askSignIn, sharerName, STAFF } from "./ext-data.js";
 import { openForm } from "./ext-form.js";
 
 const $ = id => document.getElementById(id);
@@ -33,12 +33,14 @@ function card(p, mine) {
     el("div", { className: "ex-body" },
       el("h3", { textContent: p.title }),
       p.summary ? el("p", { className: "ex-sum", textContent: p.summary }) : null,
-      el("p", { className: "ex-by" }, p.ownerName ? head(p.ownerName) : null, el("span", { textContent: p.ownerName ? "by " + p.ownerName : "by a player" })),
+      p.ownerName === STAFF
+        ? el("p", { className: "ex-by" }, el("span", { className: "staff-badge", textContent: "Staff" }), el("span", { textContent: "by FightBot staff" }))
+        : el("p", { className: "ex-by" }, p.ownerName ? head(p.ownerName) : null, el("span", { textContent: p.ownerName ? "by " + p.ownerName : "by a player" })),
       el("div", { className: "ex-chips" },
-        mine ? el("span", { className: "chip " + STATUS[p.status][1], textContent: STATUS[p.status][0] }) : null,
+        mine ? el("span", { className: "chip " + (STATUS[p.status] || ["Unknown", "pre"])[1], textContent: (STATUS[p.status] || ["Unknown", "pre"])[0] }) : null,
         mine ? el("span", { className: "chip", textContent: k.label }) : null,
         el("span", { className: "chip", textContent: catLabel(p.kind, p.category) }),
-        p.kind === "skins" ? el("span", { className: "chip", textContent: p.count === 1 ? "1 skin" : p.count + " skins" }) : null,
+        p.kind === "skins" ? el("span", { className: "chip", textContent: p.count === 1 ? "1 skin" : (p.count || 0) + " skins" }) : null,
         p.kind === "configs" && p.fb ? el("span", { className: "chip", textContent: "FightBot " + p.fb }) : null,
         el("span", { className: "chip quiet", textContent: "⬇ " + shortNum(p.downloads || 0) }),
         el("span", { className: "chip quiet", title: longDate(p.updated || p.created), textContent: ago(p.updated || p.created || Date.now()) }))));
@@ -128,13 +130,19 @@ function share() {
   if (!who.ready) return;
   if (!who.user) { askSignIn(); return; }
   const kind = tab === "configs" ? "configs" : "skins";
-  openForm(kind, null, async f => {
-    const id = await createProject(kind, Object.assign({ owner: who.user.uid }, f), who.name);
+  openForm(kind, null, async (f, say) => {
+    const id = await createProject(kind, Object.assign({ owner: who.user.uid }, f), sharerName(who));
+    let added = 0;
     if (kind === "configs") {
       await addVersion(id, { fb: f.fb, label: f.version, note: "First version", yaml: f.yaml });
       await setCount(id, 1);
+    } else if (f.skins && f.skins.length) {
+      // the skins picked in the form go in straight away
+      const res = await addSkins(id, f.skins, (done, total) => say("Adding skins: " + done + " of " + total));
+      added = res.done;
+      await setCount(id, added);
     }
-    location.href = "project.html?id=" + encodeURIComponent(id) + (kind === "skins" ? "&new=1" : "");
+    location.href = "project.html?id=" + encodeURIComponent(id) + (kind === "skins" && !added ? "&new=1" : "");
   });
 }
 
