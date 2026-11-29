@@ -5,10 +5,11 @@
    a new release is here the moment it is on Modrinth. The files themselves
    come straight from Modrinth's servers; nothing is copied anywhere.
 
-   Two builds of every release: the plain one for Paper and Purpur, and the
-   one whose version ends in -spigot for Spigot and CraftBukkit 26.1+. */
+   Two builds of every release, under the same version number: one for Paper
+   and Purpur, and one for Spigot and CraftBukkit 26.1+ (isSpigot tells them
+   apart by what they run on, and the file's name). */
 
-import { segmented, ago, shortNum, longDate, el, baseVersion, compareVersions, mcRange } from "./ui.js";
+import { segmented, ago, shortNum, longDate, el, baseVersion, compareVersions, mcRange, isSpigot } from "./ui.js";
 
 const API = "https://api.modrinth.com/v2/project/paper-fight-bot";
 const PAGE = 15;
@@ -19,7 +20,7 @@ const store = {
 
 const $ = id => document.getElementById(id);
 const isMc = v => /^\d+(\.\d+)+$/.test(v);
-const typeOf = v => /-spigot$/i.test(v.version_number) ? "spigot" : "paper";
+const typeOf = v => isSpigot(v) ? "spigot" : "paper";
 const TYPE = { paper: "Paper", spigot: "Spigot" };
 const SERVER = { paper: "Paper and Purpur", spigot: "Spigot and CraftBukkit" };
 

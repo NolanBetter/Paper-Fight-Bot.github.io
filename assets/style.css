@@ -262,6 +262,15 @@ section{padding:var(--gap) 0}
 .bar.measuring nav,.bar.measuring nav *{transition:none!important}
 .bar.folded nav a{padding:13px 16px;font-size:18px;border-radius:13px}
 .bar.folded nav a.nav-dl{margin:6px 0 0;text-align:center}
+/* A short screen (a laptop, a phone on its side) can't show every link one
+   under another: the menu scrolls inside itself, never off the bottom, and
+   when there's room across, the links go in two columns. */
+.bar.folded nav{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+.dd-panel{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:620px){
+  .bar.folded nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+  .bar.folded nav a.nav-dl{grid-column:1/-1}
+}
 @media(max-width:1120px){
   .brand .p{display:none}
   .bar nav a{padding:8px 10px}

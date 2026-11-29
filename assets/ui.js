@@ -87,6 +87,21 @@ export function loadingLine(text) {
     el("span", { textContent: text }));
 }
 
+/**
+ * Is this Modrinth version the Spigot build? Both builds of a release share
+ * its version number, so it's told by what it runs on (spigot or bukkit, and
+ * not paper or purpur) or by its file's name - and, for builds from before
+ * that, a version number ending in -spigot.
+ */
+export function isSpigot(v) {
+  if (!v) return false;
+  if (/-spigot$/i.test(v.version_number || "")) return true;
+  const loaders = (v.loaders || []).map(l => String(l).toLowerCase());
+  if (loaders.length && !loaders.some(l => ["paper", "purpur", "folia"].includes(l))
+      && loaders.some(l => l === "spigot" || l === "bukkit")) return true;
+  return (v.files || []).some(f => /spigot/i.test(f.filename || ""));
+}
+
 /** The version number without "-spigot" (both builds of a release share it). */
 export const baseVersion = v => String(v || "").replace(/-spigot$/i, "");
 

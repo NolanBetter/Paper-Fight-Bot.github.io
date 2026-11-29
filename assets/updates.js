@@ -5,11 +5,12 @@
    with nothing to copy across. Nothing is sent: one read of the project's
    version list, no sign in.
 
-   Each release ships as two builds under one number: "6.4.10" for Paper and
-   "6.4.10-spigot" for Spigot. They're shown as one release with both
-   downloads. */
+   Each release ships as two builds under one number, one for Paper and one
+   for Spigot (told apart by isSpigot, in ui.js). They're shown as one
+   release with both downloads. */
 
 import { renderMarkdown } from "./md.js";
+import { isSpigot } from "./ui.js";
 
 const API = "https://api.modrinth.com/v2/project/paper-fight-bot/version";
 const PAGE = "https://modrinth.com/plugin/paper-fight-bot";
@@ -88,8 +89,8 @@ function group(versions) {
   }
   const out = [...byBase.values()];
   for (const g of out) {
-    g.paper = g.builds.find(b => !/-spigot$/i.test(b.version_number));
-    g.spigot = g.builds.find(b => /-spigot$/i.test(b.version_number));
+    g.paper = g.builds.find(b => !isSpigot(b));
+    g.spigot = g.builds.find(b => isSpigot(b));
     const main = g.paper || g.spigot;
     g.changelog = (main && main.changelog) || (g.spigot && g.spigot.changelog) || "";
     g.lead = leadOf(g.changelog);
@@ -135,7 +136,9 @@ function release(g, open, newest) {
       const f = fileOf(b);
       if (f) dl.append(el("a", { class: "btn ghost", href: f.url, rel: "noopener", text: label }));
     }
-    dl.append(el("a", { class: "btn ghost", href: PAGE + "/version/" + encodeURIComponent((g.paper || g.spigot).version_number), rel: "noopener", text: "On Modrinth" }));
+    // by its id: the two builds share a version number, which Modrinth can't tell apart
+    const on = g.paper || g.spigot;
+    dl.append(el("a", { class: "btn ghost", href: PAGE + "/version/" + encodeURIComponent(on.id || on.version_number), rel: "noopener", text: "On Modrinth" }));
     body.append(dl);
   };
   d.addEventListener("toggle", () => { if (d.open) draw(); });
