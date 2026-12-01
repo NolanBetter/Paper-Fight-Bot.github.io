@@ -74,6 +74,7 @@ Some commands do nearly the same job. Pick by what you want:
 - `/fb fight <bot> --group <group>` — One bot fights a whole group
 - `/fb fight --all <player|--bot <bot>|--group <group>>` — Every bot fights them
 - `/fb fight --free <player|--bot <bot>|--group <group>>` — Every bot that isn't in a group fights them
+- `/fb fight --ally <ally> <player|--bot <bot>|--group <group>|--ally <ally>>` — An ally fights them: everyone after one target, or one-on-one duels against another side (6.4.13)
 - `/fb fight --group <group> <player|--bot <bot>>` — A whole group fights them
 - `/fb fight --group <group> --group <group>` — Two groups fight each other as one-on-one duels
 - `/fb hunt <bot|--all|--group <group>> [player]` — Bots hunt a player down, the way a player would with the locator bar: they know which way, not where, and fight once they see them. No name: whoever is nearest. After a kill they go on hunting. They can't track anyone invisible, crouching, or wearing a carved pumpkin or mob head
@@ -121,7 +122,8 @@ A player is named on their own, a bot after `--bot`, a group after `--group`. Ta
 - `walk [forward|back|left|right] [seconds]` — Walks that way, relative to where it faces (forward if you don't say). It keeps going until `stop`, or for that many seconds
 - `sprint [seconds]` — Sprints forward (sprinting only goes forward, as for a player; other directions walk)
 - `stop` — Stops walking or sprinting, and anything repeating
-- `turn <left|right|around|degrees>` — Turns it (positive degrees turn right)
+- `turn <left|right|around|degrees>` — Turns it (positive degrees turn right). In a boat, it steers the boat
+- `boat [seconds]` — In a boat: paddles straight ahead until `stop`, or for that many seconds (6.4.13)
 
 **Over and over (6.4.8):** put `repeat` on the end of `jump`, `crouch`, `left-click` or `right-click` and it keeps going: `/fb action Bob jump repeat`. The same command again stops it, and so do `/fb action <bot> stop` and `/fb stop`. With `actions.repeat: true` in the config, they always repeat, and `once` on the end does just one.
 
@@ -216,7 +218,7 @@ A patrol walks a route and goes after that route's targets, and only those. Afte
 - `/fb patrolling` (or `patrol`) — Open the patrolling screens
 - `/fb patrollingstart <bot|--all|--free|--group <group>> <route> [loop|back|stop]` — Patrol a route. Started from a menu on a route that has no targets yet, the targets screen opens next, so you can pick who they patrol for (6.4.8)
 - `/fb patrollingstop <bot|--all|--group <group>>` — Stop patrolling
-- `/fb patrollingtargetadd <route> <player|--bot <bot>|--group <group>>` — Give a route's patrols a target
+- `/fb patrollingtargetadd <route> <player|--bot <bot>|--group <group>|--ally <ally>>` — Give a route's patrols a target
 - `/fb patrollingtargetdel <route> <name>` — Remove a target
 - `/fb patrollingtargetlist <route>` — Who a route's patrols hunt
 - All the route and point commands above also work as `patrolling…`
@@ -263,6 +265,17 @@ Players in a group are on the team with its bots. With `groups.friendly-fire: fa
 - `/fb groupfight <group> <group>` — Two groups fight as one-on-one duels: each bot takes one opponent until one of them falls, then picks the next. Players in either group are in the fight too, so 3 against 300 works
 - A group after one player or bot: `/fb fight --group <group> <player>` or `/fb fight --group <group> --bot <bot>` (`/fb groupfight <group> <player>` still works for older scripts)
 - `/fb groupstop <group> [group]` — Stop one group, or both sides of a fight
+
+### Allies (6.4.13)
+An ally is a group of groups on one side: they never fight each other, and come to help each other (`allies.help-each-other`). `--ally <ally>` works wherever `--group` does, each group doing it on its own.
+- `/fb allies` — Open the allies screen (also a button on `/fb groups`)
+- `/fb allycreate <ally>` / `/fb allydel <ally>` — Make or delete an ally (its groups stay)
+- `/fb allyadd <ally> <group>` / `/fb allyremove <ally> <group>` — Put a group in an ally (one ally per group), or take it out
+- `/fb allylist [ally]` — Every ally, or one ally's groups
+- `/fb allycheck <group|bot|player>` — Which ally a group is in
+- `/fb allychange <ally> <new name>` — Rename an ally
+- `/fb allyfight <ally> <ally|group|player|--bot <bot>>` — Against another side: one-on-one duels. Against one target: everyone goes after them
+- `/fb allystop <ally> [ally]` — Stop an ally, or both sides of a fight
 
 ### Voice lines (needs Simple Voice Chat)
 - `/fb vc` — Is voice chat working, how many bots talk, and the commands

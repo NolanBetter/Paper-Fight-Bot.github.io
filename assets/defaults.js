@@ -335,7 +335,7 @@ Rather click than type? \`/fb web\` gives you a link to change FightBot from you
 |---|---|
 | \`/fb guide\` | A short walkthrough. Pick a page: \`start\`, \`gear\`, \`fights\`, \`groups\`, \`army\`, \`routes\`, \`film\`, \`skins\`, \`names\`, \`voice\`, \`ai\`, \`web\`, \`network\`, \`which\`, \`lag\` or \`problems\`. |
 | \`/fb skins\` | Where your skins stand right now, and how to set them up. |
-| \`/fb help\` | Commands by topic: the basics, moving bots, filming, gear, groups, routes, voice, and the server. Each says what it does, with an example. Click one in game to put it in your chat box. \`/fb help <command>\` explains one (\`/fb help fight\`), and \`/fb help all\` lists every command. |
+| \`/fb help\` | Commands by topic: the basics, moving bots, filming, gear, groups, boats, allies, routes, voice, and the server. Each says what it does, with an example. Click one in game to put it in your chat box. \`/fb help <command>\` explains one (\`/fb help fight\`), and \`/fb help all\` lists every command. |
 | \`/fb quick\` | Your [quick actions](#quick-actions): commands you've saved, one click each. |
 
 A command typed wrong shows how it's written and says which \`/fb help\` explains it (6.4.5).
@@ -374,6 +374,7 @@ The names are easy to mix up, so: \`saveload\` stores a **kit** and \`savegear\`
 | Hitting a bot | Practice. It fights back against whoever hit it. | Only in survival or adventure. Bots leave players in creative alone. |
 | \`/fb fight\` | You know exactly who should be attacked: \`/fb fight --all Nolan\`, \`/fb fight Bot1 --bot Bot2\`, \`/fb fight --group red --group blue\`. | Every bot goes after whoever you name, so a crowd mobs them. |
 | \`/fb groupfight <group> <group>\` | Two sides. Each bot takes one opponent, then the next, so it looks like a battle and not a mob. \`/fb fight --group <group> --group <group>\` is the same command. | Both sides have to be in groups first. |
+| \`/fb allyfight <ally> <ally\\|group>\` | The same, when a side is several groups: an [ally](#allies) against another ally or a group (6.4.13). | Groups in one ally never fight each other. |
 | \`/fb charge\` | An army in a formation should attack whoever is near, without you naming anyone. | It goes for everyone in range except you, the player it followed and the other bots charging. Add \`players\` or \`bots\` to narrow it. |
 | \`/fb protect\` | Bots should only fight someone who hurts a certain player. | They never start a fight themselves. |
 | \`/fb hunt\` | Bots should track a player down, from anywhere in the world, like a player with the locator bar. | They only know which way, not where. Someone crouching or invisible can't be tracked. |
@@ -430,7 +431,7 @@ Outside a fight a bot turns its head at a person's pace, so a group turning a co
 
 ### One bot, a group or everyone
 
-Nearly every order takes a bot's name, \`--all\`, \`--free\` (every bot that isn't in a group, 6.4.8), or \`--group <group>\`. Make groups as soon as you have two sides, or want to order part of an army about. A group is a team too: its bots don't fight back against each other, or against players in it.
+Nearly every order takes a bot's name, \`--all\`, \`--free\` (every bot that isn't in a group, 6.4.8), \`--group <group>\`, or \`--ally <ally>\` (6.4.13: every group in an ally, each doing it on its own). Make groups as soon as you have two sides, or want to order part of an army about. A group is a team too: its bots don't fight back against each other, or against players in it. Groups on the same side go in an [ally](#allies).
 
 **Only the bots near you (6.4.10):** add \`--distance <blocks>\` to any of those, or use it on its own for every bot that close. \`/fb stop --distance 20\` stops every bot within 20 blocks of you; \`/fb fight --group red --distance 30 Steve\` sends only the bots of red within 30 blocks. It counts from wherever the command was run: you, a command block, or \`/execute as\`.
 
@@ -513,7 +514,8 @@ Player data is safe either way, because bots have IDs of their own. If a real pl
 | \`walk [forward\\|back\\|left\\|right] [seconds]\` | Walks that way, relative to where it faces (forward if you don't say), until \`stop\`, or for that many seconds. |
 | \`sprint [seconds]\` | Sprints forward. Sprinting only goes forward, as for a player; other directions walk. |
 | \`stop\` | Stops walking or sprinting, and anything it's doing over and over. |
-| \`turn <left\\|right\\|around\\|degrees>\` | Turns it. Positive degrees turn right. |
+| \`turn <left\\|right\\|around\\|degrees>\` | Turns it. Positive degrees turn right. In a boat, it steers the boat round. |
+| \`boat [seconds]\` | In a boat (6.4.13): paddles straight ahead, until \`stop\` or for that many seconds. \`turn\` steers it. See [Boats](#boats). |
 
 **Over and over (6.4.8):** add \`repeat\` on the end of \`jump\`, \`crouch\`, \`left-click\` or \`right-click\` and the bot keeps doing it: \`/fb action Bob jump repeat\` jumps every time it lands. Run the same command again to stop it, or \`/fb action Bob stop\`, or \`/fb stop\`. Each bot goes at a player's pace, never quite even, and a crowd doesn't jump as one. With \`actions.repeat: true\` in the config, those four always repeat, and \`once\` on the end does just one.
 
@@ -691,7 +693,7 @@ A typical scene: \`/fb formation width 10\`, \`/fb march --group army\`, walk th
 
 ### Saved scenes
 
-\`/fb scene save <name>\` writes down **every bot**, or \`--group <group>\` for just the bots in one or more groups: where each stands and faces, its gear, skin, health, settings and group, and what it's doing, such as a formation, a route, a replay or where it's looking. Fights aren't kept, because a scene is how things stand before the action starts.
+\`/fb scene save <name>\` writes down **every bot**, or \`--group <group>\` for just the bots in one or more groups (\`--ally <ally>\` for every group in an ally): where each stands and faces, its gear, skin, health, settings and group, the boat it's in (6.4.13), and what it's doing, such as a formation, a route, a replay or where it's looking. Fights aren't kept, because a scene is how things stand before the action starts.
 
 \`/fb scene load <name>\` brings the scene back between takes. Bots of the scene still in the game are left as they are; the rest come back where they were and carry on with what they were doing.
 
@@ -886,6 +888,7 @@ On an action's screen, click a command to change it, or right-click to take it o
 | \`/fb fight --all <player\\|--bot <bot>\\|--group <group>>\` | Every bot goes after them. |
 | \`/fb fight --group <group> <player\\|--bot <bot>>\` | A whole group goes after them. |
 | \`/fb fight --group <group> --group <group>\` | Two groups fight each other, as one-on-one duels. |
+| \`/fb fight --ally <ally> <player\\|--bot <bot>\\|--group <group>\\|--ally <ally>>\` | An [ally](#allies) fights: against one target everyone goes for them; against another side, one-on-one duels (6.4.13). |
 | \`/fb hunt <bot\\|--all\\|--group <group>> [player]\` | Bots hunt a player down, knowing only which way they are. No name: whoever is nearest. See [Hunting](#hunting). |
 
 Who's fought is said the same way as who fights: **a player by name, a bot after \`--bot\`, a group after \`--group\`.** You can name several: \`/fb fight Bot1 Steve --bot Bot2\`. When you press Tab, only real players are offered as plain names, bots after \`--bot\` and groups after \`--group\`, so the list isn't full of bots. \`orders.bots-in-player-names: true\` offers bots with the players as well, the way it was before 6.4.0.
@@ -948,6 +951,7 @@ Bots throw pearls to chase someone who runs, to get out of a pit, and to get awa
 - **A long way off (6.4.7):** a bot after someone more than 40 blocks away works out as much of the way as it can and looks again from there, so a crowd follows a narrow path or a bridge across the void. Before, it walked straight at them and stopped at the edge.
 - **Turning to aim (6.4.8):** a bot turns its head to someone at a quick player's pace: right round in about a third of a second, never in one frame. It won't hit someone more than 55° to its side. \`head-movement.natural: true\` is slower and more human still.
 - **Digging through (6.4.8):** a bot with a pickaxe that has no way to walk to its target digs one, as a player would: a hole two blocks high through the wall, then through it. See [Building](#building).
+- **Ladders (6.4.13):** working out its way, a bot climbs up and down ladders, vines, scaffolding and cave vines, the way a player does. It no longer takes a ladder for a drop.
 
 ### Mace
 
@@ -1172,7 +1176,27 @@ Bots swim. A bot going after someone across a river swims over and climbs out on
 - With building on, a bot may put a block down to climb out of a river with steep banks. It only does this when it's after a target, or on a route it's allowed to build along.
 - **Water pouring off a ledge isn't a landing** (6.4.5). The drop under the waterfall counts, so bots bridge or go round instead of walking off. A bot standing in shallow water at an edge isn't swimming, so it can still jump or bridge out.
 
-**Water buckets (6.4.5).** A bot that places water (to wash out a cobweb, or to land a big fall) goes back and picks it up, in a fight or not, while it's within 16 blocks. A bot that dies or is removed takes its water with it, so big fights don't leave water everywhere.` },
+**Water buckets (6.4.5).** A bot that places water (to wash out a cobweb, or to land a big fall) goes back and picks it up, in a fight or not, while it's within 16 blocks. A bot that dies or is removed takes its water with it, so big fights don't leave water everywhere.
+
+### Boats
+
+Bots ride boats (6.4.13). Made for scenes on the water: a crew crossing the sea in boats to fight someone on a shipwreck.
+
+- **Getting in:** push a bot into a boat and it gets in, the way mobs do. Two fit in a boat. Only a bot that's doing nothing gets in, so a bot fighting, walking a route or doing an action stays out.
+- **Going somewhere:** give a bot in a boat an order (fight, march, protect, walk to a point, roam or patrol) and it paddles there. It works out a way across the water round islands and shores, and slows down for turns. A bot roaming freely paddles about on the water.
+- **Getting out:** where its way goes on over land, at a dock, a beach or the side of a ship, it gets out and leaves the boat floating there. A boat that ends up on land, it gets out of. The bot riding along gets out with it, unless it has a job of its own somewhere else, when it gets out by itself.
+- **Climbing aboard:** at a ship's side, a bot swims round to a ladder if there is one and climbs it. With no ladder, it places blocks against the hull and builds up (\`building.pillar\`).
+- **Fighting from a boat** (\`boats.fight-from-boat\`): \`smart\` (the default) fights someone in another boat from its own boat, and gets out to go after someone on land, a dock or a ship. \`stay\` always fights from the boat; \`get-out\` always gets out and fights on foot.
+- **Its own boat** (\`boats.place-own\`): a bot carrying a boat, with water between it and who it's after, puts the boat down, paddles across and leaves it on the far side. Bots only use boats they carry.
+- **Steering it yourself:** \`/fb action <bot> boat [seconds]\` paddles straight ahead, \`turn\` steers, \`stop\` stops. Only the one in front steers.
+- **Kept:** a saved scene brings bots back in their boats, a recording made in a boat is acted out in one, and after a restart or a reload bots are back in their boats.
+- **Turning it off:** \`boats.ride: false\`, the **Rides boats** switch in \`/fb settings\`, or **Rides boats** in one bot's menu.
+
+| Setting | Default | What it does |
+|---|---|---|
+| \`boats.ride\` | \`true\` | Bots get into boats they're pushed into. Also **Rides boats** in a bot's settings. |
+| \`boats.fight-from-boat\` | \`smart\` | \`smart\`, \`stay\` or \`get-out\`, as above. |
+| \`boats.place-own\` | \`true\` | A bot carrying a boat uses it to cross water to who it's after. |` },
   { id: "the-settings-screens", title: "The settings screens",
     body: `\`/fb settings\` (or \`/fb edit\`) on its own opens **every setting in \`config.yml\` as screens**. Since 6.4.4 the first screen is laid out so a new server owner isn't faced with everything at once:
 
@@ -1235,6 +1259,7 @@ Your \`config.yml\` sets how every bot behaves. These switches let one bot be di
 | Crystal PvP | Placing end crystals by players and setting them off. |
 | Hardcore | Staying in the game as a spectator when it dies, instead of leaving. |
 | On the locator bar | Showing on players' locator bar (1.21.6+), so they can hunt it down. Off unless \`performance.locator-bar\` is on. |
+| Rides boats (6.4.13) | Getting into a boat it's pushed into. See [Boats](#boats). |
 | Drops items (6.4.4) | Dropping its gear when it dies. It starts out following \`death.drop-items\` and the world's keepInventory. Off, it drops nothing at all: everything it had just goes. |
 
 - **Glowing means on.** Click to flip a switch.
@@ -1364,6 +1389,33 @@ Each one joins in with whatever the group is doing together, as if added by itse
 | \`/fb groupstop <group> [group]\` | Stops one group, or both sides of a fight. |
 
 A group going after a player or a bot is \`/fb fight --group <group> <player>\` or \`/fb fight --group <group> --bot <bot>\`. (\`/fb groupfight <group> <player>\` still works, for older scripts.)` },
+  { id: "allies", title: "Allies",
+    body: `An **ally** (6.4.13) is a group of groups: groups on one side, given orders with one command. Say one group of yours walks a route and another wanders about: put both in an ally, and \`/fb allyfight navy pirates\` sends them all in at once.
+
+- **One side.** Groups in an ally never fight each other (with \`groups.friendly-fire\` off, the default), and a roaming or patrolling bot that's attacked gets help from the other groups in its ally nearby, as well as its own (\`allies.help-each-other\`, on at first).
+- **\`--ally <ally>\` works wherever \`--group\` does.** \`/fb roamingfree --ally navy\`, \`/fb march --ally navy\`, \`/fb stop --ally navy\`. Each group in the ally carries it out on its own, so two groups sent roaming roam as two squads.
+- **Only groups go in an ally,** one ally at a time: adding a group to another ally moves it. Players come in through their groups.
+- **Patrols can hunt an ally:** a route's target can be a whole ally (\`/fb patrollingtargetadd <route> --ally <ally>\`). A group can't join an ally that a route it patrols is hunting.
+- Allies are kept with your groups, across restarts. Renaming or deleting a group changes its ally to match.
+
+| Command | What it does |
+|---|---|
+| \`/fb allies\` | Opens the allies screen. The groups screen has an **Allies** button too. |
+| \`/fb allycreate <ally>\` | Makes an ally. |
+| \`/fb allyadd <ally> <group>\` | Puts a group in it. |
+| \`/fb allyremove <ally> <group>\` | Takes a group out. |
+| \`/fb allydel <ally>\` | Deletes an ally. Its groups stay, on their own. |
+| \`/fb allylist [ally]\` | Lists allies, or one ally's groups. In game, this opens the screen. |
+| \`/fb allycheck <group\\|bot\\|player>\` | Which ally a group is in (or a bot's or player's group). |
+| \`/fb allychange <ally> <new name>\` | Renames an ally. |
+| \`/fb allyfight <ally> <ally\\|group\\|player\\|--bot <bot>>\` | Against another ally or a group: one-on-one duels, like a group fight. Against a player or a bot: everyone goes after them. |
+| \`/fb allystop <ally> [ally]\` | Stops everything the ally's bots are doing, or both sides of a fight. |
+
+**In the allies screen,** click an ally for its groups. From there, **Add a group**, **Stop the ally**, **Roam** or **Patrol**, each group on its own. A group's own screen has an **Ally** button to put it in one, move it, or take it out.
+
+| Setting | Default | What it does |
+|---|---|---|
+| \`allies.help-each-other\` | \`true\` | A roaming or patrolling bot that's attacked gets help from the other groups in its ally nearby. \`false\`: only its own group. |` },
   { id: "roaming-and-patrolling", title: "Roaming and patrolling",
     body: `Bots can walk a **route**, or wander about **freely**, when they aren't fighting. Routes are shared between roaming and patrolling. The route and point commands work with either prefix (\`roaming…\` or \`patrolling…\`).
 
@@ -1414,7 +1466,7 @@ A patrol walks a route and goes after **that route's targets**, and only those. 
 
 | Command | What it does |
 |---|---|
-| \`/fb patrollingtargetadd <route> <player\\|--bot <bot>\\|--group <group>>\` | Gives the route's patrols a target. A plain name is a player (6.4.4). |
+| \`/fb patrollingtargetadd <route> <player\\|--bot <bot>\\|--group <group>\\|--ally <ally>>\` | Gives the route's patrols a target. A plain name is a player (6.4.4). An ally is every group in it (6.4.13). |
 | \`/fb patrollingtargetdel <route> <name>\` | Removes a target. |
 | \`/fb patrollingtargetlist <route>\` | Who the route's patrols hunt. |
 | \`/fb patrollingstart <bot\\|--all\\|--group <group>> <route> [loop\\|back\\|stop]\` | Patrols the route. Started from a group's or a bot's menu on a route that has no targets yet, the route's targets screen opens straight after, so you can pick who they patrol for (6.4.8). |
@@ -1903,6 +1955,8 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`death.leave-message\` / \`sound\` | \`true\` | The "left the game" line when a bot dies (sent like a player's) and the death boom. |
 | \`reload.keep-bots\` | \`true\` | Bots come back after a plugin reload, doing what they were. |
 | \`restart.keep-bots\` / \`max-bots\` | \`true\` / \`100\` | Bots come back after a server restart, where they stood. See [Server restarts](#server-restarts). |
+| \`boats.ride\` / \`fight-from-boat\` / \`place-own\` | \`true\` / \`smart\` / \`true\` | Bots in boats. See [Boats](#boats). |
+| \`allies.help-each-other\` | \`true\` | Groups in an ally come to help each other. See [Allies](#allies). |
 | \`luckperms.enabled\` / \`group\` | \`true\` / \`""\` | LuckPerms data for bots, and a group for every bot. |
 | \`updates.check\` / \`download\` / \`betas\` | \`true\` / \`true\` / \`false\` | Update checks, as above. |
 | \`network.enabled\` | \`auto\` | The link to FightBot on a Velocity or BungeeCord proxy. \`auto\` only runs behind a proxy. See [Networks](#networks-velocity-and-bungeecord). |
