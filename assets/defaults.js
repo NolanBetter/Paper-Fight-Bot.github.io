@@ -442,7 +442,7 @@ Nearly every order takes a bot's name, \`--all\`, \`--free\` (every bot that isn
 | Change it in | It changes | Best when |
 |---|---|---|
 | \`config.yml\`, then \`/fb reload\` | Every bot. | You have the server's files open anyway. |
-| \`/fb settings\` | The same settings as the config, as screens in the game, each one explained. **Every bot's switches** has the switches from a bot's own menu, for every bot at once. | You're in the game and want to change something now. |
+| \`/fb settings\` | The same settings as the config, as screens in the game, each one explained (\`/fb configure\` opens them too). **Every bot's switches** has the switches from a bot's own menu, for every bot at once, and **Update every bot's skin**. | You're in the game and want to change something now. |
 | \`/fb web\` | The same settings as the config, in your browser, each one explained. | Your host makes files awkward to reach, or you'd rather type than click. |
 | \`/fb settings <bot>\` | One bot's switches. They beat the config for that bot. | One bot should be different: a boss with pearls, a dummy that doesn't fight back. Its switches are lost when it dies or the server restarts, unless you store it as a save. |
 
@@ -454,6 +454,8 @@ Nearly every order takes a bot's name, \`--all\`, \`--free\` (every bot that isn
 | \`folder\` | You have your own skins: a themed army, the cast of a video. Each image is signed once, a few seconds an image. |
 | \`mojang\` | You want the skins of certain real accounts. |
 | \`none\` | Plain Steve and Alex are fine. Nothing is downloaded, by the server or by players' games. |
+
+Teams that should look alike, such as red and blue, can each have skins of their own: see [Group skins](#group-skins).
 
 For names (\`identity.name-source\`): \`random\` reads as real players, \`file\` is for a cast you've named yourself, and \`numbers\` is for bots that should read as a unit, like \`Guard01\` and \`Guard02\`.
 
@@ -472,6 +474,7 @@ A **recording** is what one player did, for bots to act out. A **scene** is wher
 | \`/fb spawn --name <name>\` | One bot with the name you give it. A real account's name wears that account's skin: see [A name you type](#a-name-you-type). Press Tab after \`--name\` for a few ideas. \`/fb spawn <name>\` is the short way, and scripts can keep using it. |
 | \`/fb spawn --random [count]\` | The long way of writing \`/fb spawn <count>\`. With no number, one bot. |
 | \`/fb spawn [count\\|--name <name>] --location <x> <y> <z> [world] [yaw pitch]\` | Spawns them somewhere else. See [Spawning somewhere else](#spawning-somewhere-else). |
+| \`/fb spawn [count\\|--name <name>] --group <group>\` | Spawns them straight into a group, wearing the group's skins if it has any. See [Group skins](#group-skins) (6.4.14). |
 | \`/fb list\` | Every bot's head. Click one to open its menu. |
 | \`/fb remove <bot\\|--all\\|--group <group>>\` | Removes bots: one, all of them, or everyone in a group (the group itself stays). \`/kick\` and \`/ban\` work too (see [Kicks and bans](#kicks-and-bans)). |
 | \`/fb remove --dead\` | Removes only the bots that died and are spectating (see [Hardcore](#hardcore-dead-bots-stay-as-spectators)). |
@@ -1226,6 +1229,7 @@ Hover over the head at the top to see the bot's health, group, what it's doing a
 | **Open gear** | Its inventory. Stop it first if it's busy. |
 | **Stop** | Stops whatever it's doing. |
 | **Heal** | Back to full health. |
+| **Update skin** | One of its group's skins, a different one each click, or its own skin back if it's out of a group. See [Group skins](#group-skins). |
 | **Roam** / **Patrol** | Sets it roaming or patrolling. |
 | **Reset settings** | Every switch goes back to the server's settings. |
 | **Remove bot** | **Shift-click** to remove it, so it can't happen by accident. |
@@ -1369,7 +1373,9 @@ A save only remembers the settings you changed on that bot, so later config chan
 | \`/fb groupdel <group>\` | Deletes a group. Its bots are freed. |
 | \`/fb grouplist [group]\` | Lists groups, or one group's members, marking any that are dead or not in the game. In game, this opens the screen. |
 | \`/fb groupcheck <bot>\` | Which group a bot is in. |
-| \`/fb groupchange <group> <new name>\` | Renames a group. |
+| \`/fb groupchange <group> <new name>\` | Renames a group. Its skins folder is renamed with it. |
+| \`/fb spawn [count] --group <group>\` | Spawns bots straight into the group, wearing its skins (6.4.14). |
+| \`/fb updateskin <bots>\` | Puts on one of the group's skins now, or a bot's own skin back if it's out of a group (6.4.14). |
 
 Groups keep their names across restarts. Bots that come back after a restart are back in their group, and players stay in theirs until they're taken out.
 
@@ -1380,6 +1386,30 @@ Groups keep their names across restarts. Bots that come back after a restart are
 - **Move another group in:** pick a group, and everyone in it, bots and players, moves to this one (the same as \`groupadd <group> --group <other>\`).
 
 Each one joins in with whatever the group is doing together, as if added by itself.
+
+### Group skins
+
+New in 6.4.14. Every group has a skins folder of its own, \`plugins/FightBot/skins/groups/<group>/\`, made when the group is. Put either or both in it, then run \`/fb reload\`:
+
+- **Skin images:** 64×64 \`.png\` files. They're signed in the background, a few seconds each, whatever \`identity.skin-source\` is set to.
+- **\`names.txt\`:** Minecraft account names, one a line. The bots wear those players' skins.
+
+A bot wears one of its group's skins when it **spawns in the group**: \`/fb spawn 5 --group red\`, a name kept in its group, or a bot coming back in the group after a restart, a reload or a scene. Bots already in the game change when you update their skin:
+
+| Way | What it does |
+|---|---|
+| **Update skin**, in a bot's menu | A bot in a group with skins puts on another of them, a different one each click. A bot out of a group goes back to the skin it had before. |
+| **Update every bot's skin**, in every bot's switches | The same for every bot. |
+| \`/fb updateskin <bots>\` | The same, from a command. |
+
+The bot doesn't leave the game for this: it changes where it stands, carrying on with whatever it was doing.
+
+| Setting | Default | What it does |
+|---|---|---|
+| \`groups.skins.change-on-join\` | \`false\` | A bot added to a group with skins puts one on straight away, rather than at its next spawn. |
+| \`groups.skins.restore-on-leave\` | \`false\` | A bot taken out of its group (or whose group is deleted) goes back to the skin it had before, rather than keeping the group's. |
+
+A group with an empty folder uses \`identity.skin-source\` like any other bot, and the skins folder itself works just as before. \`/fb skins\` shows how many of each group's skins are ready.
 
 ### Group fights
 
@@ -1486,6 +1516,8 @@ A patrol walks a route and goes after **that route's targets**, and only those. 
 \`random\` is the default from 6.0.1. A config still on \`none\`, the old default, is switched to \`random\` once when it updates. Set it back to \`none\` and it stays.
 
 **Type \`/fb skins\` in game at any time.** It shows your current setting, how many skins are ready, what's still in progress, and anything that went wrong.
+
+**Skins for a group:** a group can have skins of its own, in \`plugins/FightBot/skins/groups/<group>/\`. See [Group skins](#group-skins).
 
 Skins work the same on both builds. On Spigot and CraftBukkit, the bot heads in the menus show each bot's skin too.
 

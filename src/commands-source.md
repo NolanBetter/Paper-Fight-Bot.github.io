@@ -65,6 +65,7 @@ Some commands do nearly the same job. Pick by what you want:
 - `/fb spawn --name <name>` — One bot with the name you choose (Tab offers a few ideas). If it's a real Minecraft account, the bot wears that account's skin (`identity.skin-from-name`, on at first): `/fb spawn --name Dream`. Spawn yourself from an alt and it looks just like you. `/fb spawn <name>` is the short way, for scripts
 - `/fb spawn --random [count]` — The long way of writing `/fb spawn <count>`
 - `/fb spawn [count|--name <name>] --location <x> <y> <z> [world] [yaw pitch]` — Spawn somewhere else. Works like `/tp`: `~` is where you are (`~5` is 5 more), `^ ^ ^3` is 3 blocks ahead of where you look. `--location` goes last
+- `/fb spawn [count|--name <name>] --group <group>` — Spawn bots straight into a group, wearing its skins if it has any (6.4.14)
 
 > **Command blocks** can spawn bots too (`~` counts from the block). A command block that spawns more than 200 bots within 20 ticks, or has more than 200 of its bots in the game at once, is stopped until `/fb reload`, and ops are told where it is.
 
@@ -172,7 +173,7 @@ Bots of yours that were already fighting carry on with their fight. The rod has 
 - `/fb join <number>` — That many bots join like players ("X joined the game") at `joining.at` (the world spawn by default). What they do is `joining.objective`: go after a player (`hunt`), walk to `joining.point` (`point`), or both. Up to 20 at a time. Needs `joining.enabled: true`; with `joining.on-their-own` they also join by themselves now and then. The rest is in `joining.*` in the config
 
 ### Settings
-- `/fb settings` (or `/fb edit`, `/fb config`) — Every setting in config.yml as screens. **Popular settings** first (the 21 most people change), then every bot's switches, one bot's settings, and the twelve groups for the rest. Click to change a setting, right-click for the default. Numbers and text are typed in a dialog box (1.21.7+) or on a sign (older versions), never in chat; anything too long for a sign says to use `/fb web`. Saved at once, comments kept. Needs `fightbot.settings`
+- `/fb settings` (or `/fb edit`, `/fb config`, `/fb configure`) — Every setting in config.yml as screens. **Popular settings** first (the 21 most people change), then every bot's switches, one bot's settings, and the twelve groups for the rest. Click to change a setting, right-click for the default. Numbers and text are typed in a dialog box (1.21.7+) or on a sign (older versions), never in chat; anything too long for a sign says to use `/fb web`. Saved at once, comments kept. Needs `fightbot.settings`
 - `/fb settings global` — Every bot's switches: the same switches as a bot's own menu, for every bot at once (also in `/fb settings`)
 - `/fb settings <bot>` (or `/fb edit <bot>`) — That bot's own settings menu
 
@@ -257,7 +258,10 @@ In the groups screen, **Add a bot** also has **Add every free bot**, **Add every
 - `/fb groupdel <group>` — Delete a group; its bots are freed
 - `/fb grouplist [group]` — List groups, or one group's members, marking any that are dead (in game: opens the screen)
 - `/fb groupcheck <bot>` — See which group a bot is in
-- `/fb groupchange <group> <newName>` — Rename a group
+- `/fb groupchange <group> <newName>` — Rename a group (its skins folder goes with it)
+- `/fb updateskin <bots>` — Put on one of the group's skins now (a different one each time), or a bot's own skin back if it's out of a group (6.4.14). Also the **Update skin** button in a bot's menu, and **Update every bot's skin** in every bot's switches
+
+> **Group skins (6.4.14):** each group has a folder, `plugins/FightBot/skins/groups/<group>/`. Put skin PNGs and/or a `names.txt` of Minecraft accounts (one a line) in it, then `/fb reload`. A bot wears one of them when it spawns in the group (`/fb spawn 5 --group red`, a restart, a scene). `groups.skins.change-on-join` changes bots as soon as they join; `groups.skins.restore-on-leave` gives them their own skin back when they leave (both off at first). A group with an empty folder uses `identity.skin-source` like any other bot.
 
 Players in a group are on the team with its bots. With `groups.friendly-fire: false` (the default), a bot never fights back against someone in its own group. Bots that come back after a restart are back in their group, and players stay in theirs until they're taken out.
 
