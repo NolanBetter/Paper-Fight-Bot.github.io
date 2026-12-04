@@ -642,7 +642,7 @@ Since 6.5.0 every bot fights at a **difficulty level** from 1 to 3. Every level 
 - A bot with its own level keeps it when it's **cloned, renamed, saved** (`/fb savegear`), put in a **scene**, or brought back **after a restart**. A bot on the server's level follows the config when you change it.
 - **What else changes with the level:** at Medium and Hard a bot re-totems faster, blocks a little more often, dodges mace dives better, and places crystals and TNT carts a little faster. A level never makes a bot slower than Easy: if you've made a setting quicker in the config, the quicker one stands.
 - **Medium and Hard never pearl to their death.** A pearl costs 5 health when it lands, so very low on health they eat instead of throwing one.
-- **How they compare:** in our tests on Paper 1.21.4 with the same kit, Hard beat Easy in 13 of 14 duels, Hard beat Medium in 4 of 4, and Medium beat Easy in 3 of 4.
+- **How they compare:** in test duels on Paper 1.21.4, with both bots in the same kit, Hard beat Easy in all 8 duels on the release build, Hard beat Medium in 6 of 7, and Medium beat Easy in 7 of 9.
 - The debug log shows each bot's level when it spawns, and how many of its swings in a fight were sprint hits and crits.
 
 ### Hunting
