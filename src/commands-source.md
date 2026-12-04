@@ -66,6 +66,7 @@ Some commands do nearly the same job. Pick by what you want:
 - `/fb spawn --random [count]` — The long way of writing `/fb spawn <count>`
 - `/fb spawn [count|--name <name>] --location <x> <y> <z> [world] [yaw pitch]` — Spawn somewhere else. Works like `/tp`: `~` is where you are (`~5` is 5 more), `^ ^ ^3` is 3 blocks ahead of where you look. `--location` goes last
 - `/fb spawn [count|--name <name>] --group <group>` — Spawn bots straight into a group, wearing its skins if it has any (6.4.14)
+- `/fb spawn [count|--name <name>] --difficulty <1-3>` — Spawn bots on a difficulty level: 1 easy, 2 medium, 3 hard (`easy`, `medium`, `hard` work too) (6.5.0)
 
 > **Command blocks** can spawn bots too (`~` counts from the block). A command block that spawns more than 200 bots within 20 ticks, or has more than 200 of its bots in the game at once, is stopped until `/fb reload`, and ops are told where it is.
 
@@ -86,6 +87,9 @@ A player is named on their own, a bot after `--bot`, a group after `--group`. Ta
 - `/fb stop <bot>` — One bot stops, whatever it's doing
 - `/fb stop --group <group>` — Everyone in a group stops
 - `/fb stop --free` — Every bot that isn't in a group stops
+- `/fb difficulty <bots> <1-3|easy|medium|hard|default>` — How well bots fight from now on, even mid-fight. With no level, it says what level they're on; `default` puts them back on the server's (6.5.0). Also the **Difficulty** button in a bot's menu, and **Every bot's difficulty** in every bot's switches
+
+> **Difficulty levels (6.5.0):** 1 **Easy** fights the way bots always have (the default). 2 **Medium** fights like a decent player: quicker hands, more sprint hits, eats in the fight and only runs off when it's very low. 3 **Hard** fights like a skilled PvP player: it swings on full charge, lands a sprint hit with most swings (a w-tap after each), strafes while it recharges, holds the edge of its reach, crits when it's safe, and eats mid-fight instead of running off. Every level plays by a player's rules, with no extra damage, reach, speed or health. `difficulty` in config.yml sets the level of every bot without its own.
 
 ### Managing bots
 - `/fb list` — Every bot (in game: their heads; click one for its menu)

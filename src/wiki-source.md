@@ -184,6 +184,7 @@ A **recording** is what one player did, for bots to act out. A **scene** is wher
 | `/fb spawn --random [count]` | The long way of writing `/fb spawn <count>`. With no number, one bot. |
 | `/fb spawn [count\|--name <name>] --location <x> <y> <z> [world] [yaw pitch]` | Spawns them somewhere else. See [Spawning somewhere else](#spawning-somewhere-else). |
 | `/fb spawn [count\|--name <name>] --group <group>` | Spawns them straight into a group, wearing the group's skins if it has any. See [Group skins](#group-skins) (6.4.14). |
+| `/fb spawn [count\|--name <name>] --difficulty <1-3>` | Spawns them on a difficulty level: 1 easy, 2 medium, 3 hard (`easy`, `medium` and `hard` work too). See [Difficulty levels](#difficulty-levels) (6.5.0). |
 | `/fb list` | Every bot's head. Click one to open its menu. |
 | `/fb remove <bot\|--all\|--group <group>>` | Removes bots: one, all of them, or everyone in a group (the group itself stays). `/kick` and `/ban` work too (see [Kicks and bans](#kicks-and-bans)). |
 | `/fb remove --dead` | Removes only the bots that died and are spectating (see [Hardcore](#hardcore-dead-bots-stay-as-spectators)). |
@@ -617,6 +618,33 @@ The older ways still work, so scripts don't need changing: a bot's name where a 
 
 `/fb fight`, a group fight, a charge, bodyguards or a patrol? See [Starting a fight](#starting-a-fight).
 
+### Difficulty levels
+
+Since 6.5.0 every bot fights at a **difficulty level** from 1 to 3. Every level plays by the same rules as a player, so a higher level gets **no extra damage, reach, speed or health**. Only how the bot fights changes, in every kind of fight: swords, axes, maces, crystals and carts.
+
+| Level | How it fights |
+|---|---|
+| **1 Easy** | The way bots always have, with every combat setting as you've set it. This is the default, so nothing changes until you choose a level. |
+| **2 Medium** | A decent player. It reacts faster, swings closer to full charge and lands more sprint hits. It keeps a better distance, eats during the fight and only runs off when it's very low. |
+| **3 Hard** | A skilled PvP player. It swings on full charge and lands a sprint hit with most swings, letting go of sprint for a moment after each hit (a w-tap) so the next one counts too. It strafes while its weapon recharges, holds the edge of its reach, and steps back when it's too close (an s-tap). It jump-crits when the other player can't hit back, such as when they're stuck in a cobweb, eating, or have just swung. It eats golden apples mid-fight at a good moment, like just after knocking them back, instead of running away. |
+
+| Command or button | What it does |
+|---|---|
+| `/fb spawn [count] --difficulty <1-3>` | Spawns bots on a level. |
+| `/fb difficulty <bots> <1-3\|easy\|medium\|hard>` | Changes the level of bots you already have, straight away, even mid-fight. |
+| `/fb difficulty <bots>` | Says what level they fight at. |
+| `/fb difficulty <bots> default` | Puts them back on the server's level. |
+| `/fb difficulty` | The server's level, and how to change it. |
+| **Difficulty** in a bot's menu | Click: Easy, Medium, Hard. Right-click: back to the server's level. |
+| **Every bot's difficulty** in every bot's switches | Changes the server's level. Shift-click puts every bot that has its own level back on it. |
+| `difficulty` in config.yml | The level of every bot that hasn't been given one of its own (default `1`). |
+
+- A bot with its own level keeps it when it's **cloned, renamed, saved** (`/fb savegear`), put in a **scene**, or brought back **after a restart**. A bot on the server's level follows the config when you change it.
+- **What else changes with the level:** at Medium and Hard a bot re-totems faster, blocks a little more often, dodges mace dives better, and places crystals and TNT carts a little faster. A level never makes a bot slower than Easy: if you've made a setting quicker in the config, the quicker one stands.
+- **Medium and Hard never pearl to their death.** A pearl costs 5 health when it lands, so very low on health they eat instead of throwing one.
+- **How they compare:** in our tests on Paper 1.21.4 with the same kit, Hard beat Easy in 13 of 14 duels, Hard beat Medium in 4 of 4, and Medium beat Easy in 3 of 4.
+- The debug log shows each bot's level when it spawns, and how many of its swings in a fight were sprint hits and crits.
+
 ### Hunting
 
 `/fb hunt <bot|--all|--group <group>> [player]` sends bots to **hunt a player down**, the way a player would with the locator bar: they know **which way** the player is, not where. Leave out the player and each bot hunts **whoever is nearest** in its world.
@@ -663,7 +691,8 @@ Bots throw pearls to chase someone who runs, to get out of a pit, and to get awa
 - **Only forward is a sprint (6.4.7).** Backing off, stepping sideways, or looking one way and going another, a bot walks, as a player has to. Eating slows it right down, as it does a player.
 - **Looking where it's going (6.4.7):** after someone a long way off, going round something on the way, it looks where it's walking, not at them through the hill.
 - **A long way off (6.4.7):** a bot after someone more than 40 blocks away works out as much of the way as it can and looks again from there, so a crowd follows a narrow path or a bridge across the void. Before, it walked straight at them and stopped at the edge.
-- **Turning to aim (6.4.8):** a bot turns its head to someone at a quick player's pace: right round in about a third of a second, never in one frame. It won't hit someone more than 55° to its side. `head-movement.natural: true` is slower and more human still.
+- **Turning to aim (6.4.8):** a bot turns its head to someone at a quick player's pace, never in one frame. It won't hit someone more than 55° to its side. `head-movement.natural: true` is slower and more human still. **6.5.0:** at most 28 degrees a tick (560 a second), a quick player's flick. It could turn half again as fast before.
+- **Sprinting when it runs off (6.5.0):** a bot running away to eat sprints, as a player does. Before, it ran at a sprint's pace without the game ever seeing it sprint.
 - **Digging through (6.4.8):** a bot with a pickaxe that has no way to walk to its target digs one, as a player would: a hole two blocks high through the wall, then through it. See [Building](#building).
 - **Ladders (6.4.13):** working out its way, a bot climbs up and down ladders, vines, scaffolding and cave vines, the way a player does. It no longer takes a ladder for a drop.
 
@@ -887,6 +916,7 @@ Bots swim. A bot going after someone across a river swims over and climbs out on
 - A drop into water is only jumped when the water is deep enough to land in safely. A shallow stream at the bottom of a drop is treated like any other drop.
 - A target right beside the water, close enough to hit, is fought from the bank.
 - Free roamers stay on dry land. One that ends up in the water anyway, knocked in say, swims to the nearest place it can get out.
+- **A bot with nothing to do, out of its depth (6.5.0),** swims to the nearest dry land within 24 blocks and stands there. With no land that close, it treads water at the surface. Before, it sank to the bottom, came up for air when it ran low and sank again, all night.
 - With building on, a bot may put a block down to climb out of a river with steep banks. It only does this when it's after a target, or on a route it's allowed to build along.
 - **Water pouring off a ledge isn't a landing** (6.4.5). The drop under the waterfall counts, so bots bridge or go round instead of walking off. A bot standing in shallow water at an edge isn't swimming, so it can still jump or bridge out.
 
@@ -916,7 +946,7 @@ Bots ride boats (6.4.13). Made for scenes on the water: a crew crossing the sea 
 
 `/fb settings` (or `/fb edit`) on its own opens **every setting in `config.yml` as screens**. Since 6.4.4 the first screen is laid out so a new server owner isn't faced with everything at once:
 
-- **Popular settings** comes first: the 21 settings most people change, on one screen. Health, damage, pearls, shields, maces, crystals, carts, drops, hardcore, skins, names, march width, bridging, whether a busy bot has to be stopped first, how many bots players see, staff notices, what a bot does after a replay, keeping bots over a restart, and (6.4.8) idle glancing about, where marchers look, and mining.
+- **Popular settings** comes first: the 22 settings most people change, on one screen. Difficulty (6.5.0), health, damage, pearls, shields, maces, crystals, carts, drops, hardcore, skins, names, march width, bridging, whether a busy bot has to be stopped first, how many bots players see, staff notices, what a bot does after a replay, keeping bots over a restart, and (6.4.8) idle glancing about, where marchers look, and mining.
 - **Every bot's switches** and **One bot's settings** sit beside it (below).
 - **The twelve groups** the config is in are underneath, for everything else: Fighting; Weapons and PvP styles; Orders and groups; Marching and formations; Walking, building and mining; Roaming and patrolling; Who the bots are; Bots that join, and the Player Cannon; Filming; Voice and AI; Performance; The server (6.4.8: there were eight, and building was hidden under marching). Each one opens its sections, and each section its settings, with what each one does, what it is now and its default. A setting you've changed is yellow.
 - **Quick actions** and the **Web editor** are along the bottom.
@@ -924,7 +954,7 @@ Bots ride boats (6.4.13). Made for scenes on the water: a crew crossing the sea 
 - **Click a setting to change it.** A switch flips, a choice moves on to the next (shift-click: the one before), and anything else you type: a number, a name, a list (commas between), a key. **Right-click** puts it back to its default. A secret such as `ai.api-key` is never shown; shift-right-click clears it.
 - **Typing it:** on 1.21.7 and newer a **dialog box** opens, with what the setting does, a box to type in, and Save and Cancel. On older versions a **sign** goes up over your head (nobody else sees it, and the block goes back afterwards): a number goes on the first line, and longer text, like a list or a command, can run across all four. Something too long for a sign, like an AI key, says to use `/fb web` or `config.yml` instead. Nothing is typed in chat any more.
 - **It's saved at once:** written into `config.yml` with its comments kept, and the config is read again, as `/fb reload` would. Health, speed and damage only apply to bots spawned after. Staff are told what was changed, and by whom.
-- **Every bot's switches:** the same switches as in a bot's own menu (pearls, shield, mace, hardcore...), for every bot at once. `/fb settings global` goes straight there. A bot whose switch you changed in its own menu keeps its own, and the screen says how many have.
+- **Every bot's switches:** the same switches as in a bot's own menu (pearls, shield, mace, hardcore...), for every bot at once. `/fb settings global` goes straight there. A bot whose switch you changed in its own menu keeps its own, and the screen says how many have. **Every bot's difficulty** (6.5.0) is there too: it changes the server's level, and shift-click puts every bot on it.
 - **One bot's settings:** pick a bot, for its own menu (below).
 - Changing anything needs the `fightbot.settings` permission (ops have it). Without it, `/fb settings` opens the bots to pick from, as before.
 
@@ -945,6 +975,7 @@ Hover over the head at the top to see the bot's health, group, what it's doing a
 | **Stop** | Stops whatever it's doing. |
 | **Heal** | Back to full health. |
 | **Update skin** | One of its group's skins, a different one each click, or its own skin back if it's out of a group. See [Group skins](#group-skins). |
+| **Difficulty** | How well it fights: click for Easy, Medium, Hard; right-click puts it back on the server's level. See [Difficulty levels](#difficulty-levels) (6.5.0). |
 | **Roam** / **Patrol** | Sets it roaming or patrolling. |
 | **Reset settings** | Every switch goes back to the server's settings. |
 | **Remove bot** | **Shift-click** to remove it, so it can't happen by accident. |
@@ -1041,13 +1072,13 @@ Five loadouts come with FightBot, on the bottom row of the kits and saves screen
 
 | Name | Fights with |
 |---|---|
-| `diamond-sword` | Diamond sword and axe, shield, cobwebs, pearls, gapples, strength potions. Diamond armour. |
+| `diamond-sword` | Diamond sword and axe, shield, cobwebs, pearls, gapples, strength potions, a diamond pickaxe. Diamond armour with Protection II, Feather Falling II on the boots and Respiration I on the helmet (6.5.0). |
 | `netherite-sword` | Netherite sword, cobwebs, pearls, gapples, lots of strength potions. Netherite armour. |
 | `mace` | Mace with Wind Burst, an elytra and firework rockets, wind charges, pearls, cobwebs, totems. Netherite armour with Thorns. |
 | `crystal` | End crystals and obsidian, XP bottles, lots of totems. Netherite armour. |
 | `cart` | TNT minecarts and rails, a crossbow, flint and steel, totems. Netherite armour. |
 
-All the armour has Mending and Unbreaking III, every enchantment is at its normal maximum, and none of them put potion effects on a bot. The commands take their names too: `/fb kit Bob mace`, `/fb save crystal`, `/fb kit --all cart`. They can't be changed or deleted. Anything a Minecraft version doesn't have is left out.
+All the armour has Mending and Unbreaking III, and none of them put potion effects on a bot. The Netherite kits' enchantments are at their normal maximum, and each carries a Netherite pickaxe with Efficiency V. The commands take their names too: `/fb kit Bob mace`, `/fb save crystal`, `/fb kit --all cart`. They can't be changed or deleted. Anything a Minecraft version doesn't have is left out.
 
 ### Kits: re-gear bots you already have
 
@@ -1656,6 +1687,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 
 | Setting | Default | What it does |
 |---|---|---|
+| `difficulty` | `1` | How well bots fight: 1 easy, 2 medium, 3 hard. See [Difficulty levels](#difficulty-levels) (6.5.0). |
 | `max-health` | `20.0` | Bot health in HP. 20 is a real player's 10 hearts. |
 | `max-move-speed` | `0.28` | Top speed. |
 | `crit-chance` | `0.30` | Chance of a critical hit. |

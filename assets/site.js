@@ -1,7 +1,7 @@
 /* Paper Fight Bot. Change CONFIG and every page follows. */
 
 const CONFIG = {
-  version:  "6.4.14",      // what the pages say until Modrinth answers (see liveFromModrinth)
+  version:  "6.5.0",       // what the pages say until Modrinth answers (see liveFromModrinth)
   downloads: "9.9K",
   minecraft: "1.20.5+",
   modrinth: "https://modrinth.com/plugin/paper-fight-bot",
