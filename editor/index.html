@@ -72,6 +72,7 @@
     <button class="btn ghost tab sm" role="tab" data-tab="skins" aria-selected="false">Skins</button>
     <button class="btn ghost tab sm" role="tab" data-tab="emotes" aria-selected="false">Emotes &amp; models</button>
     <button class="btn ghost tab sm" role="tab" data-tab="voice" aria-selected="false">Voice lines</button>
+    <button class="btn ghost tab sm" role="tab" data-tab="lore" aria-selected="false">AI lore</button>
     <button class="btn ghost tab sm" role="tab" data-tab="debug" aria-selected="false">Debug logs</button>
   </nav>
  </div>
@@ -418,6 +419,55 @@
         <select id="voiceBot" class="ed-input"></select>
       </div>
       <table class="ed-table"><tbody id="lines"></tbody></table>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ AI lore (6.5.2) -->
+  <section id="tab-lore" hidden>
+    <div class="ed-card">
+      <h2>AI lore</h2>
+      <p class="lede">What bots know when someone talks to them in voice chat: your server's story, each
+        group's side, and each bot's own past, personality and memories. As long as you like. It lives in
+        <code>plugins/FightBot/ai-lore/</code>, and bots use a change straight away.</p>
+      <p class="lede" id="loreStatus"></p>
+      <p class="hint" id="loreOld" hidden>This server's FightBot is older than 6.5.2, so it has no AI lore yet.
+        Update it, then open a new link.</p>
+    </div>
+    <div class="ed-card" id="loreFilesCard">
+      <h2>Lore files</h2>
+      <p class="lede small-note"><b>server</b> is for every bot, <b>groups/&lt;group&gt;</b> for a group,
+        <b>bots/&lt;name&gt;</b> for one bot. A file can start with <code>voice:</code>, <code>personality:</code>
+        and <code>length:</code> lines. The <a href="../tools.html#lore">AI lore maker</a> builds files for you.</p>
+      <table class="ed-table"><tbody id="loreFiles"></tbody></table>
+      <h3 class="ed-sub">New or upload</h3>
+      <div class="ed-row">
+        <select id="loreKind" class="ed-input" aria-label="who it's for">
+          <option value="bots">One bot</option>
+          <option value="groups">A group</option>
+          <option value="server">Every bot (server)</option>
+        </select>
+        <input type="text" id="loreName" class="ed-input" placeholder="bot or group name" aria-label="bot or group name" maxlength="40">
+        <button class="btn sm" id="loreNew">New</button>
+      </div>
+      <div class="ed-row">
+        <input type="file" id="loreFile" accept=".txt,.md,text/plain,text/markdown" class="ed-input" aria-label="a .txt or .md file to upload">
+        <button class="btn ghost sm" id="loreUpload">Upload</button>
+      </div>
+      <p class="hint">Only .txt and .md text files are taken, and only into the lore folder.</p>
+    </div>
+    <div class="ed-card" id="loreEditCard" hidden>
+      <div class="ed-head2"><h2 id="loreEditName">Editing</h2><span class="ed-count" id="loreCount"></span></div>
+      <textarea id="loreText" class="ed-input ed-lore" rows="16" spellcheck="true" aria-label="lore text"></textarea>
+      <div class="ed-row" style="margin-top:12px">
+        <button class="btn sm" id="loreSave">Save</button>
+        <button class="btn ghost sm" id="loreClose">Close</button>
+      </div>
+    </div>
+    <div class="ed-card">
+      <h2>How each bot talks</h2>
+      <p class="lede small-note">A bot's voice, personality and how long its answers are. Kept by its name, so a
+        bot spawned again with the same name keeps them. A setting in its own lore file wins over these.</p>
+      <table class="ed-table"><tbody id="loreBots"></tbody></table>
     </div>
   </section>
 

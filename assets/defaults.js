@@ -470,12 +470,12 @@ A **recording** is what one player did, for bots to act out. A **scene** is wher
     body: `| Command | What it does |
 |---|---|
 | \`/fb spawn\` | One bot with a random name, exactly where you stand, facing the way you face. Spawn them one at a time to line them up on a ledge (6.4.5: before, each new bot moved a block or two away from bots already there; \`orders.spawn-apart: true\` brings that back). |
-| \`/fb spawn <count>\` | Up to 200 bots with random names, spread out a little. A big batch arrives over a few seconds, a few bots each tick, so the server keeps up. Run it again and the next batch lands in the same spots; with \`orders.spawn-apart: true\` it spreads out round the first instead. |
+| \`/fb spawn --amount <count>\` | Up to 200 bots with random names, spread out a little. A plain number works too: \`/fb spawn 10\` (6.5.2: Tab offers only the \`--\` words, and \`--amount\` for how many). A big batch arrives over a few seconds, a few bots each tick, so the server keeps up. Run it again and the next batch lands in the same spots; with \`orders.spawn-apart: true\` it spreads out round the first instead. |
 | \`/fb spawn --name <name>\` | One bot with the name you give it. A real account's name wears that account's skin: see [A name you type](#a-name-you-type). Press Tab after \`--name\` for a few ideas. \`/fb spawn <name>\` is the short way, and scripts can keep using it. |
 | \`/fb spawn --random [count]\` | The long way of writing \`/fb spawn <count>\`. With no number, one bot. |
-| \`/fb spawn [count\\|--name <name>] --location <x> <y> <z> [world] [yaw pitch]\` | Spawns them somewhere else. See [Spawning somewhere else](#spawning-somewhere-else). |
-| \`/fb spawn [count\\|--name <name>] --group <group>\` | Spawns them straight into a group, wearing the group's skins if it has any. See [Group skins](#group-skins) (6.4.14). |
-| \`/fb spawn [count\\|--name <name>] --difficulty <1-3>\` | Spawns them on a difficulty level: 1 easy, 2 medium, 3 hard (\`easy\`, \`medium\` and \`hard\` work too). See [Difficulty levels](#difficulty-levels) (6.5.0). |
+| \`/fb spawn [--amount <count>\\|--name <name>] --location <x> <y> <z> [world] [yaw pitch]\` | Spawns them somewhere else. See [Spawning somewhere else](#spawning-somewhere-else). |
+| \`/fb spawn [--amount <count>\\|--name <name>] --group <group>\` | Spawns them straight into a group, wearing the group's skins if it has any. See [Group skins](#group-skins) (6.4.14). |
+| \`/fb spawn [--amount <count>\\|--name <name>] --difficulty <1-3>\` | Spawns them on a difficulty level: 1 easy, 2 medium, 3 hard (\`easy\`, \`medium\` and \`hard\` work too). See [Difficulty levels](#difficulty-levels) (6.5.0). |
 | \`/fb list\` | Every bot's head. Click one to open its menu. |
 | \`/fb remove <bot\\|--all\\|--group <group>>\` | Removes bots: one, all of them, or everyone in a group (the group itself stays). \`/kick\` and \`/ban\` work too (see [Kicks and bans](#kicks-and-bans)). |
 | \`/fb remove --dead\` | Removes only the bots that died and are spectating (see [Hardcore](#hardcore-dead-bots-stay-as-spectators)). |
@@ -491,7 +491,9 @@ A **recording** is what one player did, for bots to act out. A **scene** is wher
 | \`/fb look <…> --stop\` | Ends it. \`/fb stop\` does too. |
 | \`/fb action <bot\\|--all\\|--group <group>> <action>\` | The bot does what a player does with their keys and mouse. See [Actions](#actions). |
 
-**Tab shows each step.** After \`/fb spawn\` it offers \`--name\`, \`--random\`, \`--location\` and a few counts. After \`--random\` it offers a count or \`--location\`, and after a count or a name, \`--location\`. \`/fb save <slot>\` takes the same words.
+The \`--\` words go in any order, \`--location\` included (6.5.2): \`/fb spawn --difficulty 3 --amount 10 --group red --location ~ ~ ~5\`. \`/fb save\` takes them all too.
+
+**Tab shows each step.** After \`/fb spawn\` it offers only the \`--\` words: \`--amount\`, \`--name\`, \`--difficulty\`, \`--group\` and \`--location\` (6.5.2). After each one it offers what goes there: a few counts, name ideas, the levels, your groups, or the spot you're looking at. A plain number isn't offered but still works (\`/fb spawn 100\`). \`/fb save <slot>\` takes the same words.
 
 **A player or a bot? (6.4.4)** Wherever a command can take either, a plain name is a player and a bot goes after \`--bot\`, the way \`/fb fight\` has always worked: \`/fb look Bob Nolan\` watches the player Nolan, and \`/fb look Bob --bot Guard1\` watches the bot Guard1. It's the same for \`/fb tp\`, \`/fb march\`, \`/fb surround\`, \`/fb protect\` and a route's targets. Tab only offers players as plain names, and \`--bot\` (then the bots) after them; \`orders.bots-in-player-names: true\` brings the bots back. Groups are the other way round, since a group is mostly bots: \`/fb groupadd red Bob\` adds the bot Bob, and \`/fb groupadd red --player Steve\` adds the player Steve. The older ways still work, so command blocks and scripts don't need changing.
 
@@ -833,7 +835,7 @@ Add \`--location\` to the end of a spawn command. It works the way \`/tp\` does:
 | \`--location 0 70 0 world_nether\` | In another world. |
 | \`--location ~ ~ ~ 90 0\` | Facing a direction: yaw, then pitch, like \`/tp\`. \`~\` keeps your own. |
 
-The world, yaw and pitch are optional. \`--location\` always goes last, for example \`/fb spawn 10 --location ~ ~ ~10\` or \`/fb save 2 --random 5 --location 0 64 0\`. From the console, use plain numbers, or \`~\` counts from the main world's spawn.
+The world, yaw and pitch are optional. Other \`--\` words can come before or after it (6.5.2), for example \`/fb spawn --amount 10 --location ~ ~ ~10\` or \`/fb save 2 --location 0 64 0 --amount 5\`. From the console, use plain numbers, or \`~\` counts from the main world's spawn.
 
 ### Command blocks
 
@@ -919,7 +921,7 @@ Since 6.5.0 every bot fights at a **difficulty level** from 1 to 3. Every level 
 
 | Command or button | What it does |
 |---|---|
-| \`/fb spawn [count] --difficulty <1-3>\` | Spawns bots on a level. |
+| \`/fb spawn --difficulty <1-3> [--amount <count>]\` | Spawns bots on a level. \`/fb save <slot> --difficulty <1-3>\` too (6.5.2). |
 | \`/fb difficulty <bots> <1-3\\|easy\\|medium\\|hard>\` | Changes the level of bots you already have, straight away, even mid-fight. |
 | \`/fb difficulty <bots>\` | Says what level they fight at, and (one bot) its [fighting style](#fighting-styles). |
 | \`/fb difficulty <bots> default\` | Puts them back on the server's level. |
@@ -934,6 +936,8 @@ Since 6.5.0 every bot fights at a **difficulty level** from 1 to 3. Every level 
 - **Medium and Hard step out of spear charges (6.5.1).** Someone with a spear coming at them far faster than anyone runs (on a horse, or launched by a wind charge) on a line that would go through them: they see it and sidestep, about a person's reaction time later. Hard does most times, Medium about half the time, and sometimes it's too late.
 - **Medium and Hard eat at the right moments (6.5.1).** They don't eat on a timer: they wait until the last golden apple's extra hearts are gone, unless it's getting serious, and Hard waits until the other player can't hit it (out of reach, or stuck in a cobweb). Before, a Hard bot stuck in a cobweb ate four apples in a row while it was being hit.
 - **Medium and Hard cut out of cobwebs sooner (6.5.1),** and Hard cuts its way out between swings even with someone in reach.
+- **Medium and Hard restock from shulker boxes (6.5.2).** See [Shulker boxes](#shulker-boxes).
+- **Totems and shields (6.5.2):** Easy holds a totem whenever it has one; Medium and Hard keep blocking with their shield until their health is low. See [Keeping its gear like a player](#keeping-its-gear-like-a-player).
 - **How they compare:** in test duels on Paper 1.21.4, with both bots in the same kit, Hard beat Easy in all 8 duels on the release build, Hard beat Medium in 6 of 7, and Medium beat Easy in 7 of 9.
 - The debug log shows each bot's level when it spawns, and how many of its swings in a fight were sprint hits and crits.
 
@@ -1042,6 +1046,26 @@ Give a bot **end crystals** and **obsidian** (it uses obsidian or bedrock that's
 - Made for **fast-crystal servers**, where a crystal can be hit the moment it's placed: a place and a hit take two ticks. \`crystal.per-second\` (\`8\`) sets how fast it goes (1 to 20).
 - Give it **armour and totems**. Crystals hurt both sides, and a bot with no armour won't crystal at all, as nothing it could place would be worth it.
 - \`crystal.enabled\` turns it off, and **Crystal PvP** in a bot's settings switches it for one bot. A config from before 6.0.11 had crystals switched off while they were reworked; it's switched on once, when it updates.
+
+### Shulker boxes
+
+Since 6.5.2 bots use shulker boxes the way PvP players do.
+
+**Restocking (Medium and Hard).** A bot that runs low on something with a shulker box of it in its pack restocks: totems, golden apples, ender pearls, end crystals, obsidian, TNT minecarts, rails, arrows, XP bottles, wind charges, rockets or cobwebs. "Low" is 3 totems or fewer (\`shulkers.low-totems\`, the one in its hand counts), 4 golden apples, 16 crystals or obsidian, and so on. In a fight:
+
+1. It gets clear: an ender pearl away if it has one and isn't too low for the pearl's damage, then running until whoever it's fighting is well back. Hemmed in, it fights instead.
+2. It puts the box down beside it, looks at it and opens it. The lid opens as it does for a player.
+3. It takes what it's low on, a stack at a time, as fast as a person shift-clicks. When its pack is full it puts a stack of junk (dirt, cobblestone, gravel, netherrack, rotten flesh...) in the box to make room, then puts the rest of its junk away too. One stack of blocks stays, for building up and across.
+4. It closes the box, breaks it with its best pickaxe and picks it back up.
+
+Out of a fight it does it where it stands. Hit while it's in the box, or with someone close enough to hit it, it closes up and breaks the box if that's quick, or leaves it and fights. A whole restock takes a couple of seconds. It does it at most once every \`shulkers.restock-every-seconds\` (45). The ready-made **Crystal** loadout carries a shulker box of totems, and **Cart** one of TNT minecarts, rails and arrows. Give your own kits and saves a box of what they use.
+
+**Taking from shulker boxes (every level).** A box someone has just put down, like a re-gear in the middle of a fight, that a bot gets within reach of: it opens it and takes what it can use, the best first (totems, golden apples, pearls, crystals, good armour and weapons...), and leaves junk behind. Medium and Hard stop to fight when they're hit; Easy keeps grabbing. It never takes from:
+
+- a box put down more than \`shulkers.steal-minutes\` (5) ago, so the storage in people's bases is left alone
+- its own box, or one put down by someone on its own side (its group or ally)
+
+\`shulkers.steal: false\` and \`shulkers.restock: false\` turn them off. The debug log says each time, with what was taken.
 
 ### Fighting back
 
@@ -1354,7 +1378,15 @@ Bot gear wears out and breaks like yours: the game wears it down the same way, a
 - \`gear.mending-throw-angle\` (\`45\`): how far down it throws. \`0\` is straight ahead, \`90\` is at its feet.
 - \`gear.repair-after-fight-seconds\` (\`30\`): a bot standing about gets its gear back to full this long after its last fight. A bot that never fought, like a practice dummy, always has full gear.
 
-A bot mends until its Mending gear is back above 60%, or it runs out of bottles (20 seconds at most), backing off from you while it does. Hurt, it eats a gapple first, then goes back to the bottles. Bottles come in bursts with a short pause (\`gear.mending-burst\`).` },
+A bot mends until its Mending gear is back above 60%, or it runs out of bottles (20 seconds at most), backing off from you while it does. Hurt, it eats a gapple first, then goes back to the bottles. Bottles come in bursts with a short pause (\`gear.mending-burst\`).
+
+### Keeping its gear like a player
+
+Since 6.5.2 a bot looks after its gear in a fight, one piece at a time and about a second apart, the way a person right-clicks a piece on from their hotbar:
+
+- **The best armour it carries goes on** (\`gear.wear-best-armour\`). Protection counts as well as what the armour's made of, so a Protection IV diamond chestplate beats a plain netherite one. An empty armour slot is filled from its pack too.
+- **Nearly broken gear is saved** (\`gear.save-durability\`, 20). A piece of armour or a weapon without Mending that's this close to breaking is swapped for a spare of the same kind it carries, and kept for later. Gear with Mending stays on: the bot mends it with XP bottles. \`0\` lets each piece wear out.
+- **Totems and shields** (\`gear.totem-swap\`). With a shield in its offhand and a totem in its pack: \`auto\` (the default) has Easy bots always hold the totem, while Medium and Hard keep blocking with the shield, swap to the totem when their health drops to \`gear.totem-swap-health\` (50%) and swap back once it's well up again. \`always\` has every bot hold the totem, \`low-health\` has every bot swap like Medium and Hard, and \`off\` never swaps by itself.` },
   { id: "kits-and-saves", title: "Kits and saves",
     body: `\`/fb kits\` opens one screen, with **Kits** on one side and **Saves** on the other. \`/fb loads\` goes straight to the kits and \`/fb saves\` straight to the saves, each with a door (Back) to the screen with both; Esc closes it. Both hold up to seven loadouts and survive restarts.
 
@@ -1369,8 +1401,8 @@ Five loadouts come with FightBot, on the bottom row of the kits and saves screen
 | \`diamond-sword\` | Diamond sword and axe, shield, cobwebs, pearls, gapples, strength potions, a diamond pickaxe. Diamond armour with Protection II, Feather Falling II on the boots and Respiration I on the helmet (6.5.0). |
 | \`netherite-sword\` | Netherite sword, cobwebs, pearls, gapples, lots of strength potions. Netherite armour. |
 | \`mace\` | Mace with Wind Burst, an elytra and firework rockets, wind charges, pearls, cobwebs, totems. Netherite armour with Thorns. |
-| \`crystal\` | End crystals and obsidian, XP bottles, lots of totems. Netherite armour. |
-| \`cart\` | TNT minecarts and rails, a crossbow, flint and steel, totems. Netherite armour. |
+| \`crystal\` | End crystals and obsidian, XP bottles, lots of totems and a shulker box of 27 more for [restocking](#shulker-boxes) (6.5.2). Netherite armour. |
+| \`cart\` | TNT minecarts and rails, a crossbow, flint and steel, totems, and a shulker box of TNT minecarts, a stack of rails and a stack of arrows (6.5.2). Netherite armour. |
 
 All the armour has Mending and Unbreaking III, and none of them put potion effects on a bot. The Netherite kits' enchantments are at their normal maximum, and each carries a Netherite pickaxe with Efficiency V. The commands take their names too: \`/fb kit Bob mace\`, \`/fb save crystal\`, \`/fb kit --all cart\`. They can't be changed or deleted. Anything a Minecraft version doesn't have is left out.
 
@@ -1391,7 +1423,7 @@ In the screen, click a kit, then click as many bots as you like. Each one drops 
 | Command | What it does |
 |---|---|
 | \`/fb savegear <bot> [1-7]\` | Stores a bot's gear **and settings**. Leave out the number to use the first free slot. |
-| \`/fb save <1-7\\|ready-made> [count\\|--name <name>]\` | Spawns bots from a save, or wearing a ready-made loadout: \`/fb save mace 10\`, or \`/fb save mace --name Steve\` for one with that name. \`--location\` works on the end, as for \`/fb spawn\`. |
+| \`/fb save <1-7\\|ready-made> [--amount <count>\\|--name <name>]\` | Spawns bots from a save, or wearing a ready-made loadout: \`/fb save mace --amount 10\`, or \`/fb save mace --name Steve\` for one with that name. It takes every \`--\` word \`/fb spawn\` does (6.5.2): \`/fb save crystal --amount 5 --difficulty 3 --group red --location 0 64 0\`. A level given here wins over the one in the save. |
 | \`/fb delsave <1-7>\` | Deletes a save. |
 
 A save only remembers the settings you changed on that bot, so later config changes still reach everything else. Hover over a save to see which settings its bots spawn with.
@@ -1747,7 +1779,7 @@ More come with updates. Each bot speaks in one voice, so it always sounds like t
 | \`voice.custom.enabled\` | \`true\` | Whether files added to the server can be played at all. |
 | \`voice.custom.show-who-played\` | \`true\` | The chat note saying which file a bot is playing and who played it. \`false\`: no note, and everyone near the bot hears the file. Every play is still written to \`voice/plays.log\`. |` },
   { id: "ai-voice-chat", title: "AI voice chat",
-    body: `Talk to a bot in Simple Voice Chat and it answers out loud, in a word or two ("Hi", "Good"), then gets back to fighting. It only answers greetings and short questions - no small talk. It uses your own key with an AI company: **Groq** (the default - it has a free plan), **Google Gemini** or **OpenAI**.
+    body: `Talk to a bot in Simple Voice Chat and it answers out loud, in its own voice. Out of the box it answers greetings and short questions in a word or two ("Hi", "Good"), then gets back to fighting. Give it **lore** and longer answers (6.5.2) and it knows your server's story and its own past, and holds a real conversation. It uses your own key with an AI company: **Groq** (the default - it has a free plan), **Google Gemini** or **OpenAI**. A ChatGPT Plus or Claude Pro plan doesn't come with a key: a company's API is paid for separately, on its developer site.
 
 **Setting it up (Groq):**
 
@@ -1755,22 +1787,72 @@ More come with updates. Each bot speaks in one voice, so it always sounds like t
 2. In \`config.yml\`: \`ai.enabled: true\`, \`ai.provider: groq\`, and the key in \`ai.api-key\`. The web editor can switch AI chat on, but it never shows or sets the key: that only ever goes in the file on your own server.
 3. \`/fb reload\`, then \`/fb ai\`: it should say **listening**.
 
-**Talking to a bot:** stand within 8 blocks (\`ai.range\`), look at it and say something short. Only bots that talk in voice chat answer (\`/fb vc presence <bot> talks\`). With CPM on the server, bots stay quiet and don't answer (see [Player models](#player-models)). The first time a player is near one, they're told that what they say to it goes to the AI company. Nothing else they say is used.
+**Talking to a bot:** stand within 8 blocks (\`ai.range\`), look at it and say something. Only bots that talk in voice chat answer (\`/fb vc presence <bot> talks\`). With CPM on the server, bots stay quiet and don't answer (see [Player models](#player-models)). The first time a player is near one, they're told that what they say to it goes to the AI company. Nothing else they say is used. A bot remembers the last few things said in a chat (\`ai.memory\`), so it can follow a conversation; after \`ai.chat-again-minutes\` a new chat starts fresh. Asked whether it's a bot or an AI, it says yes, in its own way.
+
+**\`/fb ai ask <bot> <words>\`** (6.5.2) tries a bot by typing instead of talking - handy for testing lore without a microphone. It answers in chat, and out loud too if it can.
+
+### AI lore
+
+What bots know goes in \`plugins/FightBot/ai-lore/\` (6.5.2), as plain text, as long as you like. Bots use a change straight away: there's nothing to reload.
+
+| File | Who knows it |
+|---|---|
+| \`server.txt\` | Every bot: your server, its world, its story so far. |
+| \`groups/<group>.txt\` | Every bot in that group: its side, its plans, its enemies. |
+| \`bots/<name>.txt\` | One bot, by name: who it is, how it acts, what it remembers. A bot spawned with that name knows it straight away. |
+
+\`.md\` files work too. A file can start with settings, one a line, then the lore:
+
+\`\`\`
+voice: troy
+personality: grumpy
+length: medium
+---
+Bob123 is the miller of the river village. The raiders burned his mill last week
+and stole his diamond sword. He remembers every one of their faces...
+\`\`\`
+
+A bot's own file wins over its group's. **\`/fb ai lore <bot>\`** shows what a bot knows. The web editor's **AI lore** tab writes, uploads and edits these files, and the [AI lore maker](tools.html#lore) on the Tools page turns one long document into a file for each bot, group and the server.
+
+All of a bot's lore goes to the AI company with every answer, so long lore costs more, and free plans run out sooner. \`ai.lore-limit\` (16,000 characters) caps how much goes: a bot's own lore first, then its group's, then the server's.
+
+### Voices, personalities and answer length
+
+Every bot has its own **voice** and **personality** (6.5.2), picked from its name, so different bots sound and talk differently and a bot always keeps its own. They're kept by name: a bot removed and spawned again with the same name sounds and talks the same (\`ai-lore/voices.yml\` holds the ones changed by hand). A renamed bot keeps its own. Nothing else about a bot is kept this way.
+
+- **Personalities:** friendly, cocky, chill, shy, grumpy, funny, tryhard, polite, hyper, mysterious and sarcastic, or \`none\` (only its lore says how it talks). With Groq and OpenAI the bot says it in that tone of voice too.
+- **Voices:** Groq has autumn, diana, hannah, austin, daniel and troy; OpenAI has 13 (alloy, ash, nova, onyx and more); Gemini 30 (Kore, Puck, Zephyr and more).
+- **Answer length:** \`short\` (a few words: \`ai.words\`), \`medium\` (a sentence or two) or \`long\` (as long as the answer needs; \`ai.long-limit\` caps it). Long answers are said in pieces: Groq's talking model takes 200 characters a go, so one long answer can use several of its free plan's requests.
+
+| Command or button | What it does |
+|---|---|
+| \`/fb ai voice <bots> [voice\\|random\\|default]\` | A bot's voice. No voice: lists them. \`default\`: back to its own. |
+| \`/fb ai personality <bots> [personality\\|random\\|default]\` | How a bot talks. |
+| \`/fb ai length <bots> [short\\|medium\\|long\\|default]\` | How long its answers are. |
+| **AI voice and personality** in a bot's menu | The note block: click to change its voice, personality and answer length. |
+| The web editor's **AI lore** tab | The same, for every bot at once. |
 
 | Setting | Default | What it does |
 |---|---|---|
 | \`ai.enabled\` | \`false\` | AI chat at all. |
 | \`ai.provider\` | \`groq\` | \`groq\`, \`gemini\` or \`openai\`. |
 | \`ai.api-key\` | | Your key from that company. Never shown or set from the web editor - put it in \`config.yml\` yourself. |
-| \`ai.model\`, \`ai.listen-model\`, \`ai.speak-model\`, \`ai.voice\` | blank | Blank: FightBot's defaults. Groq: \`openai/gpt-oss-20b\` thinks, \`whisper-large-v3-turbo\` listens, \`canopylabs/orpheus-v1-english\` talks in the voice \`autumn\`. |
+| \`ai.length\` | \`short\` | How long answers are: \`short\`, \`medium\` or \`long\` (6.5.2). |
+| \`ai.words\` | \`3\` | Short answers: the most words (1-12). |
+| \`ai.long-limit\` | \`0\` | Long answers: the most characters (\`0\`: no limit). |
+| \`ai.memory\` | \`6\` | How much of a chat a bot remembers (0-20). |
+| \`ai.lore-limit\` | \`16000\` | The most lore sent with each answer, in characters (\`0\`: no limit). |
+| \`ai.voice\` | blank | Blank: each bot its own voice. A voice's name: every bot uses it. |
+| \`ai.voices\` | blank | The voices bots get their own from (blank: all the company has). |
+| \`ai.personality\` | blank | Blank: each bot its own. One of the personalities: every bot. |
+| \`ai.model\`, \`ai.listen-model\`, \`ai.speak-model\` | blank | Blank: FightBot's defaults. Groq: \`openai/gpt-oss-20b\` thinks, \`whisper-large-v3-turbo\` listens, \`canopylabs/orpheus-v1-english\` talks. |
 | \`ai.range\` | \`8\` | How close you stand, facing the bot (2-32 blocks). |
 | \`ai.replies\` | \`0\` | Answers per chat. \`0\`: no limit. |
 | \`ai.limited-replies\` | \`2\` | For players with \`fightbot.ai.limited\` (see [LuckPerms](#luckperms)). |
-| \`ai.words\` | \`3\` | Longest answer, in words (1-12). |
-| \`ai.chat-again-minutes\` | \`5\` | After this long, a new chat can start. |
+| \`ai.chat-again-minutes\` | \`5\` | After this long, a new chat starts, and what was said is forgotten. |
 | \`ai.max-per-hour\` | \`120\` | Answers a server gives an hour at most (\`0\`: no limit). |
 
-When the key hits its limit, bots just stop answering and fight; FightBot pauses and tries again later. **\`/fb ai\`** shows whether it's listening, which bots can answer, the last thing it heard and the last answer. **\`/fb ai watch\`** shows each step live in your chat while you test - *hearing you*, what the AI heard, what the bot says, or why nothing happened. With debug on, every step goes in the debug log too.` },
+When the key hits its limit, bots just stop answering and fight; FightBot pauses and tries again later. **\`/fb ai\`** shows whether it's listening, how long answers are, how much lore there is, which bots can answer, the last thing it heard and the last answer. **\`/fb ai watch\`** shows each step live in your chat while you test - *hearing you*, what the AI heard, what the bot says, or why nothing happened. With debug on, every step goes in the debug log too.` },
   { id: "emotes-and-player-models", title: "Emotes and player models",
     body: `Two mods that change how players look. Each needs its plugin on the server **and** the mod in the player's game - players without the mod see an ordinary bot.
 
@@ -1801,9 +1883,10 @@ With **Customizable Player Models** (CPM) on the server, each new bot wears one 
 - **see the bots that are on**, with their health, what they're doing, their group and where, and stop or remove them
 - **run the bots**: make them fight, roam or patrol, groups, kits, and each bot's own settings (new bots are only spawned in game)
 - **upload skins**, **voice lines**, **emotes** and **player models**, and play emotes on bots
+- **write AI lore** (6.5.2): make, edit, upload and delete lore files (only \`.txt\` and \`.md\`, and only into the lore folder), and pick each bot's voice, personality and answer length
 - **draw march shapes** by dragging bots onto a grid (6.4.10), and pick which one marches use
 - put bots **and players** in groups, or every bot at once
-- **read the debug logs**, follow one live, or download it
+- **read the debug logs**, follow one live, or download it, or **report a bug** with it (6.5.2): the report page opens with the log attached
 
 **On a network** (Velocity or BungeeCord), each server still has its own editor with \`/fb web\`. Or type **\`/fbp web\` on the proxy** for one link that covers every server: the editor shows a server picker at the top, and each server's own editor opens from there. Anyone with that link can change FightBot on every server, so it's only given to people with \`fightbot.proxy\`. \`/fbp web stop\` closes all of it.
 

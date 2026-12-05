@@ -701,6 +701,19 @@ function mountReportForm() {
     let t = 0;
     logBox.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => logBox.value.trim() && fillFrom(logBox.value), 400); });
   }
+  // 6.5.2: "Report a bug" on a log in the web editor - it left the log in this browser
+  try {
+    const kept = JSON.parse(localStorage.getItem("fightbot.reportLog") || "null");
+    if (kept && kept.text && Date.now() - kept.at < 30 * 60 * 1000) {
+      fillFrom(kept.text);
+      const box = document.getElementById("logs");
+      if (box) box.value = keepOf(kept.text);
+      when(status, "Attached " + kept.file + " from the web editor.");
+      if (state.user) localStorage.removeItem("fightbot.reportLog");   // (kept through signing in, if it sends you there)
+    } else if (kept) {
+      localStorage.removeItem("fightbot.reportLog");
+    }
+  } catch (e) { /* no storage here: pick the file instead */ }
   const fileInput = $("#logFile");
   if (fileInput) {
     fileInput.addEventListener("change", async () => {
@@ -736,6 +749,7 @@ function mountReportForm() {
       };
       FIELDS.forEach(f => payload[f] = f === "logs" ? keepOf(val(f)) : val(f).slice(0, 20000));
       const ref = await addDoc(collection(db, "reports"), payload);
+      try { localStorage.removeItem("fightbot.reportLog"); } catch (e) { /* fine */ }
       location.href = "reports.html?id=" + ref.id;
     } catch (e) {
       when(status, friendly(e), true);

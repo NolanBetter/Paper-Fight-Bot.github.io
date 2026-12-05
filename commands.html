@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands — Paper Fight Bot</title>
+<meta name="description" content="Every Paper Fight Bot command by topic, with examples - and a search that finds the command, or the setting, for what you want bots to do.">
+<meta property="og:title" content="Commands — Paper Fight Bot">
+<meta property="og:description" content="Every Paper Fight Bot command by topic, with examples, and a search that finds the right one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/commands.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="commands.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead">
+  <div class="wrap">
+    <h1>Commands</h1>
+    <p class="lede">Type a command to see how it goes on, or say what you want bots to do.</p>
+  </div>
+</div>
+
+<section class="tight cx">
+  <div class="wrap">
+    <div class="cx-chat" role="search">
+      <label class="cx-slash" for="cxq">/</label>
+      <input id="cxq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
+        placeholder="fb spawn 5 --difficulty 3, or: make bots guard me"
+        aria-describedby="cxHint" aria-controls="cxOut">
+    </div>
+    <p class="cx-hint" id="cxHint">Searches every command and every setting in config.yml. Press <kbd>/</kbd> to jump here.</p>
+    <div id="cxOut" class="cx-out" aria-live="polite"></div>
+
+    <nav class="cx-index" aria-label="Topics" id="cxIndex"></nav>
+    <p class="cx-legend">In a command, <span class="cx-ph">&lt;angle brackets&gt;</span> are what you fill in and
+      <span class="cx-ph">[square brackets]</span> can be left out. Where it says <span class="cx-ph">&lt;bots&gt;</span>:
+      a bot's name, <code>--all</code>, <code>--free</code> (every bot not in a group), <code>--group &lt;group&gt;</code> or
+      <code>--ally &lt;ally&gt;</code>. <code>/fb</code> is short for <code>/fightbot</code>; you need <code>fightbot.use</code>, which ops have.</p>
+    <div id="cxAll"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/commands.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools — Paper Fight Bot</title>
+<meta name="description" content="Make Paper Fight Bot files in your browser: a botnames.yml from any name lists, and AI lore files for your bots.">
+<meta property="og:title" content="Tools — Paper Fight Bot">
+<meta property="og:description" content="Make Paper Fight Bot files in your browser: bot names and AI lore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/tools.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead">
+  <div class="wrap">
+    <h1>Tools</h1>
+    <p class="lede">Make FightBot's files here instead of by hand. It all happens in your browser: nothing you paste or pick is uploaded.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="tl-pick" role="tablist" aria-label="Tools">
+      <button class="tl-tab" role="tab" id="tab-names" aria-controls="names" aria-selected="true">
+        <span class="tl-file">botnames.yml</span><span class="tl-tabname">Name list converter</span>
+        <span class="tl-tabwhat">Any name lists in, the file bots take names from out.</span></button>
+      <button class="tl-tab" role="tab" id="tab-lore" aria-controls="lore" aria-selected="false">
+        <span class="tl-file">ai-lore/</span><span class="tl-tabname">AI lore maker</span>
+        <span class="tl-tabwhat">What your bots know and how they talk, as files FightBot reads.</span></button>
+    </div>
+
+    <!-- ------------------------------------------------ names -->
+    <div id="names" class="tl-tool" role="tabpanel" aria-labelledby="tab-names">
+      <div class="tl-grid">
+        <div class="form glass tl-panel">
+          <label for="ncFile">Name lists <span class="opt">.txt, .json, .yml, .yaml or .csv - as many as you like</span></label>
+          <div class="tl-drop" id="ncDrop" tabindex="0" role="button" aria-label="Choose name list files">
+            <b>Drop files here</b> or click to choose
+          </div>
+          <input type="file" id="ncFile" multiple accept=".txt,.json,.yml,.yaml,.csv,.tsv,text/plain,text/csv,application/json" hidden>
+          <ul class="tl-files" id="ncFiles"></ul>
+          <label for="ncPaste">Or paste names <span class="opt">one a line, comma separated, JSON or YAML</span></label>
+          <textarea id="ncPaste" rows="5" class="mono" placeholder="jake2011&#10;SleepyPanda&#10;itz_ava"></textarea>
+          <label for="ncExtra">More words to block <span class="opt">optional, comma separated</span></label>
+          <input type="text" id="ncExtra" placeholder="ez, noob">
+          <div class="tl-row">
+            <label class="tl-check"><input type="checkbox" id="ncFilter" checked> Leave out offensive names</label>
+            <label class="tl-inline" for="ncOrder">Order
+              <select id="ncOrder" class="ed-input tl-select">
+                <option value="keep">As they came</option>
+                <option value="az">A to Z</option>
+                <option value="shuffle">Shuffled</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">Extra words are blocked anywhere in a name, so <code>ez</code> also leaves out Ezra.</p>
+        </div>
+        <div class="form glass tl-panel">
+          <div class="tl-stats" id="ncStats"></div>
+          <details class="tl-dropped" id="ncDroppedBox" hidden>
+            <summary id="ncDroppedSum">Names left out</summary>
+            <ul id="ncDropped"></ul>
+          </details>
+          <pre class="tl-out" id="ncOut" tabindex="0" aria-label="botnames.yml"></pre>
+          <div class="tl-actions">
+            <button class="btn" type="button" id="ncDownload">Download botnames.yml</button>
+            <button class="btn ghost" type="button" id="ncCopy">Copy</button>
+            <button class="btn ghost" type="button" id="ncClear">Clear</button>
+          </div>
+          <p class="tl-said" id="ncSaid" role="status"></p>
+        </div>
+      </div>
+      <div class="note tl-how">
+        <b>Using it.</b> Put <code>botnames.yml</code> in <code>plugins/FightBot/</code> in place of the one there. Then set
+        <b>Where names come from</b> to <code>file</code> in <code>/fb settings</code> (or <code>identity.name-source: file</code>
+        in config.yml) and run <code>/fb reload</code>. Minecraft names aren't case sensitive, so Lena and LENA are one name and
+        only the first is kept.
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------ AI lore -->
+    <div id="lore" class="tl-tool" role="tabpanel" aria-labelledby="tab-lore" hidden>
+      <div class="tl-modes" role="radiogroup" aria-label="How to make it">
+        <label class="tl-mode"><input type="radio" name="loreMode" value="one" checked> One bot, from a form</label>
+        <label class="tl-mode"><input type="radio" name="loreMode" value="split"> Split one long document into files</label>
+      </div>
+
+      <div class="tl-grid" id="loreOne">
+        <div class="form glass tl-panel">
+          <label for="lmName">The bot's name <span class="opt">as you spawn it: /fb spawn --name Bob123</span></label>
+          <input type="text" id="lmName" maxlength="16" placeholder="Bob123" autocomplete="off" spellcheck="false">
+          <div class="tl-three">
+            <div>
+              <label for="lmCompany">AI company</label>
+              <select id="lmCompany" class="ed-input tl-select">
+                <option value="groq">Groq</option>
+                <option value="openai">OpenAI</option>
+                <option value="gemini">Gemini</option>
+              </select>
+            </div>
+            <div>
+              <label for="lmVoice">Voice</label>
+              <select id="lmVoice" class="ed-input tl-select"></select>
+            </div>
+            <div>
+              <label for="lmPers">Personality</label>
+              <select id="lmPers" class="ed-input tl-select"></select>
+            </div>
+          </div>
+          <label for="lmLength">Answers</label>
+          <select id="lmLength" class="ed-input tl-select"></select>
+          <label for="lmWho">Who they are</label>
+          <textarea id="lmWho" rows="4" placeholder="Bob123 is the miller of the river village..."></textarea>
+          <label for="lmAct">How they act and talk <span class="opt">optional</span></label>
+          <textarea id="lmAct" rows="3" placeholder="Short tempered with strangers, kind to children, calls everyone 'friend'..."></textarea>
+          <label for="lmRemember">What they remember <span class="opt">optional - anything that happened in your story</span></label>
+          <textarea id="lmRemember" rows="4" placeholder="The raiders burned his mill last week and stole his diamond sword..."></textarea>
+        </div>
+        <div class="form glass tl-panel">
+          <div class="tl-filehead"><span class="tl-path" id="lmPath">ai-lore/bots/Bob123.txt</span><span class="tl-count" id="lmCount"></span></div>
+          <pre class="tl-out" id="lmOut" tabindex="0" aria-label="The lore file"></pre>
+          <div class="tl-actions">
+            <button class="btn" type="button" id="lmDownload">Download</button>
+            <button class="btn ghost" type="button" id="lmCopy">Copy</button>
+          </div>
+          <p class="tl-said" id="lmSaid" role="status"></p>
+        </div>
+      </div>
+
+      <div class="tl-grid" id="loreSplit" hidden>
+        <div class="form glass tl-panel">
+          <label for="lsText">Your whole story <span class="opt">or pick a .txt or .md file</span></label>
+          <input type="file" id="lsFile" accept=".txt,.md,text/plain,text/markdown" class="filepick">
+          <textarea id="lsText" rows="16" class="mono" placeholder="# Server&#10;What every bot knows...&#10;&#10;# Group: raiders&#10;What the raiders know...&#10;&#10;# Bob123&#10;Who Bob123 is..."></textarea>
+          <p class="hint">A heading starts each part: <code># Server</code> for every bot, <code># Group: raiders</code> for a group,
+            and <code># Bob123</code> for one bot. Text above the first heading is for every bot. Under a heading,
+            <code>voice:</code>, <code>personality:</code> and <code>length:</code> lines set how that bot talks.
+            <button class="tl-link" type="button" id="lsExample">Try an example</button></p>
+        </div>
+        <div class="form glass tl-panel">
+          <div class="tl-filehead"><span class="tl-path">Files</span><span class="tl-count" id="lsCount"></span></div>
+          <ul class="tl-problems" id="lsProblems"></ul>
+          <div id="lsFiles" class="tl-split"></div>
+          <div class="tl-actions">
+            <button class="btn" type="button" id="lsZip">Download all (.zip)</button>
+          </div>
+          <p class="tl-said" id="lsSaid" role="status"></p>
+        </div>
+      </div>
+
+      <div class="note tl-how">
+        <b>Using it.</b> Put the files in <code>plugins/FightBot/ai-lore/</code>: a bot's in <code>bots/</code>, a group's in
+        <code>groups/</code>, and <code>server.txt</code> on its own. Or upload them on the <b>AI lore</b> tab of the web editor
+        (<code>/fb web</code>). Bots use them straight away. Needs FightBot 6.5.2 and AI chat on (<code>ai.enabled</code>).
+        <code>/fb ai ask Bob123 who are you</code> tries a bot by typing. All of a bot's lore goes to your AI company with every
+        answer, up to <code>ai.lore-limit</code> characters (16,000 at first), so long lore costs more.
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/tools.js"></script>
+</body>
+</html>

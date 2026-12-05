@@ -535,3 +535,7 @@ select.ed-input option{background:#1b1622;color:var(--text)}
 .ed-packbar{width:min(100%,460px);height:8px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden;margin:6px 0 10px}
 .ed-packbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffd98a);transition:width .25s}
 @media (max-width:560px){.ed-packs{grid-template-columns:1fr}}
+
+/* 6.5.2: the AI lore text */
+.ed-lore{width:100%;min-height:280px;resize:vertical;font-family:var(--mono);font-size:15px;line-height:1.55;white-space:pre-wrap}
+.ed-table select.ed-input{min-width:120px;padding-top:6px;padding-bottom:6px}

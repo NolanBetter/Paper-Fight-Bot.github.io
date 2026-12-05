@@ -27,10 +27,12 @@
       <a href="index.html">Home</a>
       <a href="install.html">Install</a>
       <a href="wiki.html">Wiki</a>
+      <a href="commands.html">Commands</a>
       <a href="faq.html">FAQ</a>
       <a href="updates.html">Updates</a>
       <a href="compare.html">Compare</a>
       <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
       <a href="report.html">Report</a>
       <a href="download.html" class="nav-dl">Download</a>
     </nav>
@@ -42,8 +44,8 @@
 <div class="phead">
   <div class="wrap">
     <h1>Bots that talk back</h1>
-    <p class="lede">Say something to a bot in voice chat and it answers out loud, in a word or two.
-      Ten minutes to set up, from 6.0.0.</p>
+    <p class="lede">Say something to a bot in voice chat and it answers out loud, in its own voice.
+      Ten minutes to set up, from 6.0.0. Lore and longer answers from 6.5.2.</p>
   </div>
 </div>
 
@@ -52,8 +54,10 @@
 
     <div class="note">
       <b>What it sounds like.</b> You: <i>&ldquo;Hello&rdquo;</i> &rarr; the bot: <i>&ldquo;Hi&rdquo;</i>.
-      You: <i>&ldquo;How&rsquo;s it going?&rdquo;</i> &rarr; <i>&ldquo;Good&rdquo;</i>. That is the whole idea:
-      it answers greetings and short questions, then gets back to fighting. No small talk, no speeches.
+      You: <i>&ldquo;How&rsquo;s it going?&rdquo;</i> &rarr; <i>&ldquo;Good&rdquo;</i>. Out of the box it
+      answers greetings and short questions, then gets back to fighting. From 6.5.2, give it
+      <a href="wiki.html#ai-lore">lore</a> and longer answers and it knows your server&rsquo;s story and its own past,
+      and holds a real conversation.
     </div>
 
     <h2>What you need</h2>
@@ -175,6 +179,29 @@
       </div>
     </div>
 
+    <h2 style="margin-top:44px">Lore, voices and longer answers (6.5.2)</h2>
+    <div class="spec">
+      <div class="spec-row">
+        <h3>What bots know</h3>
+        <p>Write it in <span class="cmd">plugins/FightBot/ai-lore/</span>: <span class="cmd">server.txt</span> for every bot,
+          <span class="cmd">groups/&lt;group&gt;.txt</span> for a group, <span class="cmd">bots/&lt;name&gt;.txt</span> for one bot,
+          as long as you like. The web editor&rsquo;s <b>AI lore</b> tab and the <a href="tools.html#lore">AI lore maker</a>
+          make them for you. <span class="cmd">/fb ai ask &lt;bot&gt; &lt;words&gt;</span> tries a bot by typing.</p>
+      </div>
+      <div class="spec-row">
+        <h3>How each bot talks</h3>
+        <p>Every bot has its own voice and personality, kept by its name. Change one with
+          <span class="cmd">/fb ai voice</span>, <span class="cmd">/fb ai personality</span> and
+          <span class="cmd">/fb ai length</span>, or the note block in its menu.</p>
+      </div>
+      <div class="spec-row">
+        <h3>What it costs</h3>
+        <p>All of a bot&rsquo;s lore goes with every answer (up to <span class="cmd">ai.lore-limit</span>, 16,000
+          characters), and a long answer is spoken in pieces of 200 characters on Groq, so longer chats use your
+          plan up faster.</p>
+      </div>
+    </div>
+
     <h2 style="margin-top:44px">The other settings</h2>
     <div class="tw">
       <table>
@@ -182,14 +209,21 @@
         <tbody>
           <tr><td><span class="cmd">ai.range</span></td><td>8</td>
               <td>How close you stand, facing the bot (2&ndash;32 blocks).</td></tr>
+          <tr><td><span class="cmd">ai.length</span></td><td>short</td>
+              <td><span class="cmd">short</span> (a few words), <span class="cmd">medium</span> (a sentence or two) or
+                <span class="cmd">long</span> (no limit) &mdash; 6.5.2.</td></tr>
           <tr><td><span class="cmd">ai.words</span></td><td>3</td>
-              <td>Longest answer, in words (1&ndash;12).</td></tr>
+              <td>Short answers: the most words (1&ndash;12).</td></tr>
+          <tr><td><span class="cmd">ai.memory</span></td><td>6</td>
+              <td>How much of a chat a bot remembers (6.5.2).</td></tr>
           <tr><td><span class="cmd">ai.replies</span></td><td>0</td>
               <td>Answers per chat. <span class="cmd">0</span> means no limit.</td></tr>
           <tr><td><span class="cmd">ai.chat-again-minutes</span></td><td>5</td>
               <td>After this long, a new chat starts.</td></tr>
           <tr><td><span class="cmd">ai.voice</span></td><td>blank</td>
-              <td>Blank is <span class="cmd">autumn</span>. Any of Groq&rsquo;s voices for its talking model.</td></tr>
+              <td>Blank: each bot its own voice (6.5.2). A voice&rsquo;s name, like <span class="cmd">troy</span>: every bot uses it.</td></tr>
+          <tr><td><span class="cmd">ai.personality</span></td><td>blank</td>
+              <td>Blank: each bot its own. Or one for every bot: friendly, cocky, grumpy&hellip;</td></tr>
           <tr><td><span class="cmd">ai.model</span>, <span class="cmd">ai.listen-model</span>,
                   <span class="cmd">ai.speak-model</span></td><td>blank</td>
               <td>Blank uses Groq&rsquo;s own. Only change these if Groq renames a model.</td></tr>
@@ -217,9 +251,11 @@
   <div class="wrap f-in">
     <a href="install.html">Install</a>
     <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
     <a href="faq.html">FAQ</a>
     <a href="updates.html">Updates</a>
     <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
     <a href="download.html">Download</a>
     <a href="#" data-modrinth>Modrinth</a>
     <a href="#" data-discord>Discord</a>

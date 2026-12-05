@@ -102,7 +102,7 @@ let botList = [];                 // the last bots we were sent
 const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 const findBot = n => botList.find(x => same(x.name, n));
 const listHas = (list, n) => (list || []).some(x => same(x, n));
-const tabs = ["settings", "bots", "teams", "formations", "skins", "emotes", "voice", "debug"];
+const tabs = ["settings", "bots", "teams", "formations", "skins", "emotes", "voice", "lore", "debug"];
 let current = "settings";
 
 /* The opening card's three steps - finding the server, the private line, and
@@ -668,7 +668,7 @@ function show(name) {
 
   const load = {
     settings: loadSettings, bots: loadBots, teams: loadTeams, formations: loadFormations,
-    skins: loadSkins, emotes: loadEmotes, voice: loadVoice, debug: loadDebug
+    skins: loadSkins, emotes: loadEmotes, voice: loadVoice, lore: loadLore, debug: loadDebug
   }[name];
   load().catch(e => toast(e.message, true));
 }
@@ -2448,6 +2448,165 @@ $("voiceUpload").addEventListener("click", async () => {
   }
 });
 
+// ============================================================ AI lore (6.5.2)
+
+let loreData = null, loreOpen = null;
+
+async function loadLore() {
+  busy($("loreFiles"), "Reading the lore\u2026");
+  let d;
+  try {
+    d = await ed.listLore();
+  } catch (e) {
+    // an older FightBot: no AI lore there yet
+    $("loreOld").hidden = false;
+    $("loreFiles").replaceChildren();
+    $("loreBots").replaceChildren();
+    $("loreStatus").textContent = "";
+    return;
+  }
+  $("loreOld").hidden = true;
+  showLore(d);
+}
+
+const loreName = path => path.replace(/^(bots|groups)\//, "").replace(/\.(txt|md)$/i, "");
+
+function showLore(d) {
+  loreData = d;
+  const said = { short: "a few words", medium: "a sentence or two", long: "as long as the answer needs" };
+  $("loreStatus").textContent = (d.enabled ? "AI chat is on" : "AI chat is off (ai.enabled in Settings)")
+    + (d.provider ? ", using " + d.provider : "") + ". Answers: " + (said[d.length] || d.length)
+    + ". Up to " + (d.loreLimit ? d.loreLimit.toLocaleString() + " characters" : "all") + " of a bot's lore go with each answer.";
+
+  const t = $("loreFiles");
+  t.replaceChildren();
+  for (const f of d.files || []) {
+    const kind = f.path.startsWith("bots/") ? "one bot" : f.path.startsWith("groups/") ? "a group" : "every bot";
+    t.append(el("tr", {},
+      el("td", {}, el("b", { text: f.path })),
+      el("td", { class: "muted", text: [kind, kb(f.bytes), new Date(f.modified).toLocaleString()].join(" \u00b7 ") }),
+      el("td", { class: "acts" },
+        el("button", { class: "btn ghost sm", text: "Open", onclick: () => openLore(f.path).catch(e => toast(e.message, true)) }),
+        el("button", { class: "btn ghost sm", text: "Download", onclick: () => downloadLore(f.path).catch(e => toast(e.message, true)) }),
+        el("button", { class: "btn ghost sm", text: "Delete", disabled: readOnly,
+          onclick: () => confirm("Delete " + f.path + "?") && ed.deleteLore(f.path).then(showLore, e => toast(e.message, true)) }))));
+  }
+  if (!(d.files || []).length) {
+    t.append(el("tr", {}, el("td", { class: "muted", text: "No lore yet. Make a file below, or upload one." })));
+  }
+
+  // how each bot talks
+  const b = $("loreBots");
+  b.replaceChildren();
+  const pick = (bot, what, options, now, from) => {
+    // set by a lore file: that wins, so it's shown and can be changed there
+    if (/lore file/.test(from || "")) {
+      const fixed = el("select", { class: "ed-input", disabled: true, "aria-label": bot.name + " " + what,
+        title: "Set by " + from + " - change it there" });
+      fixed.append(el("option", { value: "", text: "from lore: " + now }));
+      return fixed;
+    }
+    const sel = el("select", { class: "ed-input", disabled: readOnly, "aria-label": bot.name + " " + what });
+    sel.append(el("option", { value: "", text: "its own" + (from && !/chosen/.test(from) ? " (" + now + ")" : "") }));
+    for (const o of options) sel.append(el("option", { value: o.id || o, text: o.label || o }));
+    sel.value = /chosen/.test(from || "") ? now : "";
+    sel.title = from ? "From: " + from : "";
+    sel.addEventListener("change", () => ed.setAi(bot.name, what, sel.value || null).then(showLore, e => { toast(e.message, true); loadLore(); }));
+    return sel;
+  };
+  for (const bot of d.bots || []) {
+    b.append(el("tr", {},
+      el("td", {}, el("b", { text: bot.name }), bot.hasLore ? el("span", { class: "muted", text: "  has lore" }) : null),
+      el("td", {}, pick(bot, "voice", d.voices || [], bot.voice, bot.voiceFrom)),
+      el("td", {}, pick(bot, "personality", d.personalities || [], bot.personality, bot.personalityFrom)),
+      el("td", {}, pick(bot, "length", d.lengths || [], bot.length, bot.lengthFrom))));
+  }
+  if (!(d.bots || []).length) b.append(el("tr", {}, el("td", { class: "muted", text: "No bots in the game right now." })));
+}
+
+async function openLore(path) {
+  const r = await ed.getLore(path);
+  loreOpen = path;
+  $("loreEditCard").hidden = false;
+  $("loreEditName").textContent = path;
+  $("loreText").value = r.text || "";
+  countLore();
+  $("loreText").readOnly = readOnly;
+  $("loreSave").disabled = readOnly;
+  $("loreEditCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function countLore() {
+  const n = $("loreText").value.length;
+  const cap = loreData && loreData.loreLimit;
+  $("loreCount").textContent = n.toLocaleString() + " characters" + (cap && n > cap ? " \u2014 more than the " + cap.toLocaleString() + " sent with each answer" : "");
+}
+$("loreText").addEventListener("input", countLore);
+
+$("loreSave").addEventListener("click", async () => {
+  if (!loreOpen) return;
+  try {
+    showLore(await ed.saveLore(loreOpen, $("loreText").value, true));
+    toast("Saved " + loreOpen + ".");
+  } catch (e) { toast(e.message, true); }
+});
+$("loreClose").addEventListener("click", () => { loreOpen = null; $("loreEditCard").hidden = true; });
+
+/** The path a new file goes to: server.txt, groups/<name>.txt or bots/<name>.txt. */
+function lorePath(kind, name, ext = "txt") {
+  if (kind === "server") return "server." + ext;
+  const clean = String(name || "").trim();
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(clean)) throw new Error("Names are letters, numbers, - and _ (up to 40).");
+  return kind + "/" + clean + "." + ext;
+}
+
+$("loreNew").addEventListener("click", async () => {
+  try {
+    const path = lorePath($("loreKind").value, $("loreName").value);
+    const exists = (loreData && loreData.files || []).some(f => f.path.toLowerCase() === path.toLowerCase());
+    if (!exists) {
+      const start = path.startsWith("bots/")
+        ? "personality: friendly\nlength: medium\n---\n" + loreName(path) + " is "
+        : "";
+      showLore(await ed.saveLore(path, start, false));
+    }
+    await openLore(path);
+  } catch (e) { toast(e.message, true); }
+});
+
+$("loreUpload").addEventListener("click", async () => {
+  const f = $("loreFile").files && $("loreFile").files[0];
+  if (!f) return toast("Pick a .txt or .md file first.", true);
+  const ext = (f.name.match(/\.(txt|md)$/i) || [])[1];
+  if (!ext) return toast("Only .txt and .md files can be uploaded as lore.", true);
+  if (loreData && f.size > (loreData.maxFile || 200000)) return toast("That's too big for a lore file.", true);
+  try {
+    const text = await f.text();
+    if (/\u0000/.test(text)) return toast("That isn't a text file.", true);
+    const kind = $("loreKind").value;
+    const name = $("loreName").value.trim() || f.name.replace(/\.(txt|md)$/i, "");
+    const path = lorePath(kind, name, ext.toLowerCase());
+    try {
+      showLore(await ed.saveLore(path, text, false));
+    } catch (e) {
+      if (!/already/i.test(e.message) || !confirm(e.message + "\n\nReplace it?")) throw e;
+      showLore(await ed.saveLore(path, text, true));
+    }
+    toast("Uploaded " + path + ".");
+    $("loreFile").value = "";
+  } catch (e) { toast(e.message, true); }
+});
+
+async function downloadLore(path) {
+  const r = await ed.getLore(path);
+  const url = URL.createObjectURL(new Blob([r.text || ""], { type: "text/plain" }));
+  const a = el("a", { href: url, download: path.replace("/", "-") });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
 // ============================================================ debug logs
 
 const PAGE = 262144;          // how much of a log to pull at a time
@@ -2490,7 +2649,9 @@ function showDebug(d) {
       el("td", { class: "muted", text: new Date(f.modified).toLocaleString() }),
       el("td", { class: "acts" },
         el("button", { class: "btn ghost sm", text: "View", onclick: () => view(f).catch(e => toast(e.message, true)) }),
-        el("button", { class: "btn ghost sm", text: "Download", onclick: () => download(f).catch(e => toast(e.message, true)) }))));
+        el("button", { class: "btn ghost sm", text: "Download", onclick: () => download(f).catch(e => toast(e.message, true)) }),
+        el("button", { class: "btn ghost sm", text: "Report a bug", title: "Opens the bug report page with this log attached",
+          onclick: ev => reportWith(f, ev.currentTarget).catch(e => toast(e.message, true)) }))));
   }
   if (!(d.files || []).length) {
     t.append(el("tr", {}, el("td", { class: "muted", text: "No logs yet. Turn logging on, then make the bug happen." })));
@@ -2550,6 +2711,44 @@ async function download(f) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+/**
+ * 6.5.2: report a bug with this log. The report keeps a log's start (versions,
+ * plugins, settings) and its last part, so only those are fetched. The page
+ * picks it up from this browser when it opens - after signing in, too.
+ */
+async function reportWith(f, btn) {
+  const HEAD = 30000, CAP = 150000;
+  const was = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Fetching\u2026";
+  try {
+    let text;
+    if (f.bytes <= CAP) {
+      const parts = [];
+      for (let at = 0; at < f.bytes;) {
+        const r = await ed.getDebug(f.file, at, 524288);
+        if (!r.length) break;
+        parts.push(r.text);
+        at += r.length;
+      }
+      text = parts.join("");
+    } else {
+      const head = await ed.getDebug(f.file, 0, HEAD);
+      const tail = await ed.getDebug(f.file, -(CAP - HEAD - 80), CAP - HEAD - 80);
+      text = head.text + "\n\n[... " + Math.round((f.bytes - CAP) / 1000) + "KB from the middle left out ...]\n\n" + tail.text;
+    }
+    try {
+      localStorage.setItem("fightbot.reportLog", JSON.stringify({ file: f.file, text, at: Date.now() }));
+    } catch (e) {
+      throw new Error("Your browser wouldn't hold the log for the report page. Download it and pick it there instead.");
+    }
+    window.open("../report.html#from-editor", "_blank");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = was;
+  }
 }
 
 /** New lines while following live. Appended as text nodes, never by rewriting

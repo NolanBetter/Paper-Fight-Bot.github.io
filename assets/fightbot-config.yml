@@ -32,6 +32,29 @@ config-version: 6.4.6
 #   potions, water buckets and cobwebs.
 # ══════════════════════════════════════════════════════════════════════
 
+# ── Difficulty ──────────────────────────────────────────────────────
+# How well bots fight, 1 to 3, in every kind of fight. Every level plays by
+# the game's own rules - no extra damage, reach, speed or health - only how
+# they play changes.
+#   1 Easy:   the bots as they've always been - the settings below, as set.
+#   2 Medium: a decent player - quicker hands, swings nearer full charge,
+#             more sprint hits, keeps its distance, eats in the fight and
+#             only runs off when it's really low.
+#   3 Hard:   a skilled PvP player - swings on full charge, a sprint hit
+#             nearly every swing, strafes while it recharges, holds the edge
+#             of its reach, and eats mid-fight instead of running off.
+# This is the level of every bot that hasn't been given its own, with
+# /fb spawn --difficulty <1-3>, /fb difficulty <bots> <1-3>, or the
+# Difficulty button in a bot's settings.
+difficulty: 1
+
+# Each bot fights with its own habits, as people do: some rush in close and
+# some keep back a little, some sprint-jump everywhere, some crit a lot,
+# some strafe more, some have quicker hands. A bot's habits are drawn when
+# it first spawns and stay with it. On average each level is just as strong
+# either way. false: every bot fights the same, as they did before 6.5.1.
+personality: true
+
 # ── Bot stats ───────────────────────────────────────────────────────
 # How often (0.0 to 1.0) a bot jumps to land a critical hit. Like a
 # player, it jumps and swings on the way down - the game decides if it's a
@@ -245,6 +268,45 @@ gear:
   # Replacing broken gear from the inventory
   replace-broken: true
   replace-delay-ticks: 30    # pause before swapping in fresh gear (30 = 1.5s)
+  # Keeping its gear the way a player does (6.5.2), one piece at a time:
+  # Puts on the best armour it carries. Protection counts as well as what the
+  # armour's made of: a Protection IV diamond chestplate beats a plain
+  # netherite one.
+  wear-best-armour: true
+  # Armour or a weapon without Mending this close to breaking (durability
+  # left) is swapped for a spare of the same kind it carries, and kept for
+  # later. 0: it uses each piece till it breaks.
+  save-durability: 20
+  # A shield in its offhand and a totem in its pack: when it holds the totem.
+  #   auto        Easy bots always hold the totem. Medium and Hard keep blocking
+  #               with the shield, swap to the totem when their health is low,
+  #               and back to the shield once it's up again.
+  #   always      every bot holds the totem
+  #   low-health  every bot swaps when its health is low, and back again after
+  #   off         it doesn't swap by itself (an empty offhand still takes a
+  #               totem first)
+  totem-swap: auto
+  totem-swap-health: 50      # "low": health (absorption included) at or under this % of its most
+
+# ── Shulker boxes (6.5.2) ───────────────────────────────────────────
+# Taking from a shulker box someone has just put down - a re-gear in the
+# middle of a fight: a bot that gets within reach of one opens it and takes
+# what it can use, totems and golden apples first. Every level does it. Only
+# boxes put down in the last steal-minutes count, so bots never empty the
+# storage in people's bases - and never their own side's.
+shulkers:
+  steal: true
+  steal-minutes: 5
+  # Restocking (Medium and Hard): a bot running low on something - totems,
+  # golden apples, crystals, obsidian, carts, rails, arrows, pearls, XP
+  # bottles, wind charges, rockets - with a shulker box of it in its pack
+  # gets clear of the fight (an ender pearl away, if it has one), puts the box
+  # down, opens it, takes what it needs, swaps its junk (dirt, cobblestone)
+  # into the box, breaks it and picks it back up. Out of a fight it does it
+  # where it stands. The Crystal and Cart loadouts carry one.
+  restock: true
+  restock-every-seconds: 45   # at most once this often
+  low-totems: 3               # "low" on totems: this many or fewer, the one in its hand included
 
 # ── Mace PvP (needs a 1.21+ server for maces & wind charges) ─────────
 # Bots fight with the mace the way players do, using the game's own rules:
@@ -404,6 +466,29 @@ groups:
   # group. With death.hardcore on, a dead bot spectating is still listed in
   # its group. /fb remove and /fb groupremove still take bots out.
   keep-after-death: false
+  # Skins for a group (6.4.14). Each group has a folder of its own,
+  # plugins/FightBot/skins/groups/<group>/ - put 64x64 skin PNGs in it, and/or
+  # a names.txt of Minecraft accounts (one a line) whose skins they borrow,
+  # then /fb reload. A bot wears one of its group's skins when it spawns in
+  # the group (/fb spawn 5 --group red, a restart, a scene). The Update skin
+  # button - in a bot's settings, or every bot's switches - changes bots now.
+  # A group with no skins uses skin-source, like any other bot.
+  skins:
+    change-on-join: false # true: a bot added to a group with skins puts one on straight away
+    restore-on-leave: false # true: a bot taken out of its group goes back to the skin it had before
+
+# ── Allies ──────────────────────────────────────────────────────────
+# An ally is groups on one team (/fb allies): /fb allycreate navy, then
+# /fb allyadd navy <group>. A group is in one ally at a time, and players
+# come in through their groups. Groups in one ally are teammates -
+# groups.friendly-fire covers them all - and "--ally navy" works wherever
+# "--group" does, each group doing it on its own (/fb roamingfree --ally
+# navy). /fb allyfight navy pirates: two allies in one-on-one duels.
+allies:
+  # A roaming or patrolling bot that's attacked gets help from its own
+  # group. true: bots of the other groups in its ally roaming or patrolling
+  # nearby come too. false: only its own group.
+  help-each-other: true
 
 # ══════════════════════════════════════════════════════════════════════
 #   4. MARCHING AND FORMATIONS
@@ -530,6 +615,25 @@ building:
 # that stops to look at some grass will now and then pull it up, too.
 mining:
   enabled: true  # false: bots never break blocks, pickaxe or not
+
+# ── Boats ───────────────────────────────────────────────────────────
+# Push an idle bot into a boat, the way you push a mob in, and it gets in -
+# two to a boat. A bot doing anything else (fighting, roaming, an action)
+# doesn't. In a boat, fights, following, roaming, patrolling, walking to a
+# point and /fb action boat have it paddle there across the water; at the
+# shore or a ship it gets out and goes on, climbing aboard if it can. The
+# boat is left floating where it was.
+boats:
+  ride: true   # false: bots never get into boats (a switch per bot, too)
+  # A bot in a boat with someone to fight in reach:
+  #   smart:   someone in a boat, it hits them from its own; someone on
+  #            land, a dock or a ship, it gets out and goes for them
+  #   stay:    it always fights from its boat
+  #   get-out: it always gets out and fights on foot
+  fight-from-boat: smart
+  # A bot carrying a boat, with water between it and who it's after, puts
+  # the boat down, paddles across and leaves it at the other side.
+  place-own: true
 
 # ══════════════════════════════════════════════════════════════════════
 #   6. ROAMING AND PATROLLING
@@ -971,27 +1075,53 @@ voice:
 
 # ── AI chat ─────────────────────────────────────────────────────────
 # Talk to a bot in Simple Voice Chat - stand by it, face it, say something -
-# and it answers out loud in a word or two ("Hi", "Good"), then gets back to
-# fighting. It uses your own key for Groq, Google Gemini or OpenAI, so it
-# costs what they charge (Groq and Gemini have free plans, with limits - the
-# newest Gemini models may need billing on). When the key hits its limit,
-# bots just stop answering. Players are told, the first time they're near a
-# bot, that what they say to it goes to that company. Only bots that talk in
-# voice chat answer (voice.* settings). /fb ai shows how it's going, and
-# /fb ai watch shows each step live in your chat while you test it.
+# and it answers out loud, in its own voice. It uses your own key for Groq,
+# Google Gemini or OpenAI, so it costs what they charge (Groq and Gemini have
+# free plans, with limits - the newest Gemini models may need billing on).
+# When the key hits its limit, bots just stop answering. Players are told,
+# the first time they're near a bot, that what they say to it goes to that
+# company. Only bots that talk in voice chat answer (voice.* settings).
+# /fb ai shows how it's going, /fb ai watch shows each step live in your chat
+# while you test it, and /fb ai ask <bot> <words> tries a bot by typing.
+#
+# Lore (6.5.2): what bots know goes in plugins/FightBot/ai-lore/ - server.txt
+# for every bot, groups/<group>.txt for a group, bots/<name>.txt for one bot
+# (who it is, how it acts, what it remembers). As long as you like; its
+# README.txt says how. A bot's voice, personality and answer length are kept
+# by its name, so a bot spawned again with the same name keeps them.
 ai:
   enabled: false          # true: players can chat with bots (needs an api-key below)
   provider: groq          # groq (has a free plan), gemini or openai
   api-key: ""             # from console.groq.com (Groq), aistudio.google.com (Gemini) or platform.openai.com
   model: ""               # blank: the default (gemini-3.8-flash / gpt-4o-mini / openai/gpt-oss-20b on Groq)
-  voice: ""               # blank: Kore (Gemini) / alloy (OpenAI) / autumn (Groq)
   range: 8                # talk to a bot this close (2-32 blocks), facing it
   replies: 0              # answers per chat (0: no limit) - then it just fights
   limited-replies: 2      # for players with fightbot.ai.limited: give that to your default
                           # group and take it off a rank you sell, and only they're limited
-  words: 3                # longest answer, in words (1-12)
-  chat-again-minutes: 5   # after this long, a new chat can start
+  chat-again-minutes: 5   # after this long, a new chat starts (and what was said is forgotten)
   max-per-hour: 120       # answers a server gives an hour at most (0: no limit)
+  # How long answers are: short (a few words - "words" below), medium (a
+  # sentence or two) or long (as long as the answer needs). A bot's lore file,
+  # its menu or /fb ai length can give one bot its own.
+  length: short
+  words: 3                # short answers: the most words (1-12)
+  long-limit: 0           # long answers: the most characters (0: no limit)
+  memory: 6               # how much of a chat a bot remembers: the last this many things said (0-20)
+  # The most lore sent with each answer, in characters, for a bot's own lore,
+  # its group's and the server's together (0: no limit). All of it goes to the
+  # AI every time, so long lore costs more and free plans run out sooner.
+  lore-limit: 16000
+  # How bots sound. Blank: each bot gets its own voice from the company's list,
+  # picked from its name, so different bots sound different and a bot keeps
+  # its voice. A voice's name (troy, nova, Kore...): every bot uses that one.
+  # /fb ai voice lists them.
+  voice: ""
+  voices: []              # the voices bots get their own from (blank: all the company has)
+  # How bots talk: friendly, cocky, chill, shy, grumpy, funny, tryhard,
+  # polite, hyper, mysterious or sarcastic - or none (only lore says). Blank:
+  # each bot gets its own from its name. Groq and OpenAI also say it in that
+  # tone of voice.
+  personality: ""
   # Only if a company renames its models (blank: FightBot's defaults):
   listen-model: ""        # speech-to-text (gpt-4o-mini-transcribe / whisper-large-v3-turbo on Groq)
   speak-model: ""         # text-to-speech (gemini-3.8-flash-tts / gpt-4o-mini-tts / canopylabs/orpheus-v1-english)

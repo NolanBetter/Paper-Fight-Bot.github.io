@@ -470,6 +470,12 @@ export class Editor {
   deleteVoice(name) { return this.request("voice.delete", { name }); }
   playVoice(line, bot) { return this.request("voice.play", { line, bot }); }
   setPresence(name, presence) { return this.request("voice.presence", { name, presence }); }
+  // 6.5.2: AI lore and how each bot talks
+  listLore() { return this.request("lore.list"); }
+  getLore(path) { return this.request("lore.get", { path }, { timeout: 60000 }); }
+  saveLore(path, text, overwrite = false) { return this.request("lore.save", { path, text, overwrite }, { timeout: 60000 }); }
+  deleteLore(path) { return this.request("lore.delete", { path }); }
+  setAi(bot, what, value) { return this.request("ai.set", { bot, what, value }); }
   listDebug() { return this.request("debug.list"); }
   getDebug(file, offset = 0, length = 262144) { return this.request("debug.get", { file, offset, length }); }
   liveDebug(on) { return this.request("debug.live", { on }); }
