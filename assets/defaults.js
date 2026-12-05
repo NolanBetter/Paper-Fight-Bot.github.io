@@ -921,7 +921,7 @@ Since 6.5.0 every bot fights at a **difficulty level** from 1 to 3. Every level 
 |---|---|
 | \`/fb spawn [count] --difficulty <1-3>\` | Spawns bots on a level. |
 | \`/fb difficulty <bots> <1-3\\|easy\\|medium\\|hard>\` | Changes the level of bots you already have, straight away, even mid-fight. |
-| \`/fb difficulty <bots>\` | Says what level they fight at. |
+| \`/fb difficulty <bots>\` | Says what level they fight at, and (one bot) its [fighting style](#fighting-styles). |
 | \`/fb difficulty <bots> default\` | Puts them back on the server's level. |
 | \`/fb difficulty\` | The server's level, and how to change it. |
 | **Difficulty** in a bot's menu | Click: Easy, Medium, Hard. Right-click: back to the server's level. |
@@ -931,8 +931,21 @@ Since 6.5.0 every bot fights at a **difficulty level** from 1 to 3. Every level 
 - A bot with its own level keeps it when it's **cloned, renamed, saved** (\`/fb savegear\`), put in a **scene**, or brought back **after a restart**. A bot on the server's level follows the config when you change it.
 - **What else changes with the level:** at Medium and Hard a bot re-totems faster, blocks a little more often, dodges mace dives better, and places crystals and TNT carts a little faster. A level never makes a bot slower than Easy: if you've made a setting quicker in the config, the quicker one stands.
 - **Medium and Hard never pearl to their death.** A pearl costs 5 health when it lands, so very low on health they eat instead of throwing one.
+- **Medium and Hard step out of spear charges (6.5.1).** Someone with a spear coming at them far faster than anyone runs (on a horse, or launched by a wind charge) on a line that would go through them: they see it and sidestep, about a person's reaction time later. Hard does most times, Medium about half the time, and sometimes it's too late.
+- **Medium and Hard eat at the right moments (6.5.1).** They don't eat on a timer: they wait until the last golden apple's extra hearts are gone, unless it's getting serious, and Hard waits until the other player can't hit it (out of reach, or stuck in a cobweb). Before, a Hard bot stuck in a cobweb ate four apples in a row while it was being hit.
+- **Medium and Hard cut out of cobwebs sooner (6.5.1),** and Hard cuts its way out between swings even with someone in reach.
 - **How they compare:** in test duels on Paper 1.21.4, with both bots in the same kit, Hard beat Easy in all 8 duels on the release build, Hard beat Medium in 6 of 7, and Medium beat Easy in 7 of 9.
 - The debug log shows each bot's level when it spawns, and how many of its swings in a fight were sprint hits and crits.
+
+### Fighting styles
+
+Since 6.5.1 **every bot fights with its own habits**, the way people do. Some rush in close and some keep back a little, some sprint-jump at people from far off, some go for crits more, some strafe and circle more, some have quicker hands or a snappier aim, and some eat a little sooner. Each bot's mix is picked at random when it first spawns and stays with it through restarts, renames and scenes. A clone gets a mix of its own.
+
+On average every level is just as strong as before: the habits spread bots out around their level instead of changing it. A crowd of 200 bots used to move as one, with their speed, sprinting and jumping differing by only a few percent between bots.
+
+- A bot's menu shows its style on the **Difficulty** button, and \`/fb difficulty <bot>\` says it too, for example "rushes in close, sprint-jumps a lot".
+- \`personality: false\` in config.yml makes every bot fight the same, as before 6.5.1.
+- The debug log shows each bot's style when it spawns.
 
 ### Hunting
 
@@ -1233,7 +1246,7 @@ Bots ride boats (6.4.13). Made for scenes on the water: a crew crossing the sea 
   { id: "the-settings-screens", title: "The settings screens",
     body: `\`/fb settings\` (or \`/fb edit\`) on its own opens **every setting in \`config.yml\` as screens**. Since 6.4.4 the first screen is laid out so a new server owner isn't faced with everything at once:
 
-- **Popular settings** comes first: the 22 settings most people change, on one screen. Difficulty (6.5.0), health, damage, pearls, shields, maces, crystals, carts, drops, hardcore, skins, names, march width, bridging, whether a busy bot has to be stopped first, how many bots players see, staff notices, what a bot does after a replay, keeping bots over a restart, and (6.4.8) idle glancing about, where marchers look, and mining.
+- **Popular settings** comes first: the 23 settings most people change, on one screen. Difficulty (6.5.0), personality (6.5.1), health, damage, pearls, shields, maces, crystals, carts, drops, hardcore, skins, names, march width, bridging, whether a busy bot has to be stopped first, how many bots players see, staff notices, what a bot does after a replay, keeping bots over a restart, and (6.4.8) idle glancing about, where marchers look, and mining.
 - **Every bot's switches** and **One bot's settings** sit beside it (below).
 - **The twelve groups** the config is in are underneath, for everything else: Fighting; Weapons and PvP styles; Orders and groups; Marching and formations; Walking, building and mining; Roaming and patrolling; Who the bots are; Bots that join, and the Player Cannon; Filming; Voice and AI; Performance; The server (6.4.8: there were eight, and building was hidden under marching). Each one opens its sections, and each section its settings, with what each one does, what it is now and its default. A setting you've changed is yellow.
 - **Quick actions** and the **Web editor** are along the bottom.
@@ -1260,7 +1273,7 @@ Hover over the head at the top to see the bot's health, group, what it's doing a
 | **Stop** | Stops whatever it's doing. |
 | **Heal** | Back to full health. |
 | **Update skin** | One of its group's skins, a different one each click, or its own skin back if it's out of a group. See [Group skins](#group-skins). |
-| **Difficulty** | How well it fights: click for Easy, Medium, Hard; right-click puts it back on the server's level. See [Difficulty levels](#difficulty-levels) (6.5.0). |
+| **Difficulty** | How well it fights: click for Easy, Medium, Hard; right-click puts it back on the server's level. It also shows the bot's [fighting style](#fighting-styles). See [Difficulty levels](#difficulty-levels) (6.5.0). |
 | **Roam** / **Patrol** | Sets it roaming or patrolling. |
 | **Reset settings** | Every switch goes back to the server's settings. |
 | **Remove bot** | **Shift-click** to remove it, so it can't happen by accident. |
@@ -1939,6 +1952,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | Setting | Default | What it does |
 |---|---|---|
 | \`difficulty\` | \`1\` | How well bots fight: 1 easy, 2 medium, 3 hard. See [Difficulty levels](#difficulty-levels) (6.5.0). |
+| \`personality\` | \`true\` | Each bot fights with its own habits. \`false\`: every bot fights the same. See [Fighting styles](#fighting-styles) (6.5.1). |
 | \`max-health\` | \`20.0\` | Bot health in HP. 20 is a real player's 10 hearts. |
 | \`max-move-speed\` | \`0.28\` | Top speed. |
 | \`crit-chance\` | \`0.30\` | Chance of a critical hit. |
