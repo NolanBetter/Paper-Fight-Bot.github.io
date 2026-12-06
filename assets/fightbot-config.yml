@@ -289,11 +289,11 @@ gear:
   totem-swap-health: 50      # "low": health (absorption included) at or under this % of its most
 
 # ── Shulker boxes (6.5.2) ───────────────────────────────────────────
-# Taking from a shulker box someone has just put down - a re-gear in the
-# middle of a fight: a bot that gets within reach of one opens it and takes
+# Taking from a shulker box someone has just put down - the other player's
+# re-gear: a bot in a fight that gets within reach of one opens it and takes
 # what it can use, totems and golden apples first. Every level does it. Only
 # boxes put down in the last steal-minutes count, so bots never empty the
-# storage in people's bases - and never their own side's.
+# storage in people's bases - and never their own side's, or out of a fight.
 shulkers:
   steal: true
   steal-minutes: 5

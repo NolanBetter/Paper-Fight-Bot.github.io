@@ -771,10 +771,11 @@ Since 6.5.2 bots use shulker boxes the way PvP players do.
 
 Out of a fight it does it where it stands. Hit while it's in the box, or with someone close enough to hit it, it closes up and breaks the box if that's quick, or leaves it and fights. A whole restock takes a couple of seconds. It does it at most once every `shulkers.restock-every-seconds` (45). The ready-made **Crystal** loadout carries a shulker box of totems, and **Cart** one of TNT minecarts, rails and arrows. Give your own kits and saves a box of what they use.
 
-**Taking from shulker boxes (every level).** A box someone has just put down, like a re-gear in the middle of a fight, that a bot gets within reach of: it opens it and takes what it can use, the best first (totems, golden apples, pearls, crystals, good armour and weapons...), and leaves junk behind. Medium and Hard stop to fight when they're hit; Easy keeps grabbing. It never takes from:
+**Taking from shulker boxes (every level).** In a fight, a box someone has just put down, like the other player's re-gear, that a bot gets within reach of: it opens it and takes what it can use, the best first (totems, golden apples, pearls, crystals, good armour and weapons...), and leaves junk behind. Medium and Hard stop to fight when they're hit; Easy keeps grabbing. It never takes from:
 
 - a box put down more than `shulkers.steal-minutes` (5) ago, so the storage in people's bases is left alone
 - its own box, or one put down by someone on its own side (its group or ally)
+- a box behind a wall, or any box while it isn't fighting
 
 `shulkers.steal: false` and `shulkers.restock: false` turn them off. The debug log says each time, with what was taken.
 
