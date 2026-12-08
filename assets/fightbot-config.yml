@@ -167,6 +167,14 @@ combat:
   # good player. A half-charged hit does far less, and only a charged one can
   # be a critical. Matters most for slow weapons: an axe, a mace, a trident.
   wait-for-charge: true
+  # How charged its swing is, on average, in % (6.5.3) - by level. Players
+  # don't wait for a full bar every time; each swing here is a little
+  # different, around this. A jump for a critical still waits for the charge a
+  # critical needs. 100: always a full bar, as before. 60 to 100.
+  hit-charge:
+    easy: 82
+    medium: 89
+    hard: 95
   # Axe fighting. A raised shield gets hit with the axe (use-axe-swap), which
   # knocks it out for 5 seconds - then the bot punishes while it's down.
   axe:
@@ -201,6 +209,16 @@ head-movement:
   natural: false
   turn-speed: 20      # the fastest it turns, in degrees per tick (20 ticks a second) - in a fight only with natural: true
   aim-drift: 2.5      # natural only: how far its aim wanders off your head, in degrees (0 = none)
+  # 6.5.3: turns speed up and slow down the way a person's do, instead of
+  # going round at full speed from the first tick - and a big one can flick a
+  # little past turn-speed. Everywhere, in a fight or not. false: as before.
+  smooth-turns: true
+  # 6.5.3: in a fight it holds its aim still while you're about where it's
+  # looking - within this many degrees - for a few ticks at a time, then puts
+  # it back on you, and moves its head up and down less. Players' heads are
+  # still nearly half the time; bots used to follow every move, every tick.
+  # 0: as before. 0 to 10.
+  steady-aim: 4.0
   # A bot with nothing to do glances about now and then, or looks at someone
   # close by for a few seconds, like a person standing around. Bots in a
   # formation, or told where to look with /fb look, stay still.
@@ -571,6 +589,14 @@ movement:
   # a block placed at the far end mid-jump (it can fumble that, like a player),
   # and wider ones are bridged out until 3 blocks are left, then jumped.
   gap-blocks: true
+  # 6.5.3 (Medium and Hard): up close in a fight, a bot that hasn't jumped for
+  # a while (for a critical, say) hops now and then as it strafes, the way
+  # players do - about this many times a minute. 0: only its other jumps.
+  close-jumps: 24
+  # 6.5.3 (Medium and Hard): up close, it walks while its swing charges and
+  # only sprints into the hit itself, as players mostly do. false: it sprints
+  # in a little sooner, as before.
+  close-walk: true
 
 # ── Building ────────────────────────────────────────────────────────
 # Bots can place blocks to reach you. There are two kinds, each with its own
@@ -615,6 +641,23 @@ building:
 # that stops to look at some grass will now and then pull it up, too.
 mining:
   enabled: true  # false: bots never break blocks, pickaxe or not
+
+# ── Hands (6.5.3) ───────────────────────────────────────────────────
+# A tool or block a bot has just taken out - a pickaxe to mine, blocks to
+# build, a water bucket, a shulker box - it holds where people can see it for
+# a moment before it uses it, a little different each time, as a player
+# does. Pearls, golden apples and weapon swaps in a fight stay as quick as
+# they were.
+hands:
+  # How long it holds it first, in ticks (20 = 1 second), by level. 0: no
+  # pause. 0 to 60.
+  ready-easy: 10
+  ready-medium: 7
+  ready-hard: 4
+  # Mining takes as long as the game says that block takes with that pickaxe,
+  # the bot swinging at it and the cracks showing. false: the block goes at
+  # once, as before.
+  real-mining-time: true
 
 # ── Boats ───────────────────────────────────────────────────────────
 # Push an idle bot into a boat, the way you push a mob in, and it gets in -

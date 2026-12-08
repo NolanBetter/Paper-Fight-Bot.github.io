@@ -338,7 +338,7 @@ Rather click than type? \`/fb web\` gives you a link to change FightBot from you
 | \`/fb help\` | Commands by topic: the basics, moving bots, filming, gear, groups, boats, allies, routes, voice, and the server. Each says what it does, with an example. Click one in game to put it in your chat box. \`/fb help <command>\` explains one (\`/fb help fight\`), and \`/fb help all\` lists every command. |
 | \`/fb quick\` | Your [quick actions](#quick-actions): commands you've saved, one click each. |
 
-A command typed wrong shows how it's written and says which \`/fb help\` explains it (6.4.5).
+A command typed wrong shows how it's written and says which \`/fb help\` explains it (6.4.5). **6.5.3:** a mistyped word gets a "did you mean", and a click runs it: \`/fb spwan 5\` offers \`/fb spawn 5\`, \`/fb remove --al\` offers \`/fb remove --all\`, \`/fb spawn 3 --difficulty hrad\` offers \`--difficulty hard\`, and \`/fb debug of\` offers \`on\` or \`off\`. It works for the first word, any \`--\` word, levels, and the words after \`debug\`, \`ai\`, \`quick\`, \`formation\`, \`help\` and \`guide\`. With nothing close, you get the commands as before.
 
 \`/fb start\` jumps straight to the getting-started page. On a brand-new server, anyone who can use FightBot gets a one-time "type /fb guide" message when they join, until the first bot is spawned.` },
   { id: "which-one-should-i-use", title: "Which one should I use?",
@@ -969,16 +969,19 @@ Bots fight like a person, not a machine:
 - **Not like clockwork.** Swings come a little early or late (\`combat.swing-jitter-ticks\`), and now and then one misses, mostly at the edge of reach (\`combat.miss-chance\`).
 - **Real critical hits only.** A bot jumps and swings on the way down, and the game decides if it's a crit. It never crits walking along, and its reach is a player's, whatever weapon you hold.
 - **A charged swing.** It waits for its weapon to charge up (the attack bar a player sees) before it swings, and times its crit jumps to come down just as it fills (\`combat.wait-for-charge\`). That matters most for slow weapons: a half-charged axe hit does far less.
+- **Not every swing full (6.5.3).** Players don't wait for a full bar every time, so each swing waits for a charge of its own, around its level's average (\`combat.hit-charge\`: Easy 82%, Medium 89%, Hard 95%). A jump for a critical still waits for the charge a critical needs (over 90%). \`100\` for all three: always a full bar. The debug log says how charged each swing was.
 - **Hit them straight away.** A bot can be hit the moment it joins, teleports, pearls or changes world, like a player.
 - **A turn, not a snap (6.4.7).** Its aim is as quick and sure as ever, but its head turns over a tick or two instead of jumping right round in one frame, and it doesn't swing at someone more than 70 degrees off to its side. \`head-movement.natural: true\` is slower and more human still.
 - **One at a time (6.4.7).** With several on it, it keeps at the one it's fighting, the way a person does, and moves on when that one's out of reach and someone else is close. It used to turn to whoever was nearest that moment, and in a crowd its head never stopped swinging.
 - **Getting its breath back (6.4.7).** Low on health, it backs off away from everyone fighting it - not just the nearest - and keeps going that way. Running to heal, it turns and runs, looking where it's going with a glance back now and then. Surrounded on every side, it stands its ground and eats where it stands.
+- **Open ground, not a wall (6.5.3).** The way it backs off is away from them *and* open, so in a walled arena it runs along the wall or out past them, instead of into the wall where it used to get stuck and hit. Cornered, with a wall at its back and its attacker in front, it pearls out over them to open ground; with no pearl, or too low on health for a pearl's damage, it stands and fights, eating where it stands. The same goes for getting clear to restock, and for backing off with its shield knocked out.
 
 ### Ender pearls
 
 Bots throw pearls to chase someone who runs, to get out of a pit, and to get away: low on health, or from a mace coming down.
 
-- **How far they pearl away** (\`combat.pearl-away-distance\`): \`0\` (the default) is a full-strength throw, the way it always was. Low on health that can fly 30 blocks or more, and over an arena's wall. A number (4 to 35) makes a bot aim for ground about that many blocks off, away from whoever it's fighting, and never over a wall to get there. \`8\` keeps it in most arenas. It sets the pearl away from a mace too (normally about 10 blocks).
+- **How far they pearl away** (\`combat.pearl-away-distance\`): \`0\` (the default) is a full-strength throw, the way it always was. Low on health that can fly 30 blocks or more. **6.5.3:** it goes the way that's open and away from everyone after it, never at a wall within 12 blocks; with walls close all round, it aims for open ground on its own side of them instead. A number (4 to 35) makes a bot aim for ground about that many blocks off, away from whoever it's fighting, and never over a wall to get there. \`8\` keeps it in most arenas. It sets the pearl away from a mace too (normally about 10 blocks).
+- **Never over a wall to get away (6.5.3).** A pearl thrown to get away (low on health, from a mace, or to restock) never aims at a spot past a wall, set distance or not, and goes over whoever's in the way rather than into them.
 - **Never through a wall.** A pearl that hits a wall used to put the bot right where it hit, half inside the wall, and on a wall one block thick it could come out on the far side, out of an arena. Its landing is now moved back out of the wall, the way the pearl came. With no room to stand there, the bot stays where it was. This is always on.
 - \`combat.use-pearls: false\` turns pearls off, and \`combat.pearl-cooldown-seconds\` is the least time between throws.
 
@@ -998,8 +1001,12 @@ Bots throw pearls to chase someone who runs, to get out of a pit, and to get awa
 - **Looking where it's going (6.4.7):** after someone a long way off, going round something on the way, it looks where it's walking, not at them through the hill.
 - **A long way off (6.4.7):** a bot after someone more than 40 blocks away works out as much of the way as it can and looks again from there, so a crowd follows a narrow path or a bridge across the void. Before, it walked straight at them and stopped at the edge.
 - **Turning to aim (6.4.8):** a bot turns its head to someone at a quick player's pace, never in one frame. It won't hit someone more than 55° to its side. \`head-movement.natural: true\` is slower and more human still. **6.5.0:** at most 28 degrees a tick (560 a second), a quick player's flick. It could turn half again as fast before.
+- **Head turns like a person's (6.5.3, \`head-movement.smooth-turns\`):** a turn speeds up over a tick or two and slows down at the end, instead of going at full speed from its first tick; each turn has its own top speed, and a big one can flick a little past \`turn-speed\`. In recorded fights, bots' heads sat at exactly their top speed 38 times as often as players'.
+- **A steadier aim (6.5.3, \`head-movement.steady-aim\`, 4 degrees):** in a fight, while its target is about where it's looking, a bot holds its aim still for a few ticks before putting it back on them, and moves its head up and down less. Players' heads were still nearly half the time in those recordings; bots followed every move, every tick. \`0\` turns it off.
+- **Up close (6.5.3, Medium and Hard):** a bot that hasn't jumped for a while hops now and then as it strafes, as players do (\`movement.close-jumps\`, about 24 a minute), and walks while its swing charges, sprinting only into the hit (\`movement.close-walk\`).
 - **Sprinting when it runs off (6.5.0):** a bot running away to eat sprints, as a player does. Before, it ran at a sprint's pace without the game ever seeing it sprint.
 - **Digging through (6.4.8):** a bot with a pickaxe that has no way to walk to its target digs one, as a player would: a hole two blocks high through the wall, then through it. See [Building](#building).
+- **Tools come out first (6.5.3, \`hands.*\`):** a pickaxe, blocks, a water bucket or a shulker box come out into its hand a moment before it uses them, a little different each time (10, 7 and 4 ticks for Easy, Medium and Hard), so you see them: mining, pillaring and bridging, the block for a gap jump, washing out a cobweb, picking the water back up. Before, it built with nothing in its hand. Mining takes the game's time for that block with that pickaxe, the bot swinging at it with the cracks showing and its eyes on it; it stops if whoever it's after comes right up to it, or it has to back off and heal (\`hands.real-mining-time: false\` brings back instant breaking). Pearls, golden apples and weapon swaps in a fight are as quick as ever.
 - **Ladders (6.4.13):** working out its way, a bot climbs up and down ladders, vines, scaffolding and cave vines, the way a player does. It no longer takes a ladder for a drop.
 
 ### Mace
@@ -1058,12 +1065,13 @@ Since 6.5.2 bots use shulker boxes the way PvP players do.
 3. It takes what it's low on, a stack at a time, as fast as a person shift-clicks. When its pack is full it puts a stack of junk (dirt, cobblestone, gravel, netherrack, rotten flesh...) in the box to make room, then puts the rest of its junk away too. One stack of blocks stays, for building up and across.
 4. It closes the box, breaks it with its best pickaxe and picks it back up.
 
-Out of a fight it does it where it stands. Hit while it's in the box, or with someone close enough to hit it, it closes up and breaks the box if that's quick, or leaves it and fights. A whole restock takes a couple of seconds. It does it at most once every \`shulkers.restock-every-seconds\` (45). The ready-made **Crystal** loadout carries a shulker box of totems, and **Cart** one of TNT minecarts, rails and arrows. Give your own kits and saves a box of what they use.
+Out of a fight it does it where it stands. **6.5.3:** a few seconds after a fight it tops up whatever the fight used up, not just what's nearly gone (a quarter or more of the most it's carried), if there's room beside it. Packed in among other bots, it leaves it. It holds the box in its hand while its head turns down onto the spot, puts it down only once it's looking right at it, has a look over what's in it, then takes things out at a person's pace, one stack at a time, quicker the better the bot and slower out of a fight. It doesn't start with a pack too full for anything in the box (TNT minecarts don't stack, so each needs a square), and never leaves its own box on the ground over a full pack: the box waits on it till there's room. Hit while it's in the box, or with someone close enough to hit it, it closes up and breaks the box if that's quick, or leaves it and fights. A whole restock takes a couple of seconds. It does it at most once every \`shulkers.restock-every-seconds\` (45). The ready-made **Crystal** loadout carries a shulker box of totems, and **Cart** one of TNT minecarts, rails and arrows. Give your own kits and saves a box of what they use.
 
 **Taking from shulker boxes (every level).** In a fight, a box someone has just put down, like the other player's re-gear, that a bot gets within reach of: it opens it and takes what it can use, the best first (totems, golden apples, pearls, crystals, good armour and weapons...), and leaves junk behind. Medium and Hard stop to fight when they're hit; Easy keeps grabbing. It never takes from:
 
 - a box put down more than \`shulkers.steal-minutes\` (5) ago, so the storage in people's bases is left alone
 - its own box, or one put down by someone on its own side (its group or ally)
+- a box put down by anyone it isn't fighting (6.5.3): bots all fighting the same players used to go for one of their own number's box
 - a box behind a wall, or any box while it isn't fighting
 
 \`shulkers.steal: false\` and \`shulkers.restock: false\` turn them off. The debug log says each time, with what was taken.
@@ -1400,10 +1408,10 @@ Five loadouts come with FightBot, on the bottom row of the kits and saves screen
 | Name | Fights with |
 |---|---|
 | \`diamond-sword\` | Diamond sword and axe, shield, cobwebs, pearls, gapples, strength potions, a diamond pickaxe. Diamond armour with Protection II, Feather Falling II on the boots and Respiration I on the helmet (6.5.0). |
-| \`netherite-sword\` | Netherite sword, cobwebs, pearls, gapples, lots of strength potions. Netherite armour. |
+| \`netherite-sword\` | Netherite sword, cobwebs, pearls, gapples, lots of strength potions. Netherite armour with Protection IV, leggings too (6.5.3: they had Blast Protection). |
 | \`mace\` | Mace with Wind Burst, an elytra and firework rockets, wind charges, pearls, cobwebs, totems. Netherite armour with Thorns. |
-| \`crystal\` | End crystals and obsidian, XP bottles, lots of totems and a shulker box of 27 more for [restocking](#shulker-boxes) (6.5.2). Netherite armour. |
-| \`cart\` | TNT minecarts and rails, a crossbow, flint and steel, totems, and a shulker box of TNT minecarts, a stack of rails and a stack of arrows (6.5.2). Netherite armour. |
+| \`crystal\` | End crystals and obsidian, XP bottles, lots of totems and a shulker box of 27 more for [restocking](#shulker-boxes) (6.5.2). Netherite armour, Blast Protection IV on the leggings. |
+| \`cart\` | TNT minecarts and rails, a crossbow, flint and steel, totems, and a shulker box of TNT minecarts, a stack of rails and a stack of arrows (6.5.2). Netherite armour, Blast Protection IV on the leggings and (6.5.3) the boots. |
 
 All the armour has Mending and Unbreaking III, and none of them put potion effects on a bot. The Netherite kits' enchantments are at their normal maximum, and each carries a Netherite pickaxe with Efficiency V. The commands take their names too: \`/fb kit Bob mace\`, \`/fb save crystal\`, \`/fb kit --all cart\`. They can't be changed or deleted. Anything a Minecraft version doesn't have is left out.
 
@@ -2066,6 +2074,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`messages.staff-notices\` | \`true\` | FightBot tells staff in chat when something happens by itself (a bot kicked, an update out...). \`false\`: console only, for scripted or recorded servers. |
 | \`messages.author-notice\` | \`true\` | When Funnyfam14, FightBot's author, joins, he's told privately that the server runs FightBot: the version, how many bots there are and any update waiting. Nobody else sees it, it gives no permissions and nothing leaves the server. \`false\` to turn it off. |
 | \`combat.wait-for-charge\` | \`true\` | Bots wait for their weapon to charge before they swing. |
+| \`combat.hit-charge.easy\` / \`medium\` / \`hard\` | \`82\` / \`89\` / \`95\` | How charged a swing is, on average, in % (6.5.3). \`100\`: always a full bar. See [How bots swing](#how-bots-swing). |
 | \`combat.axe.crit-chance\` | \`0.80\` | How often a bot jumps for a crit with an axe. |
 | \`combat.miss-chance\` | \`0.08\` | How often a swing misses, mostly at the edge of reach. |
 | \`combat.reaction.min-ticks\` / \`max-ticks\` | \`3\` / \`7\` | How long a bot takes to react to someone stepping into reach. |
@@ -2085,6 +2094,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`movement.sprint-jump\` | \`true\` | Sprint-jumping to close a gap to someone it's fighting or hunting (12 blocks or more, or running from it), and crits off the jump. See [Moving like a player](#moving-like-a-player). |
 | \`movement.jump-gaps\` | \`true\` | Jumping gaps up to 3 blocks wide instead of placing blocks. |
 | \`movement.gap-blocks\` | \`true\` | Crossing gaps of 4 to 12 blocks by placing blocks, while after a target. |
+| \`movement.close-jumps\` / \`close-walk\` | \`24\` / \`true\` | Up close (Medium and Hard, 6.5.3): hops a minute while strafing, and walking while the swing charges. See [Moving like a player](#moving-like-a-player). |
 | \`cart.enabled\` / \`cooldown\` | \`true\` / \`3\` | Cart PvP, and the least seconds between carts. See [Cart PvP](#cart-pvp). |
 | \`crystal.enabled\` | \`true\` | Crystal PvP. See [Crystal PvP](#crystal-pvp). |
 | \`crystal.per-second\` | \`8\` | Crystals placed and set off a second (1 to 20). Fast-crystal servers suit 8 and up. |
@@ -2110,8 +2120,12 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`formation.march.look-angle\` / \`look-up\` | \`45\` / \`10\` | Marching eyes left or right: how far round and up. |
 | \`joining.enabled\` | \`false\` | Bots join the server by themselves, like players. See [Bots that join by themselves](#bots-that-join-by-themselves). |
 | \`mining.enabled\` | \`false\` | Breaking blocks in the way with a pickaxe. |
+| \`hands.ready-easy\` / \`-medium\` / \`-hard\` | \`10\` / \`7\` / \`4\` | How long a pickaxe, blocks, a bucket or a shulker box is held before it's used, in ticks (6.5.3). \`0\`: no pause. |
+| \`hands.real-mining-time\` | \`true\` | Mining takes the game's time for that block with that pickaxe, cracks showing (6.5.3). \`false\`: blocks go at once. |
 | \`head-movement.natural\` | \`false\` | In a fight, \`true\` turns the head at a person's pace, with a little aim drift. \`false\` is the quick, sure aim: a quick player's turn, right round in about a third of a second (6.4.8), never a one-frame snap. Outside a fight bots always turn at a person's pace (6.4.6). |
 | \`debug.include.plugins\` / \`tps\` | \`true\` / \`true\` | What a debug log records about your server besides the bots: your plugins, and your TPS and tick times, with what each freeze was spent on (6.4.9). \`false\` leaves them out (6.4.7). |
+| \`head-movement.smooth-turns\` | \`true\` | Head turns speed up and slow down like a person's (6.5.3). See [Moving like a player](#moving-like-a-player). |
+| \`head-movement.steady-aim\` | \`4.0\` | In a fight, holds its aim still while you're within this many degrees of it (6.5.3). \`0\`: off. |
 | \`head-movement.idle-glance\` | \`true\` | A bot with nothing to do glances about now and then, or at someone close by. See [Where a bot looks](#where-a-bot-looks). |
 | \`ping.enabled\` | \`true\` | A realistic, wandering ping in the tab list. |
 | \`death.leave-message\` / \`sound\` | \`true\` | The "left the game" line when a bot dies (sent like a player's) and the death boom. |
