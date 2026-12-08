@@ -1223,7 +1223,7 @@ Bots handle cobwebs like players do:
   - **Head trap:** straight after, one on top, round their head. They can't hit back until they cut it.
   - **Ahead of runners:** one in the path of someone running off.
   - **While healing:** one on someone chasing it while it backs off to heal.
-  - **Cutting itself free:** stuck in a cobweb with its target out of reach, it cuts its way out with a sword or shears.
+  - **Cutting itself free:** stuck in a cobweb with its target out of reach, it cuts its way out with a sword or shears. Any web holding it counts, even one only at its edge (6.5.3).
 
 | Setting | Default | What it does |
 |---|---|---|
