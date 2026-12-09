@@ -553,6 +553,10 @@ textarea.ed-input{resize:vertical;font-size:16px}
 .qa summary::before{content:"+";color:var(--ember);font-size:24px;width:16px;flex:none;line-height:1}
 .qa details[open] summary::before{content:"\2013"}
 .qa p{color:var(--text-2);margin:0 0 20px;max-width:70ch}
+/* troubleshooting: the questions sit straight on the page's panel, under each topic */
+.wiki-body > .qa{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  padding:0;border-radius:0;margin-bottom:28px}
+.qa ul,.qa ol{color:var(--text-2);margin:0 0 20px;max-width:70ch}
 
 .strip{border-radius:var(--r-lg);padding:0;margin:clamp(28px,5vw,56px) auto;
   width:calc(100% - 2*var(--edge-x));max-width:calc(1080px - 2*var(--edge-x))}

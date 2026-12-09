@@ -495,6 +495,8 @@ The \`--\` words go in any order, \`--location\` included (6.5.2): \`/fb spawn -
 
 **Tab shows each step.** After \`/fb spawn\` it offers only the \`--\` words: \`--amount\`, \`--name\`, \`--difficulty\`, \`--group\` and \`--location\` (6.5.2). After each one it offers what goes there: a few counts, name ideas, the levels, your groups, or the spot you're looking at. A plain number isn't offered but still works (\`/fb spawn 100\`). \`/fb save <slot>\` takes the same words.
 
+**Each word once (6.5.4).** A second \`--difficulty\`, \`--amount\`, \`--name\`, \`--group\` or \`--location\` in one command is refused with a message, instead of the last one quietly winning. For bots set up two ways, run \`/fb spawn\` once for each. Tab doesn't offer a word you've used, nor a player, bot or group you've already typed.
+
 **A player or a bot? (6.4.4)** Wherever a command can take either, a plain name is a player and a bot goes after \`--bot\`, the way \`/fb fight\` has always worked: \`/fb look Bob Nolan\` watches the player Nolan, and \`/fb look Bob --bot Guard1\` watches the bot Guard1. It's the same for \`/fb tp\`, \`/fb march\`, \`/fb surround\`, \`/fb protect\` and a route's targets. Tab only offers players as plain names, and \`--bot\` (then the bots) after them; \`orders.bots-in-player-names: true\` brings the bots back. Groups are the other way round, since a group is mostly bots: \`/fb groupadd red Bob\` adds the bot Bob, and \`/fb groupadd red --player Steve\` adds the player Steve. The older ways still work, so command blocks and scripts don't need changing.
 
 **Nicknames (6.4.5).** A player can be named by their nickname too (EssentialsX \`/nick\` and other nick plugins): \`/fb fight Bob Nolan\` works while Nolan is nicked, and so does every other command that takes a player. A real name always comes first, and a nickname two players share isn't used. Tab offers nicknames as well. Nicks that change the player's own name, the way Scripted Solutions' nicks do, work too (6.4.8). Before, the server still knew the player by their old name, so the nick found nobody.
@@ -701,6 +703,8 @@ A typical scene: \`/fb formation width 10\`, \`/fb march --group army\`, walk th
 
 \`/fb scene save <name>\` writes down **every bot**, or \`--group <group>\` for just the bots in one or more groups (\`--ally <ally>\` for every group in an ally): where each stands and faces, its gear, skin, health, settings and group, the boat it's in (6.4.13), and what it's doing, such as a formation, a route, a replay or where it's looking. Fights aren't kept, because a scene is how things stand before the action starts.
 
+A scene needs a name first: \`/fb scene save --group red\` without one says so and offers the command with a name, a click to run it (6.5.4).
+
 \`/fb scene load <name>\` brings the scene back between takes. Bots of the scene still in the game are left as they are; the rest come back where they were and carry on with what they were doing.
 
 | Command | What it does |
@@ -901,6 +905,12 @@ Who's fought is said the same way as who fights: **a player by name, a bot after
 
 The older ways still work, so scripts don't need changing: a bot's name where a player goes (\`/fb fight Bot1 Bot2\`), and \`/fb fight --group red blue\` for group against group.
 
+Tab never offers a player, bot or group you've already typed in the same command (6.5.4): after \`/fb fight --group red Steve\`, neither Steve nor red comes up again.
+
+**Invisible sides (6.5.4):** bots fighting the same player or bot are on one side, however they came to be fighting them: one command or several, in a group or not. A side isn't a group. No command can name it or give it orders, and nothing in the game shows it. The debug log says when one forms, who joins and leaves it, and when it ends because the fight is over. For now, being on a side doesn't change how bots fight.
+
+**Weapons (6.5.4):** in a fight, a bot holds its best melee weapon: a sword if it has one, else an axe, else a mace. A bot left holding a mace from a scene, a kit or a mace move gets its sword out. Mace moves, axe play on shields, bows, spears and tridents still take out what they need, and the bot goes back to its sword after.
+
 | Command | What it does |
 |---|---|
 | \`/fb stop\` (or \`/fb stop --all\`) | Every bot stops, whether it's fighting, roaming, patrolling or hunting. While you're controlling a bot, it hands that bot back first. |
@@ -987,7 +997,7 @@ Bots throw pearls to chase someone who runs, to get out of a pit, and to get awa
 
 ### Moving like a player
 
-- **Sprint-jumping** (\`movement.sprint-jump\`): when the player it's fighting or hunting is 12 blocks or more away on open ground, or is running from it, a bot sprint-jumps like a player, which is faster than running. Coming in on someone, it may jump once at the end to come down on them. Otherwise it runs (6.4.6: before, it hopped from 4 blocks out whatever you did). Marching, guarding and roaming bots never sprint-jump. Coming down from a jump, it lands critical hits.
+- **Sprint-jumping** (\`movement.sprint-jump\`): when the player it's fighting or hunting is 12 blocks or more away on open ground, or is running from it, a bot sprint-jumps like a player, which is faster than running. Coming in on someone, it may jump once at the end to come down on them. Otherwise it runs (6.4.6: before, it hopped from 4 blocks out whatever you did). Marching, guarding and roaming bots never sprint-jump. Coming down from a jump, it lands critical hits. **6.5.4:** however far off its target is, it sprint-jumps the whole way in (it stopped past 40 blocks), and steering round trees and buildings too, as long as the next few blocks are clear and level. Someone far below or above it doesn't stop it from far off. In a crowd, each bot waits a moment on landing now and then, so a group running in doesn't hop in step.
 - **Steps (6.4.6):** a bot goes by each block's real height, like the game does for a player. Anything a player steps up without jumping (a dirt path next to grass, a slab, a stair, a thin layer of snow) it walks up; a full block it jumps; anything taller is a wall. So bots marching along a path don't hop up and down any more.
 - **Gaps** (\`movement.jump-gaps\`): it jumps gaps up to 3 blocks wide, onto the same level or one block up, instead of placing blocks.
 - **A single missing block** in otherwise solid ground is walked round, not jumped. Trenches across its path are still jumped.
@@ -1017,6 +1027,8 @@ Mace combat is **on by default** from 6.0.0 (\`mace.enabled\`). A config from be
 - **Elytra dive** (mace + elytra + firework rockets; the elytra can be worn or anywhere in its inventory): from further away (up to 72 blocks), it takes off, climbs and flies over you, swaps the elytra for its chestplate and drops onto you from about \`mace.dive-height\` blocks. It aims for where you'll be when it gets there, not where you were.
 - **Elytra combo** (the dive, with a **Wind Burst** mace): the first hit is the full flight - up, round and down. After every smash that lands, Wind Burst throws it up; at the top it puts the elytra on and fires a rocket **straight back down** at you, swapping to its chestplate at the last moment to smash again. That repeats until one misses. After a miss, it does the full flight again, until the rockets run out. \`mace.elytra-combo: false\` turns this off.
 - **Pearl launch** (mace + ender pearls + wind charges): from further off than a wind jump (about 7 to 22 blocks), it throws a pearl that lands right next to you, then wind-jumps from there and smashes down. Nothing but the game's own moves: the pearl takes it where it lands, like yours does. Turn it off with \`mace.pearl-launch: false\`.
+- **Wind hops (6.5.4)** (mace + wind charges, no elytra or no rockets left): too far off for a wind jump (up to about 34 blocks), it hops toward you on wind charges, a charge behind its feet each time, about 6 blocks a hop, then wind-jumps and smashes. Coming down from a hop right on top of you, it smashes then and there. It only starts with a charge for every hop and one kept for the smash, and checks again every time it lands: if you've run off and it can't afford the rest, it runs in and keeps its charges. \`mace.wind-hops: false\` turns it off.
+- **No wasted wind jumps (6.5.4):** if you've got out of reach by the time it would throw the wind charge for a wind jump, it doesn't throw it.
 - **After a miss** with no rockets left, it saves itself the way you would: a wind charge just before it lands, a water bucket, or the elytra again.
 - **Against you** (\`combat.mace-defence\`, on by default): when you come down on a bot with a mace (a wind jump, a dive, a pearl in), it does something about it, but not every time, like a person. It gets its shield up in time, gets out from under you and stays clear until you land (then comes for you), or pearls away. Getting out of the way, it either turns and runs, or, with time to spare, steps aside watching you - one way, kept to (6.4.7). Now and then it doesn't react at all. It sees a mace on your hotbar too, so swapping to it at the last moment doesn't hide it.
 - **How hard they try** (\`combat.mace-dodge\`, \`100\`): above 100 a bot sees a dive coming from further off to the side, reacts sooner, all but never just stands there, and runs further clear; below 100, the other way (0 to 400). The shield is left as it is: \`combat.shield-use\` is still how often it blocks. Each dive is decided on its own, so a string of smashes gets a reaction every time, and a bot that's in the air when it sees one decides the moment it lands. Getting out of the way works best against a wind-charge jump, which can hardly steer once it's in the air. FightBot's own elytra divers aim where you're going to be, so against them the shield (or \`combat.mace-shield-swap\`) is what really stops the hit.
@@ -1718,7 +1730,7 @@ FightBot notes this in the console the first time it happens.` },
 - **Other login plugins** (LoginSecurity, LibreLogin and others): these hold players who haven't logged in, and bots can't log in. If bots won't fight, that's why.
 - **PacketEvents** (on its own or inside GrimAC): it tries to kick players whose connection it can't hook, and bots have none. FightBot stops that kick, for bots only.
 - **ViaVersion:** its "Could not find UserConnection" warning when a bot joins is harmless.
-- **ProtocolLib:** plugins built on it expect every player to have a network connection. Bots don't, so if one logs errors naming a bot, that's why.
+- **ProtocolLib** and other plugins that hook every player's connection (StaffPlusPlus, MTVehicles, FastLoginPlus): from 6.5.4, a bot's connection looks like a player's to them, with the same named parts and the address \`127.0.0.1\`, so they work with bots instead of throwing errors as each bot joins. Tested with bots joining and fighting alongside ProtocolLib, MTVehicles, FastLoginPlus, LuckPerms, Vault, WorldGuard, FastAsyncWorldEdit, PacketEvents, GrimAC, EssentialsX, TAB, PlaceholderAPI, Geyser and Floodgate. See [Troubleshooting](troubleshooting.html) if one still does.
 - **Anticheats:** they judge players by what their game sends, and bots have no game. Some flag a bot for packets "out of order" or missing whenever it fights. So when an anticheat is installed, bots carry the **NPC tag**, the one Citizens and other NPC plugins use, which tells anticheats and other plugins that follow it to leave that player alone (\`anticheat.npc-tag\`: \`auto\`, \`true\` or \`false\`). If one still kicks a bot, FightBot says why.
 - **PvP turned off** in a world: FightBot warns at startup and when a bot's hits don't land.
 - **WorldGuard** and **PvPManager** (\`combat.avoid-no-pvp\`, off by default): with it on, a bot in a fight doesn't follow anyone into a WorldGuard region with PvP denied. It waits at the edge until they come out, and doesn't pearl in. A bot in a fight (or in one in the last 15 seconds) can't get into such a region at all, the way PvPManager walls in a player in combat: not walking, running away, knocked back, or by a pearl (the pearl lands, the bot stays where it was). It also leaves alone a player PvPManager protects (PvP switched off, a newbie, just respawned). Off, bots go after their target wherever it is, as before, and their hits there come to nothing.
@@ -1740,6 +1752,7 @@ With LuckPerms on the server, each bot gets its LuckPerms data as it joins, just
 Settings:
 
 - \`luckperms.group\` puts every bot in a LuckPerms group while it's here, on top of its own groups. Use it for a \`[Bot]\` prefix, or for permissions only bots should have. Make the group first with \`/lp creategroup bot\`. It's kept in memory only, never saved.
+- \`luckperms.wait-for-data\` (6.5.4, \`2\`): seconds a bot waits for LuckPerms to load its data before it joins, as a player's login does, so plugins that ask LuckPerms about a player as they join (WorldGuard, through Vault) get an answer for a bot too. It usually takes a few milliseconds. If the console says LuckPerms took longer, raise it. \`0\` doesn't wait.
 - \`luckperms.enabled: false\` turns all of this off.
 
 If a bot is spawned with the name of someone LuckPerms already knows, \`/lp user <name>\` still means that player, not the bot.
@@ -2423,7 +2436,7 @@ Update to 6.4.4; before, \`performance.locator-bar: true\` didn't actually put t
 /fb debug on
 \`\`\`
 
-Make the problem happen, then run \`/fb debug off\`. That's all: it tells you which file to send, in \`plugins/FightBot/debug/\`. (\`/fb debug\` on its own shows whether it's on.) It only writes a file; nothing is sent anywhere.
+Make the problem happen, then run \`/fb debug off\`. That's all: it tells you which file to send, in \`plugins/FightBot/debug/\`. From 6.5.4 each day has a folder of its own, and each log is named by the time it started: \`plugins/FightBot/debug/2026-12-08/04-15-55.log\`. (\`/fb debug\` on its own shows whether it's on.) It only writes a file; nothing is sent anywhere.
 
 The log has three parts (6.4.6):
 - **At the start:** how your server stands as you turn it on: your FightBot, server and Java versions, TPS, every plugin, every world, every bot and what it's doing, and \`config.yml\` with keys, secrets and passwords hidden.

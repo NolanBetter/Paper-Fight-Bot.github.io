@@ -6,6 +6,7 @@
 Reads
     src/wiki-source.md    the wiki, exactly as the plugin chat sends it
     src/faq.md            the FAQ, one question per "## " heading
+    src/troubleshooting.md  the troubleshooting page, by topic, one problem per "## " heading
 Writes
     assets/defaults.js    what the pages show before Firebase answers, and
                           what "Restore built in text" puts back
@@ -100,6 +101,42 @@ def read_faq():
     if missing:
         sys.exit("an id comment with no question after it: " + missing[0]["id"])
     return out
+
+
+# ------------------------------------------------------- troubleshooting
+def read_trouble():
+    """The troubleshooting page, as a list of topics: {id, title, items:[{id, q, a}]}.
+    A topic comment starts each group; each problem has an id comment, as in the FAQ."""
+    md = (HERE / "troubleshooting.md").read_text()
+    topics, item = [], None
+    for line in md.split("\n"):
+        t = re.match(r"^<!-- topic: ([a-z0-9-]+) \| (.+?) -->\s*$", line)
+        i = re.match(r"^<!-- id: ([a-z0-9-]+) -->\s*$", line)
+        if t:
+            topics.append({"id": t.group(1), "title": t.group(2), "items": []}); item = None
+        elif i:
+            if not topics:
+                sys.exit("troubleshooting.md: a problem before the first topic: " + i.group(1))
+            item = {"id": i.group(1), "q": None, "a": []}; topics[-1]["items"].append(item)
+        elif item is not None and item["q"] is None and line.startswith("## "):
+            item["q"] = line[3:].strip()
+        elif item is not None and item["q"] is not None:
+            item["a"].append(line)
+    for tp in topics:
+        for it in tp["items"]:
+            if it["q"] is None:
+                sys.exit("troubleshooting.md: an id comment with no problem after it: " + it["id"])
+            it["a"] = "\n".join(it["a"]).strip()
+    return topics
+
+
+def write_trouble(topics):
+    between("troubleshooting.html", "trouble-nav", "\n".join(
+        '          <a href="#%s">%s</a>' % (tp["id"], esc_text(tp["title"])) for tp in topics))
+    between("troubleshooting.html", "trouble-body", "\n".join(
+        '        <h2 id="%s">%s</h2>\n        <div class="qa">%s</div>' % (tp["id"], esc_text(tp["title"]), "".join(
+            '\n      <details id="%s">\n        <summary>%s</summary>\n        %s\n      </details>'
+            % (it["id"], esc_text(it["q"]), md_to_html(it["a"])) for it in tp["items"])) for tp in topics))
 
 
 # ------------------------------------------------------- assets/defaults.js
@@ -246,5 +283,7 @@ if __name__ == "__main__":
         sys.exit("links to headings that are not there: %s" % broken)
     write_defaults(wiki, faq)
     write_pages(wiki, faq)
-    print("%d wiki sections, %d questions" % (len(wiki), len(faq)))
-    print("wrote assets/defaults.js, wiki.html, faq.html")
+    trouble = read_trouble()
+    write_trouble(trouble)
+    print("%d wiki sections, %d questions, %d troubleshooting topics" % (len(wiki), len(faq), len(trouble)))
+    print("wrote assets/defaults.js, wiki.html, faq.html, troubleshooting.html")
