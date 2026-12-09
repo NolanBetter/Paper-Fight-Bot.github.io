@@ -538,7 +538,7 @@ The **Player Cannon** (6.4.8) brings bots in round you by ender pearl, like a gr
 
 ### Spawning somewhere else
 
-Add `--location` to the end of a spawn command. It works the way `/tp` does:
+Add `--location` to a spawn command, before or after the other `--` words (6.5.5: before, `--name` couldn't come after it). It works the way `/tp` does:
 
 | You type | Where the bot goes |
 |---|---|
