@@ -64,7 +64,7 @@ Some commands do nearly the same job. Pick by what you want:
 - `/fb spawn <count>` — Up to 200 bots with random names (a few each tick, so the server keeps up)
 - `/fb spawn --name <name>` — One bot with the name you choose (Tab offers a few ideas). If it's a real Minecraft account, the bot wears that account's skin (`identity.skin-from-name`, on at first): `/fb spawn --name Dream`. Spawn yourself from an alt and it looks just like you. `/fb spawn <name>` is the short way, for scripts
 - `/fb spawn --random [count]` — The long way of writing `/fb spawn <count>`
-- `/fb spawn [count|--name <name>] --location <x> <y> <z> [world] [yaw pitch]` — Spawn somewhere else. Works like `/tp`: `~` is where you are (`~5` is 5 more), `^ ^ ^3` is 3 blocks ahead of where you look. `--location` goes last
+- `/fb spawn [count|--name <name>] --location <x> <y> <z> [world] [yaw pitch]` — Spawn somewhere else. Works like `/tp`: `~` is where you are (`~5` is 5 more), `^ ^ ^3` is 3 blocks ahead of where you look. The other `--` words can go before or after it.
 - `/fb spawn [count|--name <name>] --group <group>` — Spawn bots straight into a group, wearing its skins if it has any (6.4.14)
 - `/fb spawn [count|--name <name>] --difficulty <1-3>` — Spawn bots on a difficulty level: 1 easy, 2 medium, 3 hard (`easy`, `medium`, `hard` work too) (6.5.0)
 

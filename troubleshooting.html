@@ -98,6 +98,11 @@
         <p>The message says why after the bot's name.</p>
 <ul><li><strong>"was kicked" or "removed by the server" the moment it joined:</strong> another plugin is removing bots, usually an anti-bot or login plugin. Bots skip the whitelist, so it isn't that. Check the console for which plugin kicked it.</li><li><strong>The console said "Bots cannot be created on this server" at startup:</strong> FightBot needs Paper 1.20.5 or newer (or a fork like Purpur), or Spigot or CraftBukkit 26.1 or newer with the FightBot for Spigot build. Folia isn't supported.</li><li><strong>The wrong build:</strong> Paper and its forks take the ordinary build; Spigot takes the one whose version ends in <code class="cmd">-spigot</code>. FightBot says at startup if you have the wrong one.</li></ul>
       </details>
+      <details id="sent-to-spawn">
+        <summary>Bots vanish a moment after they spawn, but they're in the tab list</summary>
+        <p>Update to <strong>FightBot 6.5.5</strong>. Another plugin sent them to the world's spawn point as they joined: they're standing at the world spawn, and <code class="cmd">/fb tp &lt;bot&gt; &lt;your name&gt;</code> brings one back. Plugins that send new players to spawn see every bot as a new player. Multiverse-Core's <code class="cmd">first-spawn-override</code> does this, and so can lobby and spawn-on-join plugins.</p>
+<p>From 6.5.5, a bot sent to the world spawn in the first 3 seconds after it joins stays where you spawned it, and the console names the plugin once if it can. Moves after that, and moves by FightBot's own commands like <code class="cmd">/fb tp</code>, still go through. Bots you spawn at the world spawn aren't affected. <code class="cmd">restart.stay-where-spawned-seconds</code> changes the 3 seconds; <code class="cmd">0</code> turns it off.</p>
+      </details>
       <details id="no-damage">
         <summary>Bots swing but do no damage</summary>
         <p>FightBot works out why and says it in chat after a few hits that don't land. The usual reasons:</p>

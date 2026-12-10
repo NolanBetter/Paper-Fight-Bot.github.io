@@ -829,7 +829,7 @@ The **Player Cannon** (6.4.8) brings bots in round you by ender pearl, like a gr
 
 ### Spawning somewhere else
 
-Add \`--location\` to the end of a spawn command. It works the way \`/tp\` does:
+Add \`--location\` to a spawn command, before or after the other \`--\` words (6.5.5: before, \`--name\` couldn't come after it). It works the way \`/tp\` does:
 
 | You type | Where the bot goes |
 |---|---|
@@ -1992,7 +1992,7 @@ Bots come back after a server restart too, and after a FightBot update, since th
 - As the server stops, every bot is written down. As it starts, they come back where they stood, **in the world they were in**, with the same inventory, skin, health, settings and group. This works on Spigot too from 6.4.3; before, a Spigot server brought none back.
 - **A world that loads late:** a world plugin (Multiverse, or one that resets a world) may load its worlds a moment after FightBot starts. A bot in one of those waits, and comes back there the moment it loads. After \`restart.wait-for-world\` seconds (120) without it, it comes back at the main world's spawn instead (\`restart.missing-world: remove\` leaves it out). \`restart.missing-world: wait\` (6.4.4) keeps it waiting however long it takes, for worlds that only load when someone goes there. The console says which bots are waiting, and for which world.
 - **A world plugin that empties a world as the server stops** (Multiverse and others can) used to send the bots to the main world just before they were written down, so they came back there. Since 6.4.4 FightBot writes down where they really were, and the console names the plugin that moved them.
-- **A plugin that sends new players to spawn** (EssentialsX's spawn on join, Multiverse's first spawn, lobby plugins) sees every bot coming back as a new player, and used to move it there a moment later. Since 6.4.4, for \`restart.hold-in-place-seconds\` (10) after it's brought back, a bot stays where FightBot put it, and the console names the plugin, once. Bots you spawn yourself aren't held. \`0\` turns this off.
+- **A plugin that sends new players to spawn** (EssentialsX's spawn on join, Multiverse's first spawn, lobby plugins) sees every bot coming back as a new player, and used to move it there a moment later. Since 6.4.4, for \`restart.hold-in-place-seconds\` (10) after it's brought back, a bot stays where FightBot put it, and the console names the plugin, once. Bots you spawn yourself aren't held, except from being sent to the world spawn: for \`restart.stay-where-spawned-seconds\` (3) after one joins, a plugin sending it there is stopped and it stays where you spawned it (6.5.5). \`0\` turns each of these off.
 - **A world that was reset** while the server was down: if a bot's spot is inside blocks now, in lava or over nothing, it comes back on top of the ground there (or at the world's spawn).
 - **After a crash:** the bots are also written down every \`restart.save-every-seconds\` (60), so a server that crashes, or is killed without a proper stop, still brings them back from the last time. Since 6.4.9 this is done a few bots a tick and the file is written in the background, so it no longer pauses the server.
 - They **don't** carry on with what they were doing. Fights and routes start afresh.
@@ -2074,6 +2074,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`control.voice\` | \`true\` | With Simple Voice Chat, your voice comes out of the bot you're controlling. |
 | \`restart.wait-for-world\` / \`missing-world\` / \`save-every-seconds\` | \`120\` / \`spawn\` / \`60\` | After a restart: how long a bot waits for its world to load, what then (\`spawn\`, \`remove\` or \`wait\`), and how often the bots are written down meanwhile. See [Server restarts](#server-restarts). |
 | \`restart.hold-in-place-seconds\` | \`10\` | After a restart, how long a bot that's been brought back stays where FightBot put it, whatever other plugins do. \`0\`: off. |
+| \`restart.stay-where-spawned-seconds\` | \`3\` | How long after a bot joins a plugin sending it to the world spawn is stopped, so it stays where you spawned it (6.5.5). \`0\`: off. |
 | \`performance.rest-when-idle\` | \`true\` | A bot with nothing to do is checked twice a second instead of twenty times. |
 | \`performance.quiet-steps\` | \`true\` | A bot no player is within 24 blocks of makes no footstep sounds, and in a crowd the 16 bots nearest each player make them. |
 | \`performance.unseen-roamers-rest\` | \`true\` | A free roamer no player can see stands about until someone comes (6.4.8). |
