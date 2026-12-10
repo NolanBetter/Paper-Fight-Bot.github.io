@@ -101,7 +101,7 @@
       <details id="sent-to-spawn">
         <summary>Bots vanish a moment after they spawn, but they're in the tab list</summary>
         <p>Update to <strong>FightBot 6.5.5</strong>. Another plugin sent them to the world's spawn point as they joined: they're standing at the world spawn, and <code class="cmd">/fb tp &lt;bot&gt; &lt;your name&gt;</code> brings one back. Plugins that send new players to spawn see every bot as a new player. Multiverse-Core's <code class="cmd">first-spawn-override</code> does this, and so can lobby and spawn-on-join plugins.</p>
-<p>From 6.5.5, a bot sent to the world spawn in the first 3 seconds after it joins stays where you spawned it, and the console names the plugin once if it can. Moves after that, and moves by FightBot's own commands like <code class="cmd">/fb tp</code>, still go through. Bots you spawn at the world spawn aren't affected.</p>
+<p>From 6.5.5, a bot sent to the world spawn in the first 3 seconds after it joins stays where you spawned it, and the console names the plugin once if it can. Moves after that, and moves by FightBot's own commands like <code class="cmd">/fb tp</code>, still go through. Bots you spawn at the world spawn aren't affected. <code class="cmd">restart.stay-where-spawned-seconds</code> changes the 3 seconds; <code class="cmd">0</code> turns it off.</p>
       </details>
       <details id="no-damage">
         <summary>Bots swing but do no damage</summary>

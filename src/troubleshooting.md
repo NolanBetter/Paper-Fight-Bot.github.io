@@ -57,7 +57,7 @@ The message says why after the bot's name.
 
 Update to **FightBot 6.5.5**. Another plugin sent them to the world's spawn point as they joined: they're standing at the world spawn, and `/fb tp <bot> <your name>` brings one back. Plugins that send new players to spawn see every bot as a new player. Multiverse-Core's `first-spawn-override` does this, and so can lobby and spawn-on-join plugins.
 
-From 6.5.5, a bot sent to the world spawn in the first 3 seconds after it joins stays where you spawned it, and the console names the plugin once if it can. Moves after that, and moves by FightBot's own commands like `/fb tp`, still go through. Bots you spawn at the world spawn aren't affected.
+From 6.5.5, a bot sent to the world spawn in the first 3 seconds after it joins stays where you spawned it, and the console names the plugin once if it can. Moves after that, and moves by FightBot's own commands like `/fb tp`, still go through. Bots you spawn at the world spawn aren't affected. `restart.stay-where-spawned-seconds` changes the 3 seconds; `0` turns it off.
 
 <!-- id: no-damage -->
 ## Bots swing but do no damage
