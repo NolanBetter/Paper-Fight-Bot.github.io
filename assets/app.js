@@ -38,6 +38,14 @@ function isOwner() {
   return !!(state.profile && state.profile.role === "owner");
 }
 
+// 6.6.0: names only the site's owner may use (firestore.rules says the same,
+// and refuses them whatever this page does)
+const RESERVED_NAMES = ["funnyfam14", "staff", "admin", "administrator", "owner", "moderator", "mod",
+  "fightbot", "fightmc", "paperfightbot", "support", "official"];
+const reservedName = n => RESERVED_NAMES.includes(String(n || "").toLowerCase())
+  && !(state.profile && state.profile.role === "owner");
+const RESERVED_SAY = "That name is kept for the site's staff. Use your own Minecraft name.";
+
 function displayName() {
   if (state.profile && state.profile.mcName) return state.profile.mcName;
   if (state.user) return state.user.email;
@@ -417,6 +425,7 @@ function signInStep(panel, step) {
       ev.preventDefault();
       const mc = user.value.trim();
       if (mc && !/^[A-Za-z0-9_]{3,16}$/.test(mc)) return say("Minecraft name is three to sixteen letters, numbers or underscores.", true);
+      if (reservedName(mc)) return say(RESERVED_SAY, true);
       busy(go, true, "Creating your account");
       try {
         const cred = await createUserWithEmailAndPassword(auth, email.value.trim(), pass.value);
@@ -528,6 +537,7 @@ function mountAccount() {
     if (mc && !/^[A-Za-z0-9_]{3,16}$/.test(mc)) {
       return when(regNote, "Minecraft name is three to sixteen letters, numbers or underscores.", true);
     }
+    if (reservedName(mc)) return when(regNote, RESERVED_SAY, true);
     try {
       const cred = await createUserWithEmailAndPassword(auth, rEmail.value.trim(), rPass.value);
       await setDoc(doc(db, "users", cred.user.uid), {
@@ -550,6 +560,7 @@ function mountAccount() {
     if (!/^[A-Za-z0-9_]{3,16}$/.test(value)) {
       return when(mcNote, "Three to sixteen letters, numbers or underscores.", true);
     }
+    if (reservedName(value)) return when(mcNote, RESERVED_SAY, true);
     try {
       await updateDoc(doc(db, "users", state.user.uid), { mcName: value });
       state.profile.mcName = value;
@@ -1050,16 +1061,18 @@ async function renderWiki() {
   if (data && Array.isArray(data.sections) && data.sections.length) flagEdited();
 
   body.innerHTML = sections.map(sec => `
-      <h2 id="${sec.id}">${escapeText(sec.title)}</h2>
+      <h2 id="${escapeText(sec.id)}">${escapeText(sec.title)}</h2>
       ${renderMarkdown(sec.body)}`).join("");
   if (nav) {
     nav.innerHTML = sections
-      .map(sec => `<a href="#${sec.id}">${escapeText(sec.title)}</a>`).join("");
+      .map(sec => `<a href="#${escapeText(sec.id)}">${escapeText(sec.title)}</a>`).join("");
   }
 }
 
 function escapeText(s) {
-  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // quotes too (6.6.0): ids from the pages' content go inside attributes
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 function flagEdited() {
@@ -1107,14 +1120,14 @@ function mountAdmin() {
       const title = isFaq() ? it.q : it.title;
       const open = it.id === openId;
       return `
-      <div class="ed-item" data-id="${it.id}">
+      <div class="ed-item" data-id="${escapeText(it.id)}">
         <div class="ed-head">
           <span class="ed-title">${escapeText(title) || "<em>untitled</em>"}</span>
           <span class="ed-tools">
-            <button class="ed-btn" data-up="${it.id}" title="Move up" ${idx === 0 ? "disabled" : ""}>&uarr;</button>
-            <button class="ed-btn" data-down="${it.id}" title="Move down" ${idx === items.length - 1 ? "disabled" : ""}>&darr;</button>
-            <button class="ed-btn" data-edit="${it.id}">Edit</button>
-            <button class="ed-btn danger" data-del="${it.id}">Delete</button>
+            <button class="ed-btn" data-up="${escapeText(it.id)}" title="Move up" ${idx === 0 ? "disabled" : ""}>&uarr;</button>
+            <button class="ed-btn" data-down="${escapeText(it.id)}" title="Move down" ${idx === items.length - 1 ? "disabled" : ""}>&darr;</button>
+            <button class="ed-btn" data-edit="${escapeText(it.id)}">Edit</button>
+            <button class="ed-btn danger" data-del="${escapeText(it.id)}">Delete</button>
           </span>
         </div>
         <div class="ed-body" ${open ? "" : "hidden"}>
@@ -1126,8 +1139,8 @@ function mountAdmin() {
             ? "Markdown works. Headings are off here, the question is already the heading."
             : "Markdown works, headings included. Use # for sub headings inside the section."}</p>
           <div class="cta-row" style="margin-top:6px">
-            <button class="btn" data-save="${it.id}" type="button">Save</button>
-            <button class="btn ghost" data-close="${it.id}" type="button">Close</button>
+            <button class="btn" data-save="${escapeText(it.id)}" type="button">Save</button>
+            <button class="btn ghost" data-close="${escapeText(it.id)}" type="button">Close</button>
           </div>
           <div class="preview" data-preview style="margin-top:16px"></div>
         </div>

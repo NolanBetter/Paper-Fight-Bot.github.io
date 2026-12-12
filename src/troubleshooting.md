@@ -137,3 +137,27 @@ That's `identity.protect-real-names`. Bots have their own UUIDs, so they can nev
 ## Bots show in the tab list
 
 Bots are real players, so the server lists them like anyone else, each with its own believable ping. With `performance.max-visible-bots` set, a player's tab list only shows the bots they're sent.
+
+<!-- topic: extensions | Extensions and the editors -->
+
+<!-- id: extension-refused -->
+## The console says an extension was refused
+
+FightBot checks every class in an extension's jar before any of it runs. It refuses a jar that could reach the internet, read or write files, change FightBot's config, skins or models, or touch other plugins or the server, and the console names each class and what it used. Nothing in a refused jar runs, so your server is safe.
+
+If the extension is one you trust, ask whoever made it for a version that doesn't use those things. If you made it, take that part out and build it again: [Making an extension](make-extension.html#refused) shows what an extension can use. `/fb extensions info <id>` shows the reasons again.
+
+<!-- id: extension-command -->
+## An extension's command says "You need fightbot.extension..."
+
+Each extension's commands need `fightbot.extension.<id>`, where the id is the one `/fb extensions` lists, or `fightbot.extensions` for every extension. Ops have both. Give the permission with your permissions plugin, LuckPerms for example.
+
+<!-- id: extension-off -->
+## An extension turned itself off
+
+FightBot turns an extension off if it has 20 errors in a minute, so a broken one can't flood your console or slow the server. The console has the first errors. `/fb extensions on <id>` turns it back on. If it keeps happening, send those errors to whoever made it.
+
+<!-- id: editor-locked -->
+## A tab is missing from the web editor, or a setting can't be changed
+
+The server's owner can turn off parts of the web editor in `config.yml`: `web.tabs.<tab>: false` hides a tab, and `web.settings.<group>: false` shows a group of settings without letting it be changed. The in-game screens have the same under `in-game-editor`. Some settings can only ever be changed in `config.yml`, whoever you are: who may use the editors, extensions, the AI key and where AI requests go, and the network link. They show as "only in config.yml".

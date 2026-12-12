@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making an extension — Paper Fight Bot</title>
+<meta name="description" content="How to make a FightBot extension: what one can and can't do, extension.yml, every extension tool, the Java you can use, limits, building the jar, and the Dance Party example.">
+<meta property="og:title" content="Making an extension — Paper Fight Bot">
+<meta property="og:description" content="How to make a FightBot extension: what one can and can't do, extension.yml, every extension tool, the Java you can use, limits, building the jar, and the Dance Party example.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/make-extension.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead">
+  <div class="wrap">
+    <h1>Making an extension</h1>
+    <p class="lede">An extension is a small jar that gives FightBot&rsquo;s bots something new to do. This page is for
+      the people who make them. To add one to your server, see <a href="#install">Adding one to a server</a>.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki">
+      <nav class="wiki-nav" aria-label="On this page">
+        <a href="#what">What an extension can do</a>
+        <a href="#install">Adding one to a server</a>
+        <a href="#start">Your first extension</a>
+        <a href="#yml">extension.yml</a>
+        <a href="#tools">FightBot&rsquo;s extension tools</a>
+        <a href="#java">The Java you can use</a>
+        <a href="#limits">Limits</a>
+        <a href="#build">Building the jar</a>
+        <a href="#refused">When a jar is refused</a>
+        <a href="#example">The Dance Party example</a>
+      </nav>
+
+      <div class="wiki-body">
+        <h2 id="what">What an extension can do</h2>
+        <p>Extensions arrived in FightBot 6.6.0. One can:</p>
+        <ul>
+          <li>spawn bots and tell them what to do: walk, fight, stop, roam, look, chat, emote, put on a kit, sneak, jump and swing</li>
+          <li>add its own commands under <code class="cmd">/fightbot</code>, such as <code class="cmd">/fightbot party</code></li>
+          <li>show chest menus, particles, sounds, titles, lightning and fireworks that hurt nobody</li>
+          <li>react when players join, leave, chat or die, and when a bot is hit or dies</li>
+          <li>run things later or on a timer, and keep a few values of its own between restarts</li>
+        </ul>
+        <p>Because an extension runs on someone else&rsquo;s server, it can&rsquo;t:</p>
+        <ul>
+          <li>reach the internet, so no data ever leaves the server</li>
+          <li>read or write files, apart from its own small list of values</li>
+          <li>change FightBot&rsquo;s config, skins or models</li>
+          <li>download or install anything</li>
+          <li>touch other plugins, the server itself, or Java&rsquo;s internals</li>
+          <li>start threads or run anything off the server&rsquo;s main thread</li>
+        </ul>
+        <p>FightBot checks every class in a jar before any of it runs, and refuses a jar that uses anything outside the
+          tools on this page. It also runs each extension in a space of its own, where it can see only its own classes,
+          FightBot&rsquo;s extension tools and the safe parts of Java.</p>
+
+        <h2 id="install">Adding one to a server</h2>
+        <ul>
+          <li>Put the extension&rsquo;s <code class="cmd">.jar</code> in <code class="cmd">plugins/FightBot/extensions/</code>.</li>
+          <li>Run <code class="cmd">/fightbot extensions reload</code>, or restart the server.</li>
+          <li><code class="cmd">/fightbot extensions</code> lists them, with a switch for each. The web editor has an Extensions tab that does the same.</li>
+          <li>The console says what each extension can do when it turns on, or why it was refused.</li>
+        </ul>
+        <p>Using an extension&rsquo;s commands needs <code class="cmd">fightbot.extension.&lt;id&gt;</code>, or
+          <code class="cmd">fightbot.extensions</code> for all of them. Turning extensions on and off needs
+          <code class="cmd">fightbot.extensions</code>. Both are for ops by default. To turn extensions off altogether, set
+          <code class="cmd">extensions.enabled: false</code> in FightBot&rsquo;s config.</p>
+        <p>FightBot never downloads extensions for you. One gets onto a server only when its owner puts the jar in that folder.</p>
+
+        <h2 id="start">Your first extension</h2>
+        <p>You need Java 17 or newer and the FightBot jar (6.6.0 or later), which has the extension tools in it. An extension
+          is one class that implements <code class="cmd">Extension</code>, plus an <code class="cmd">extension.yml</code>.
+          This one adds <code class="cmd">/fightbot wave</code>, and every bot waves at whoever typed it:</p>
+<pre><span class="k">package</span> com.yourname.wave;
+
+<span class="k">import</span> com.example.fightbot.api.*;
+
+<span class="k">public final class</span> Wave <span class="k">implements</span> Extension {
+    <span class="k">@Override</span>
+    <span class="k">public void</span> onEnable(FightBotApi api) {
+        api.commands().register(<span class="k">"wave"</span>, <span class="k">"every bot waves at you"</span>, call -&gt; {
+            PlayerRef player = call.player();
+            <span class="k">if</span> (player == <span class="k">null</span>) { call.reply(<span class="k">"&amp;7Only players can be waved at."</span>); <span class="k">return</span>; }
+            <span class="k">for</span> (Bot bot : api.bots().all()) {
+                bot.lookAt(player);
+                bot.swing();
+            }
+            call.reply(<span class="k">"&amp;a"</span> + api.bots().all().size() + <span class="k">" bots waved."</span>);
+        });
+    }
+}</pre>
+        <p><code class="cmd">onEnable</code> runs when the extension turns on. Register your commands, events and timers
+          there. <code class="cmd">onDisable</code> is optional: when an extension turns off, FightBot removes its commands,
+          timers, menus and the bots it spawned by itself.</p>
+        <p>Everything FightBot calls in your extension runs on the server&rsquo;s main thread, one thing at a time, so you
+          never need locks. Keep each call quick: a slow extension slows the whole server.</p>
+
+        <h2 id="yml">extension.yml</h2>
+        <p>Put this at the top of the jar, next to your package folder:</p>
+<pre>id: wave                         <span class="c"># 2-32 small letters, numbers and -</span>
+name: Wave
+version: 1.0.0
+main: com.yourname.wave.Wave     <span class="c"># the class that implements Extension</span>
+author: YourName
+description: "/fb wave - every bot waves at you"
+fightbot: 6.6.0                  <span class="c"># the oldest FightBot it works with</span></pre>
+        <p>The id names its permission, <code class="cmd">fightbot.extension.wave</code>, and the file its values are kept in.
+          A jar may hold only classes, <code class="cmd">extension.yml</code>, <code class="cmd">META-INF</code> and
+          <code class="cmd">.txt</code> or <code class="cmd">.md</code> files, such as a readme or licence.</p>
+
+        <h2 id="tools">FightBot&rsquo;s extension tools</h2>
+        <p>They&rsquo;re all in <code class="cmd">com.example.fightbot.api</code>, reached from the
+          <code class="cmd">FightBotApi</code> your <code class="cmd">onEnable</code> is given. Text you send players can use
+          <code class="cmd">&amp;</code> colour codes, like <code class="cmd">&amp;a</code> for green.</p>
+
+        <h3>FightBotApi</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>id()</code>, <code>version()</code></td><td>Your extension&rsquo;s id and version, from extension.yml</td></tr>
+            <tr><td><code>fightBotVersion()</code></td><td>The FightBot version it&rsquo;s running on</td></tr>
+            <tr><td><code>log(text)</code></td><td>A line in the server console, marked with your extension&rsquo;s name</td></tr>
+            <tr><td><code>bots()</code>, <code>players()</code>, <code>commands()</code>, <code>menus()</code>, <code>effects()</code>, <code>timers()</code>, <code>events()</code>, <code>storage()</code></td><td>The tools below</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Bots and Bot</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>bots().all()</code></td><td>Every bot on the server</td></tr>
+            <tr><td><code>bots().mine()</code></td><td>The bots your extension spawned</td></tr>
+            <tr><td><code>bots().get(name)</code></td><td>One bot by name, or null</td></tr>
+            <tr><td><code>bots().spawn(pos)</code>, <code>spawn(name, pos)</code></td><td>A new bot, with a random name or the one you give. It&rsquo;s removed when your extension turns off</td></tr>
+            <tr><td><code>name()</code>, <code>alive()</code>, <code>pos()</code>, <code>health()</code>, <code>maxHealth()</code>, <code>group()</code>, <code>fighting()</code></td><td>About the bot</td></tr>
+            <tr><td><code>walkTo(pos)</code>, <code>teleport(pos)</code></td><td>Send it somewhere</td></tr>
+            <tr><td><code>fight(player)</code>, <code>fight(bot)</code>, <code>stop()</code>, <code>roam()</code></td><td>Fight someone, stop what it&rsquo;s doing, or wander</td></tr>
+            <tr><td><code>lookAt(player)</code>, <code>lookAt(pos)</code>, <code>stopLooking()</code></td><td>Where it looks</td></tr>
+            <tr><td><code>say(text)</code></td><td>Says it in chat, as the bot. Up to 200 characters, and never a command</td></tr>
+            <tr><td><code>emote(name)</code>, <code>kit(name)</code></td><td>Play an Emotecraft emote, or put on one of the server&rsquo;s kits. False if there isn&rsquo;t one by that name</td></tr>
+            <tr><td><code>sneak(on)</code>, <code>jump()</code>, <code>swing()</code></td><td>Small movements</td></tr>
+            <tr><td><code>remove()</code></td><td>Takes the bot off the server</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Players and PlayerRef</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>players().online()</code>, <code>players().get(name)</code></td><td>The real players online (never bots)</td></tr>
+            <tr><td><code>name()</code>, <code>id()</code>, <code>online()</code>, <code>pos()</code>, <code>health()</code>, <code>gameMode()</code></td><td>About the player</td></tr>
+            <tr><td><code>hasPermission(name)</code></td><td>Whether they have a permission</td></tr>
+            <tr><td><code>message(text)</code>, <code>actionBar(text)</code>, <code>title(title, subtitle, fadeIn, stay, fadeOut)</code></td><td>Show them text</td></tr>
+            <tr><td><code>sound(name, volume, pitch)</code></td><td>A sound only they hear, like <code>entity.player.levelup</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>An extension can&rsquo;t see a player&rsquo;s inventory, address or anything they haven&rsquo;t shown everyone.</p>
+
+        <h3>Commands</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>commands().register(name, description, run)</code></td><td>Adds <code>/fightbot &lt;name&gt;</code>. False if FightBot or another extension already has that name</td></tr>
+            <tr><td><code>register(name, description, run, tab)</code></td><td>The same, with Tab suggestions: given the words typed so far, return the choices</td></tr>
+            <tr><td><code>call.args()</code>, <code>call.player()</code>, <code>call.senderName()</code>, <code>call.reply(text)</code></td><td>Inside your command: what was typed, who typed it (null from the console), and answering them</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Menus</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>menus().create(title, rows)</code></td><td>A chest menu of 1 to 6 rows</td></tr>
+            <tr><td><code>menu.item(slot, item, name, lore, onClick)</code></td><td>Puts an item in a slot, such as <code>"DIAMOND_SWORD"</code>. Clicking it calls onClick; nobody can take items out</td></tr>
+            <tr><td><code>menu.open(player)</code>, <code>menu.close()</code></td><td>Show it, or close it for everyone looking</td></tr>
+            <tr><td><code>click.player()</code>, <code>slot()</code>, <code>rightClick()</code>, <code>shiftClick()</code></td><td>About a click</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Effects</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>effects().particle(pos, particle, count, spread)</code></td><td>Particles, like <code>"NOTE"</code> or <code>"HEART"</code></td></tr>
+            <tr><td><code>effects().sound(pos, sound, volume, pitch)</code></td><td>A sound everyone nearby hears</td></tr>
+            <tr><td><code>effects().lightning(pos)</code></td><td>Lightning that only looks like it: no damage, no fire</td></tr>
+            <tr><td><code>effects().firework(pos, colours...)</code></td><td>A firework burst in colours like <code>"#FF55FF"</code>. It hurts nobody</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Timers</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>timers().later(ticks, run)</code></td><td>Runs once after that many ticks (20 ticks is a second)</td></tr>
+            <tr><td><code>timers().every(ticks, run)</code></td><td>Runs again and again, every that many ticks</td></tr>
+            <tr><td><code>timer.cancel()</code>, <code>timer.running()</code></td><td>Stop it, or check it&rsquo;s still going</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Events</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>Called when</th></tr></thead>
+          <tbody>
+            <tr><td><code>events().onJoin(player -&gt; &hellip;)</code>, <code>onQuit(&hellip;)</code></td><td>A real player joins or leaves</td></tr>
+            <tr><td><code>events().onChat((player, text) -&gt; &hellip;)</code></td><td>A player chats</td></tr>
+            <tr><td><code>events().onDeath(player -&gt; &hellip;)</code></td><td>A player dies</td></tr>
+            <tr><td><code>events().onBotHit((bot, player) -&gt; &hellip;)</code></td><td>A player hits a bot</td></tr>
+            <tr><td><code>events().onBotDeath(bot -&gt; &hellip;)</code></td><td>A bot dies</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Storage</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>storage().get(key)</code>, <code>get(key, otherwise)</code></td><td>A value you kept, or null (or <code>otherwise</code>)</td></tr>
+            <tr><td><code>storage().set(key, value)</code></td><td>Keeps a value between restarts. <code>null</code> forgets it. False if you&rsquo;re over the limit</td></tr>
+            <tr><td><code>storage().keys()</code></td><td>Every key you&rsquo;ve kept</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Pos</h3>
+        <p>A place: <code class="cmd">new Pos(world, x, y, z)</code>, or with a yaw and pitch to face. It has
+          <code class="cmd">add(dx, dy, dz)</code>, <code class="cmd">facing(yaw, pitch)</code> and
+          <code class="cmd">distance(other)</code>.</p>
+
+        <h2 id="java">The Java you can use</h2>
+        <p>Write ordinary modern Java: classes, records, enums, lambdas, streams, switch patterns and text blocks all work.
+          What your code can use is:</p>
+        <ul>
+          <li><b>java.lang:</b> strings, numbers, <code>Math</code>, the usual exceptions, and from <code>System</code>
+            only the clock (<code>currentTimeMillis</code>, <code>nanoTime</code>) and <code>arraycopy</code></li>
+          <li><b>java.util:</b> lists, maps, sets, <code>Random</code>, <code>UUID</code>, <code>Optional</code> and the rest of the collections</li>
+          <li><b>java.util.function, java.util.stream, java.util.regex, java.util.concurrent.atomic</b></li>
+          <li><b>java.time, java.text, java.math</b></li>
+        </ul>
+        <p>Anything else is refused: files (<code>java.io</code>, <code>java.nio</code>), the network
+          (<code>java.net</code>), reflection, threads, <code>System.exit</code>, system properties, Bukkit, Paper and
+          FightBot&rsquo;s own classes. Parallel streams are refused too, because they run on other threads.</p>
+
+        <h2 id="limits">Limits</h2>
+        <div class="tw"><table>
+          <thead><tr><th>Each extension can have</th><th>Up to</th></tr></thead>
+          <tbody>
+            <tr><td>Bots it spawned, at once</td><td>50 (the server owner sets this: <code>extensions.max-bots-each</code>)</td></tr>
+            <tr><td>Timers at once</td><td>64</td></tr>
+            <tr><td>Menus at once</td><td>32</td></tr>
+            <tr><td>Fireworks</td><td>20 a second</td></tr>
+            <tr><td>Stored values</td><td>500 keys, each up to 1,000 characters</td></tr>
+            <tr><td>The jar</td><td>4&nbsp;MB, 500 classes</td></tr>
+          </tbody>
+        </table></div>
+        <p>An error in your extension doesn&rsquo;t reach the server or other extensions: the console says what went wrong,
+          and FightBot carries on. If one has 20 errors in a minute, FightBot turns it off; <code class="cmd">/fightbot extensions on &lt;id&gt;</code> turns it back on.</p>
+
+        <h2 id="build">Building the jar</h2>
+        <p>Compile against the FightBot jar, then put your classes and <code class="cmd">extension.yml</code> in a jar:</p>
+<pre>javac --release 17 -cp FightBot-6.6.0.jar -d out $(find src -name '*.java')
+cp extension.yml out/
+jar cf wave.jar -C out .</pre>
+        <p>With Gradle, the FightBot jar is a <code class="cmd">compileOnly</code> dependency, because the server already has it:</p>
+<pre>dependencies {
+    compileOnly files(<span class="k">'libs/FightBot-6.6.0.jar'</span>)
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }</pre>
+        <p>Don&rsquo;t put FightBot&rsquo;s classes in your jar. Then copy it to a test server&rsquo;s
+          <code class="cmd">plugins/FightBot/extensions/</code> and run <code class="cmd">/fightbot extensions reload</code>.</p>
+
+        <h2 id="refused">When a jar is refused</h2>
+        <p>The console names each class and what it used, for example:</p>
+<pre>Extension wave.jar was refused, and nothing in it runs:
+com.yourname.wave.Wave uses java.net.URL - the internet isn't allowed</pre>
+        <p>Take that part out and build it again. A library you added to your jar is checked the same way, so a library that
+          reads files or uses the network is refused too. <code class="cmd">/fightbot extensions info &lt;id&gt;</code> shows
+          what an extension uses, and why it was refused.</p>
+
+        <h2 id="example">The Dance Party example</h2>
+        <p><code class="cmd">/fightbot party</code> sets the bots near you dancing, with note block music, notes over their
+          heads and fireworks. <code class="cmd">/fightbot party music</code> opens a menu to choose the instrument, which it
+          remembers. It uses each of the tools on this page, with comments explaining each step.</p>
+        <p><a class="btn sm" href="assets/downloads/dance-party-example.zip" download>Download the Dance Party source</a></p>
+        <p>The zip has the code, its <code class="cmd">extension.yml</code> and a script that builds it.</p>
+        <p>Sharing extensions on this site, the way skin packs are shared, is on the way. Every one will be checked before
+          anyone can download it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

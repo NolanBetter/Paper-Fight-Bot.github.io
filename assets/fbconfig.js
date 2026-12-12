@@ -151,7 +151,12 @@ export function asYaml(items, note) {
 
 /** Settings that hold secrets - blanked before a config is shared. */
 const SECRET = /(^|[.-])(api-key|key|secret|token|password|passwd|webhook)$/i;
-const ALSO = new Set(["network.proxy", "web.relay", "ai.endpoint"]);
+const ALSO = new Set(["ai.endpoint"]);
+/** 6.6.0: settings that send things somewhere else - put back to their defaults
+    when a config is shared, and again when one is downloaded, so a shared
+    config can never point someone's web editor links, AI key or proxy link at
+    a stranger's server. */
+const RESET = new Map([["web.page", "auto"], ["web.relay", "auto"], ["network.proxy", "auto"], ["ai.base-url", '""']]);
 
 /**
  * The config with its secrets blanked, line by line (comments and layout kept).
@@ -163,13 +168,13 @@ export function scrub(text) {
   const blanked = [];
   for (const [path, v] of r.values) {
     if (v.value === null || v.value === "" || /^(auto|""|'')$/i.test(v.value)) continue;
-    if (!SECRET.test(path) && !ALSO.has(path)) continue;
+    if (!SECRET.test(path) && !ALSO.has(path) && !RESET.has(path)) continue;
     const i = v.line - 1;
     const line = lines[i];
     const colon = line.indexOf(":", line.search(/\S/));
     const tail = line.slice(colon + 1);
     const comment = noComment(tail) !== tail ? tail.slice(noComment(tail).length) : "";
-    lines[i] = line.slice(0, colon + 1) + ' ""' + (comment ? "   " + comment.trim() : "");
+    lines[i] = line.slice(0, colon + 1) + " " + (RESET.get(path) || '""') + (comment ? "   " + comment.trim() : "");
     blanked.push(path);
   }
   return { text: lines.join("\n"), blanked };

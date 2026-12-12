@@ -102,7 +102,33 @@ let botList = [];                 // the last bots we were sent
 const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 const findBot = n => botList.find(x => same(x.name, n));
 const listHas = (list, n) => (list || []).some(x => same(x, n));
-const tabs = ["settings", "bots", "teams", "formations", "skins", "emotes", "voice", "lore", "debug"];
+const tabs = ["settings", "bots", "teams", "formations", "skins", "emotes", "voice", "lore", "debug", "extensions"];
+
+// 6.6.0: what the server lets this editor do, from its config.yml (web.tabs and
+// web.settings). The server refuses anything turned off whatever this page does;
+// this only keeps the page from offering it. null: a FightBot older than 6.6.0.
+let locks = null;
+const tabOn = t => !locks || !locks.tabs || locks.tabs[t] !== false;
+const groupOn = g => !g || !locks || !locks.settings || locks.settings[g] !== false;
+// each tab of this page, and the config.yml tabs it shows
+const PAGE_TABS = {
+  settings: ["settings"], bots: ["bots"], teams: ["groups", "kits"], formations: ["formations"],
+  skins: ["skins"], emotes: ["emotes", "models"], voice: ["voice"], lore: ["ai"], debug: ["debug"],
+  extensions: ["extensions"]
+};
+const pageTabOn = t => t === "extensions"
+  ? !!locks && tabOn("extensions")          // extensions came with 6.6.0
+  : PAGE_TABS[t].some(tabOn);
+
+/** Hide what config.yml has turned off; returns the first tab still showing. */
+function applyLocks() {
+  for (const b of document.querySelectorAll("#tabs button")) b.hidden = !pageTabOn(b.dataset.tab);
+  $("groupsCard").hidden = $("routesCard").hidden = !tabOn("groups");
+  $("kitsCard").hidden = $("savesCard").hidden = !tabOn("kits");
+  $("emotesCard").hidden = !tabOn("emotes");
+  $("modelsCard").hidden = !tabOn("models");
+  return tabs.find(pageTabOn) || null;
+}
 let current = "settings";
 
 /* The opening card's three steps - finding the server, the private line, and
@@ -298,6 +324,7 @@ async function openServer(link) {
   stepsHidden();
   status = ed.status;
   readOnly = !!status.readOnly;
+  locks = status.locks || null;
   setConn("Connected", "ok");
   const line = [
     "FightBot " + status.fightbot,
@@ -330,7 +357,10 @@ async function openServer(link) {
   $("tabs").hidden = false;
 
   loadLists().catch(() => { /* pickers fall back to what bots.list gives */ });
-  show("settings");
+  const first = applyLocks();
+  $("allOff").hidden = !!first;
+  if (first) show(first);
+  else { $("tabs").hidden = true; for (const t of tabs) $("tab-" + t).hidden = true; }
   return true;
 }
 
@@ -668,13 +698,78 @@ function show(name) {
 
   const load = {
     settings: loadSettings, bots: loadBots, teams: loadTeams, formations: loadFormations,
-    skins: loadSkins, emotes: loadEmotes, voice: loadVoice, lore: loadLore, debug: loadDebug
+    skins: loadSkins, emotes: loadEmotes, voice: loadVoice, lore: loadLore, debug: loadDebug,
+    extensions: loadExtensions
   }[name];
   load().catch(e => toast(e.message, true));
 }
 
 for (const b of document.querySelectorAll("#tabs button")) {
   b.addEventListener("click", () => show(b.dataset.tab));
+}
+
+// ============================================================ extensions
+/* 6.6.0. The list of extensions in the server's plugins/FightBot/extensions
+   folder, and a switch for each. Nothing is installed from here: an extension
+   gets onto a server only by its owner putting the jar in that folder. */
+async function loadExtensions() {
+  busy($("extList"), "Reading the extensions folder\u2026");
+  drawExtensions(await ed.listExtensions());
+}
+
+function drawExtensions(data) {
+  const list = (data && data.extensions) || [];
+  const on = list.filter(x => x.on).length;
+  $("extCount").textContent = list.length ? on + " of " + list.length + " on" : "";
+  $("extState").textContent = data && data.enabled === false
+    ? "Extensions are turned off on this server (extensions.enabled in config.yml), so none of these run."
+    : "";
+  const box = $("extList");
+  box.replaceChildren();
+  if (!list.length) {
+    box.append(empty("No extensions yet. Put an extension's .jar in plugins/FightBot/extensions/ on the server."));
+    return;
+  }
+  for (const x of list) {
+    const what = [x.version ? "v" + x.version : null, x.author ? "by " + x.author : null, x.file].filter(Boolean).join(" · ");
+    const row = el("div", { class: "ed-ext" + (x.ok ? "" : " refused") });
+    const head = el("div", { class: "ed-ext-head" },
+      el("div", { class: "ed-ext-name" },
+        el("div", { class: "nm", text: x.name || x.file }),
+        el("div", { class: "sub", text: what })),
+      x.ok
+        ? mcSwitch({ checked: x.on, disabled: readOnly || (data && data.enabled === false), label: "turn " + (x.name || x.file) + " on or off",
+            onChange: v => setExtension(x, v) })
+        : el("span", { class: "chip bad", text: "Refused" }));
+    row.append(head);
+    if (x.description) row.append(el("p", { class: "ed-ext-desc", text: x.description }));
+    if (x.ok && x.status && !x.on) row.append(el("p", { class: "ed-ext-note", text: x.status }));
+    if (!x.ok && (x.problems || []).length) {
+      row.append(el("p", { class: "ed-ext-note", text: "FightBot won't run it: " + x.problems.join("; ") + "." }));
+    }
+    if (x.ok && (x.uses || []).length) {
+      row.append(el("p", { class: "ed-ext-uses", text: "It can: " + x.uses.join(", ") + "." }));
+    }
+    if (x.on && (x.commands || []).length) {
+      row.append(el("p", { class: "ed-ext-uses", text: "Commands: " + x.commands.map(c => "/fightbot " + c).join(", ") }));
+    }
+    box.append(row);
+  }
+}
+
+async function setExtension(x, on) {
+  if (readOnly) {
+    toast("This server's editor is read-only, so it will not change anything.", true);
+    loadExtensions().catch(() => {});
+    return;
+  }
+  try {
+    drawExtensions(await ed.setExtension(x.key, on));
+    toast((x.name || x.file) + (on ? " is on." : " is off."));
+  } catch (e) {
+    toast(e.message, true);
+    loadExtensions().catch(() => {});
+  }
 }
 
 // Bots are only watched while they are on screen and this window is in front —
@@ -896,11 +991,18 @@ function renderSettings({ keepPlace = false } = {}) {
   for (const [section, entries] of groups) {
     const body = el("div", { class: "body" });
     const help = entries[0].sectionHelp;
+    // 6.6.0: a group of settings the server has locked for this editor (web.settings in config.yml)
+    const locked = !groupOn(entries[0].groupKey);
+    if (locked) {
+      body.append(el("p", { class: "note gold ed-seclock",
+        text: "This server lets you look at these settings here, but not change them. Its owner can change that in config.yml: web.settings."
+          + entries[0].groupKey + "." }));
+    }
     if (help && !find) body.append(el("p", { class: "ed-sechelp", text: help }));
     for (const e of entries) body.append(settingRow(e));
     const title = section || "Settings";
-    box.append(el("details", { class: "ed-sec", open: (find || openSections.has(title)) ? true : undefined },
-      el("summary", {}, el("span", { text: title })), body));
+    box.append(el("details", { class: "ed-sec" + (locked ? " locked" : ""), open: (find || openSections.has(title)) ? true : undefined },
+      el("summary", {}, el("span", { text: title }), locked ? el("em", { class: "ed-lockmark", text: "locked" }) : null), body));
   }
 
   if (!groups.size) {
@@ -915,7 +1017,8 @@ function renderSettings({ keepPlace = false } = {}) {
 function settingRow(e) {
   const row = el("div", { class: "setting", "data-key": e.key });
   const value = e.key in edits ? edits[e.key] : cfg.values[e.key];
-  const disabled = readOnly || e.readOnly;
+  // 6.6.0: fileOnly settings (who may use the editors, extensions) are changed in config.yml and nowhere else
+  const disabled = readOnly || e.readOnly || e.fileOnly || !groupOn(e.groupKey);
   let input;
 
   const changed = v => {
@@ -973,7 +1076,8 @@ function settingRow(e) {
   const range = e.min !== undefined ? "  (" + e.min + "–" + e.max + ")" : "";
   row.append(
     el("div", {},
-      el("div", { class: "name", text: (e.title || pretty(e.key)) + (e.readOnly ? " · read only" : "") }),
+      el("div", { class: "name", text: (e.title || pretty(e.key))
+        + (e.fileOnly ? " · only in config.yml" : e.readOnly ? " · read only" : "") }),
       el("div", { class: "key", text: e.key + range })),
     el("div", {}, input)
   );

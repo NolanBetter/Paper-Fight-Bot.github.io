@@ -1,6 +1,6 @@
 ## FightBot Commands
 
-Main command: `/fightbot` (alias: `/fb`). Permission: `fightbot.use` (OP by default). Six more, also OP by default: `fightbot.settings` to change settings in the game (`/fb settings`), `fightbot.web` for the web editor, `fightbot.control` to play as a bot, `fightbot.quick.edit` to add and change quick actions, `fightbot.voice.custom` to play sound files added to the server, and `fightbot.cannon` to take Player Cannons. Everyone has `fightbot.cannon.use`, to use a Player Cannon they're given. Players with `fightbot.hunt.exempt` (nobody by default) are never hunted.
+Main command: `/fightbot` (alias: `/fb`). Permission: `fightbot.use` (OP by default). Seven more, also OP by default: `fightbot.settings` to change settings in the game (`/fb settings`), `fightbot.web` for the web editor, `fightbot.control` to play as a bot, `fightbot.quick.edit` to add and change quick actions, `fightbot.voice.custom` to play sound files added to the server, and `fightbot.cannon` to take Player Cannons, and (6.6.0) `fightbot.extensions` to manage extensions. Everyone has `fightbot.cannon.use`, to use a Player Cannon they're given. Players with `fightbot.hunt.exempt` (nobody by default) are never hunted.
 
 > **New? Type `/fb guide` in game.** It walks you through setup one step at a time. `/fb help` shows the commands by topic, with examples.
 
@@ -320,6 +320,14 @@ No commands: put `.cpmmodel` files in `plugins/FightBot/models/` (or upload them
 
 The link stops working after 30 minutes unused or 4 hours, and anyone who has it can change FightBot on your server — don't share it. Everything going between your server and the page is encrypted with a key that's only in the link.
 
+### Extensions (6.6.0)
+- `/fb extensions` (or `/fb ext`, `/fb plugins`) — Your extensions. In game, a screen with a switch for each. Needs `fightbot.extensions`
+- `/fb extensions on <id>` / `off <id>` — Turn one on or off. It stays that way after a restart
+- `/fb extensions info <id>` — What it is, who made it, what it can do and its commands, or why it was refused
+- `/fb extensions reload` — Read `plugins/FightBot/extensions/` again, checking every jar
+
+Put an extension's jar in `plugins/FightBot/extensions/` to add it. FightBot checks every jar before it runs, and refuses one that could reach the internet, files, FightBot's config, skins or models, or other plugins. An extension's own commands need `fightbot.extension.<id>`. `extensions.enabled: false` turns them all off.
+
 ### Networks (Velocity and BungeeCord)
 Put the same FightBot jar on the proxy too (the Paper build). The servers link up to it by themselves.
 - `/fb network` — Is this server linked to the proxy, and what bots are on each server
@@ -342,7 +350,7 @@ Only the servers where you want bots need FightBot. Bots count in the network's 
 - `/fb quick list` — List them (kept in `quick-actions.yml`)
 
 ### Other
-- `/fb reload` — Re-read the config without restarting (it also shows how your skins are doing)
+- `/fb reload` — Re-read the config without restarting, along with `quick-actions.yml` and `layouts.yml` (6.6.0). It also shows how your skins are doing
 - `/fb debug on` — Start a debug log in `plugins/FightBot/debug/`. It begins with how your server stands (versions, TPS, plugins, worlds, bots, `config.yml` with keys and secrets hidden), then logs everything the bots do, FightBot commands, settings changes, worlds, restarts, scenes and voice chat during control, with the TPS once a minute. From 6.4.9 every freeze says which plugin (or the server) it was busy in, and a TIME line each minute says where the server's time went
 - `/fb debug off` — End the log with the same snapshot again and FightBot's console lines meanwhile, and say which file to send with a bug report. `/fb debug` alone shows whether it's on
 - To leave your plugin list or your TPS out of the log, set `debug.include.plugins: false` or `debug.include.tps: false` in the config (6.4.7). The log is only a file on your server: nothing is sent anywhere

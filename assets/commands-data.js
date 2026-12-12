@@ -168,6 +168,7 @@ export const CATEGORIES = [
     id: "server", title: "Server and setup", about: "The web editor, networks, updates and fixing problems.",
     cmds: [
       { c: "/fb web", w: "A private link to change FightBot in your browser: settings, skins, AI lore, voice lines, debug logs. Also `new` and `stop`.", eg: ["/fb web", "/fb web stop"], k: "browser website editor online panel link dashboard" },
+      { c: "/fb extensions", w: "Your extensions, with a switch for each. Also `on <id>`, `off <id>`, `info <id>` and `reload`. Add one by putting its jar in plugins/FightBot/extensions (6.6.0).", eg: ["/fb extensions", "/fb extensions info dance-party", "/fb extensions reload"], k: "extensions addons add-ons plugins modules expansions install" },
       { c: "/fb skins", w: "How your skins are doing. `/fb skins names` lists the real names FightBot found.", eg: ["/fb skins", "/fb skins names"], k: "skins appearance look textures names" },
       { c: "/fb join <number>", w: "Bots join like players and go after someone (off by default: joining.enabled).", eg: ["/fb join 5"], k: "join log in fake players server busy populate online count" },
       { c: "/fb network", w: "On a Velocity or BungeeCord network: is this server linked. `/fbp` runs FightBot from the proxy.", eg: ["/fb network"], k: "velocity bungeecord proxy network servers" },

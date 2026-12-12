@@ -74,6 +74,7 @@
     <button class="btn ghost tab sm" role="tab" data-tab="voice" aria-selected="false">Voice lines</button>
     <button class="btn ghost tab sm" role="tab" data-tab="lore" aria-selected="false">AI lore</button>
     <button class="btn ghost tab sm" role="tab" data-tab="debug" aria-selected="false">Debug logs</button>
+    <button class="btn ghost tab sm" role="tab" data-tab="extensions" aria-selected="false" hidden>Extensions</button>
   </nav>
  </div>
 </div>
@@ -194,7 +195,7 @@
        in-game menus work, instead of every control being on show at once. -->
   <section id="tab-teams" hidden>
     <div id="teamsAll">
-      <div class="ed-card">
+      <div class="ed-card" id="groupsCard">
         <div class="ed-head2"><h2>Groups</h2><span class="ed-count" id="groupCount"></span></div>
         <p class="lede">A bot is in one group at a time. Click a group to see who is in it.
           Groups keep their names across a restart, but they start empty, because bots do not survive one.</p>
@@ -205,7 +206,7 @@
         </div>
       </div>
 
-      <div class="ed-card">
+      <div class="ed-card" id="routesCard">
         <div class="ed-head2"><h2>Routes</h2><span class="ed-count" id="routeCount"></span></div>
         <p class="lede">Routes are laid out in game, where you can stand on each point:
           <code>/fightbot roamingroutecreate &lt;name&gt;</code>, then
@@ -213,13 +214,13 @@
         <div class="ed-rows" id="routes"></div>
       </div>
 
-      <div class="ed-card">
+      <div class="ed-card" id="kitsCard">
         <h2>Kits</h2>
         <p class="lede">A kit re-gears bots you already have. Click one, then click the bots to give it to.</p>
         <div class="ed-rows" id="kits"></div>
       </div>
 
-      <div class="ed-card">
+      <div class="ed-card" id="savesCard">
         <h2>Saves</h2>
         <p class="lede">A save keeps a bot&rsquo;s gear <i>and</i> its settings. Because a save spawns
           bots, FightBot only lets you make, use and delete one in game:
@@ -350,7 +351,7 @@
 
   <!-- -------------------------------------------------- emotes & models -->
   <section id="tab-emotes" hidden>
-    <div class="ed-card">
+    <div class="ed-card" id="emotesCard">
       <h2>Emotes</h2>
       <p class="lede" id="emoteStatus"></p>
       <p class="lede small-note">Emotes come from <b>Emotecraft</b>, and only players with the
@@ -369,7 +370,7 @@
       <table class="ed-table"><tbody id="emotes"></tbody></table>
     </div>
 
-    <div class="ed-card">
+    <div class="ed-card" id="modelsCard">
       <h2>Player models</h2>
       <p class="lede" id="modelStatus"></p>
       <p class="lede small-note">Models come from <b>Customizable Player Models</b>. Each new bot wears
@@ -499,6 +500,27 @@
       </div>
       <pre class="ed-log" id="logText" tabindex="0"></pre>
     </div>
+  </section>
+
+  <!-- ------------------------------------------------------- extensions -->
+  <section id="tab-extensions" hidden>
+    <div class="ed-card">
+      <div class="ed-head2"><h2>Extensions</h2><span class="ed-count" id="extCount"></span></div>
+      <p class="lede">Extensions add new things for bots to do. To add one, put its <code>.jar</code> in
+        <code>plugins/FightBot/extensions/</code> on the server, then run <code>/fightbot extensions reload</code>.
+        Before an extension runs, FightBot checks that it can't reach the internet, the server&rsquo;s files,
+        FightBot&rsquo;s config, skins or models, or other plugins.
+        <a href="../make-extension.html">Making your own</a>.</p>
+      <p class="lede" id="extState"></p>
+      <div class="ed-rows" id="extList"></div>
+    </div>
+  </section>
+
+  <!-- the server has turned every tab of the editor off (web.tabs in config.yml) -->
+  <section class="ed-card" id="allOff" hidden>
+    <h2>Nothing to edit here</h2>
+    <p class="lede">This server has turned off every tab of the web editor in its <code>config.yml</code>
+      (<code>web.tabs</code>). Only the server&rsquo;s owner can turn them back on, in that file.</p>
   </section>
 
   <!-- what FightBot answered to the last command, shared by Bots and Groups -->

@@ -29,17 +29,8 @@ slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 # one gets them too, and each has to still match or this stops: when the
 # plugin chat fixes one upstream, the line below goes.
 FIXES = [
-    # fightmc.xyz will not set an AI key, whatever the plugin allows: it is
-    # somebody's account with Groq or OpenAI, and a link in a chat log is
-    # enough to spend their money with it.
-    ("2. In `config.yml`: `ai.enabled: true`, `ai.provider: groq`, and the key in `ai.api-key`. "
-     "Or set them in the web editor.",
-     "2. In `config.yml`: `ai.enabled: true`, `ai.provider: groq`, and the key in `ai.api-key`. "
-     "The web editor can switch AI chat on, but it never shows or sets the key: that only ever "
-     "goes in the file on your own server."),
-    ("| `ai.api-key` | | Your key from that company. Kept secret in the web editor. |",
-     "| `ai.api-key` | | Your key from that company. Never shown or set from the web editor - "
-     "put it in `config.yml` yourself. |"),
+    # (6.6.0: the AI key lines are right in the wiki itself now - FightBot
+    # refuses the key from either editor - so their corrections went)
 ]
 
 
