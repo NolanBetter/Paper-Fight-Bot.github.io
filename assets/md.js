@@ -21,13 +21,18 @@ function escapeHtml(s) {
 
 /** Only http, https and relative links survive. No javascript: urls. */
 function safeUrl(url) {
+  // 6.6.0: browsers quietly drop control characters at the start of an
+  // address, so "\u0001javascript:..." got past the check below and ran.
+  // An address with any control character or space in it is thrown away.
+  if (/[\u0000-\u0020\u007f-\u009f\u00a0\u1680\u2000-\u200f\u2028\u2029\u202f\u205f\u3000\ufeff]/.test(url)) return "#";
   const clean = url.trim();
   if (/^(https?:\/\/|mailto:)/i.test(clean)) return clean;
   // Any other scheme - javascript:, data: and the rest - is thrown away.
   // What is left is a link inside this site: #anchor, /path, faq.html,
   // editor/ . The folder kind used to be thrown away too, which quietly
   // turned every link to the editor into a dead one.
-  if (/^[a-z][a-z0-9+.-]*:/i.test(clean) || clean.startsWith("//")) return "#";
+  // ...and "/\\evil.com", which browsers read as "//evil.com"
+  if (/^[a-z][a-z0-9+.-]*:/i.test(clean) || /^[\/\\]{2}/.test(clean)) return "#";
   return clean;
 }
 

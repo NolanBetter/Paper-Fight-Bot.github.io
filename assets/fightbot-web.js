@@ -480,6 +480,9 @@ export class Editor {
   getDebug(file, offset = 0, length = 262144) { return this.request("debug.get", { file, offset, length }); }
   liveDebug(on) { return this.request("debug.live", { on }); }
   setDebug(on) { return this.request("debug.set", { on }); }
+  // 6.6.0: the extensions in the server's extensions folder, and turning one on or off
+  listExtensions() { return this.request("extensions.list"); }
+  setExtension(key, on) { return this.request("extensions.set", { key, on }); }
 }
 
 /** Connect with the secret from a link. */

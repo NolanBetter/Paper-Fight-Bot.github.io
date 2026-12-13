@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extensions — Paper Fight Bot</title>
 <meta name="description" content="Skin packs and configs for Paper Fight Bot, shared by the people who use it - and soon, add-ons.">
@@ -77,12 +79,15 @@
     </div>
 
     <div class="glass ex-wip" id="exWip" hidden>
-      <span class="chip pre">Work in progress</span>
-      <h2>Extensions are on the way</h2>
-      <p>Add-ons that give FightBot new things to do, shared here the same way as skins and configs: sign in, upload, and
-        anyone can download them.</p>
-      <p>Because an extension runs on your server, every one will be checked before it can be downloaded. Until that's
-        ready, there's nothing to upload here yet.</p>
+      <span class="chip new">New in 6.6.0</span>
+      <h2>Extensions are here</h2>
+      <p>Add-ons that give FightBot&rsquo;s bots new things to do. To add one, put its <code class="cmd">.jar</code> in
+        <code class="cmd">plugins/FightBot/extensions/</code> on your server and run
+        <code class="cmd">/fightbot extensions reload</code>. FightBot checks every jar before it runs, and refuses one that
+        could reach the internet, your files, FightBot&rsquo;s config, skins or models, or other plugins.</p>
+      <p>Sharing them here, the same way as skins and configs, is on the way. Every one will be checked before anyone can
+        download it. Until then, there&rsquo;s nothing to upload here yet.</p>
+      <p><a class="btn sm" href="make-extension.html">Making an extension</a></p>
     </div>
   </div>
 </section>

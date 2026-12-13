@@ -350,6 +350,9 @@ mace:
   wind-chain-max: 3     # smashes in a row when a Wind Burst mace throws it back up
   cooldown-seconds: 6   # at least this long between mace attacks
   pearl-launch: true    # from further off: a pearl in next to the target, then a wind jump and smash
+  wind-hops: true       # no elytra or rockets to dive with: hop in on wind charges, then smash.
+                        #   It always keeps one wind charge for the smash, and never throws one it
+                        #   can't land - short of them, it runs in and keeps its charges (6.5.4)
   damage-percent: 100   # a mace hit's damage, % of the game's (on top of combat.damage-percent). 10-200
   how-often: 100        # how keen it is on the big moves (wind jump, pearl launch, elytra):
                         #   100 = normal, 50 = half as often, 200 = twice (10-400)
@@ -907,6 +910,14 @@ luckperms:
   # memory only, never saved. Make the group first: /lp creategroup bot
   # Empty: bots get the groups a new player gets.
   group: ""
+  # How many seconds a bot waits for LuckPerms to load its data before it
+  # joins, as a player's login does. Plugins that ask LuckPerms about a player
+  # as they join (WorldGuard, through Vault) get an answer for a bot too.
+  # Loading takes a few milliseconds; longer with a MySQL database far away.
+  # Bots join one at a time, so the server waits with them: if you see
+  # "LuckPerms took longer" in the console, raise this until it's gone.
+  # 0: don't wait (as before 6.5.4). At most 10.
+  wait-for-data: 2
 
 # ── Anticheats ──────────────────────────────────────────────────────
 # Anticheats judge players by what their game sends, and bots have no game:
@@ -1240,6 +1251,10 @@ messages:
   # in, and any update waiting. Nobody else sees it, it gives no
   # permissions, and nothing leaves the server. false to turn it off.
   author-notice: true
+  # "X joined the game" and "X left the game" in chat when a bot comes and
+  # goes. false: bots join and leave quietly. Real players' messages are
+  # never changed.
+  bot-join-leave: true
 
 # ── Web editor ──────────────────────────────────────────────────────
 # Change FightBot from your browser: settings, skins, voice lines, the bots
@@ -1250,7 +1265,9 @@ messages:
 # Nothing on the server needs opening up: the server and the page both
 # connect out to a relay, and everything is encrypted with a key that's only
 # in your link - the relay can't read any of it.
-# Needs the fightbot.web permission (ops have it).
+# Needs the fightbot.web permission (ops have it). The settings in web:
+# can only be changed here, in config.yml - never from the web editor or
+# the in-game settings screens.
 web:
   enabled: true       # false: /fb web is turned off
   idle-minutes: 30    # a link stops working after this long unused
@@ -1259,6 +1276,73 @@ web:
   # Where the editor and its relay are. auto: as fightmc.xyz says.
   relay: auto
   page: auto  # the editor page (auto: as fightmc.xyz says)
+  # Each tab of the web editor (6.6.0). false: the tab is hidden, and the
+  # server refuses anything from it whatever the page sends.
+  tabs:
+    settings: true
+    bots: true
+    groups: true
+    kits: true
+    formations: true
+    skins: true
+    emotes: true
+    models: true
+    voice: true
+    ai: true            # AI lore and how each bot talks
+    debug: true         # debug logs
+    extensions: true
+  # Which of the twelve groups of settings the Settings tab can change.
+  # false: the group can be seen but not changed.
+  settings:
+    fighting: true
+    weapons: true
+    orders-and-groups: true
+    formations: true
+    movement: true      # walking, building and mining
+    roaming: true       # roaming and patrolling
+    identity: true      # who the bots are: names and skins
+    joining: true       # bots that join, and the Player Cannon
+    filming: true
+    voice-and-ai: true
+    performance: true
+    server: true
+
+# ── Extensions ──────────────────────────────────────────────────────
+# Extensions add to what bots do (6.6.0). Put extension jars in
+# plugins/FightBot/extensions, then /fb extensions reload. /fb extensions
+# shows them and turns each on and off; so does the web editor.
+# Every jar is checked before anything in it runs: an extension can only use
+# FightBot's extension tools - bots, its own /fb commands, menus, effects,
+# timers, what players do - and never the internet, files, this config,
+# skins, models or other plugins. A jar that tries is refused, and the
+# console says why. Nothing is ever downloaded for you.
+# These settings can only be changed here, in config.yml.
+extensions:
+  enabled: true         # false: no extension runs
+  max-bots-each: 50     # the most bots one extension can have out at once (0 to 500)
+
+# ── The in-game settings screens ────────────────────────────────────
+# What /fb settings may change in game (6.6.0). Like web: above, these can
+# only be changed here, in config.yml - not from the settings screens or
+# the web editor. Commands aren't affected: who can use which command is
+# up to permissions (fightbot.settings and the rest, e.g. with LuckPerms).
+in-game-editor:
+  enabled: true         # false: /fb settings (the config screens) is turned off
+  bot-settings: true    # false: /fb settings <bot> and every bot's switches are off
+  # Which of the twelve groups of settings the screens can change.
+  settings:
+    fighting: true
+    weapons: true
+    orders-and-groups: true
+    formations: true
+    movement: true
+    roaming: true
+    identity: true
+    joining: true
+    filming: true
+    voice-and-ai: true
+    performance: true
+    server: true
 
 # ── Network: Velocity and BungeeCord ────────────────────────────────
 # Put the same FightBot jar in your proxy's plugins folder (Velocity or
@@ -1334,9 +1418,19 @@ restart:
   # other plugins can't move it. Plugins that send new players to spawn -
   # EssentialsX, Multiverse's first-spawn, lobby plugins - see every bot as a
   # new player, and moved bots that had just come back in their own world to
-  # the main world's spawn. The console names the plugin (0 to 60; 0: off).
-  # FightBot's own commands still move them, and bots you spawn aren't held.
+  # the main world's spawn. The console names the plugin if it can (0 to 60;
+  # 0: off).
+  # FightBot's own commands still move them, and bots you spawn aren't held
+  # (but see the next setting).
   hold-in-place-seconds: 10
+  # The same plugins sent bots you spawn to the world spawn, or their own
+  # spawn spot, as they joined: they seemed to vanish, still on the tab list.
+  # For this many seconds after a bot joins, a plugin sending it to the world
+  # spawn - or moving it a moment later, the way spawn-on-join plugins do
+  # (EssentialsX, lobby plugins) - is stopped, and it stays where you spawned
+  # it. A plugin moving a bot straight away on purpose (Skript, an arena
+  # plugin) still can, and so can FightBot's own commands (0 to 30; 0: off).
+  stay-where-spawned-seconds: 3
   # The bots are also written down every so many seconds while the server
   # runs, so they come back even if it crashes or is killed without a proper
   # stop (10 to 3600; 0: only when the server stops).
@@ -1344,6 +1438,7 @@ restart:
 
 # ── Debug logging ───────────────────────────────────────────────────
 # Writes a full account of what every bot does to plugins/FightBot/debug/,
+# in a folder for each day (debug/2026-12-08/04-15-55.log),
 # one file per server session: who it fought, where it stood, what it chose
 # and why. Leave this off unless you're chasing a bug - a busy fight writes
 # a lot of lines. Toggle live with /fightbot debug on|off.

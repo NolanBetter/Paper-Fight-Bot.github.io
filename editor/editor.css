@@ -539,3 +539,19 @@ select.ed-input option{background:#1b1622;color:var(--text)}
 /* 6.5.2: the AI lore text */
 .ed-lore{width:100%;min-height:280px;resize:vertical;font-family:var(--mono);font-size:15px;line-height:1.55;white-space:pre-wrap}
 .ed-table select.ed-input{min-width:120px;padding-top:6px;padding-bottom:6px}
+
+/* ---------- 6.6.0: settings this server has locked for the web editor ---------- */
+.ed-sec .ed-lockmark{font-style:normal;font-size:14px;color:var(--gold);margin-left:12px;
+  border:1px solid currentColor;border-radius:999px;padding:1px 9px}
+.ed-seclock{margin:4px 0 14px}
+
+/* ---------- 6.6.0: extensions ---------- */
+.ed-ext{padding:14px 18px}
+.ed-ext-head{display:flex;align-items:center;gap:16px}
+.ed-ext-name{min-width:0;flex:1}
+.ed-ext-name .nm{font-weight:700;font-size:18.5px;color:#fff}
+.ed-ext-name .sub{color:var(--text-2);font-size:15px;margin-top:3px;overflow-wrap:anywhere}
+.ed-ext-desc{margin:10px 0 0;font-size:16.5px}
+.ed-ext-uses{margin:8px 0 0;font-size:15px;color:var(--text-2)}
+.ed-ext-note{margin:8px 0 0;font-size:15.5px;color:var(--gold)}
+.ed-ext.refused{box-shadow:inset 3px 0 0 var(--gold)}

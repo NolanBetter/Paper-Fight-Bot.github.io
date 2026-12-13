@@ -729,6 +729,7 @@ Scenes are kept in \`plugins/FightBot/scenes/\`. Before 6.4.4 a scene saved the 
 - **You carry its gear, and wear its skin.** Its armour, weapon and everything it carries are in your inventory, and you have its health and hunger. In third person (F5) and in your inventory screen you look like the bot (Paper and Purpur; on Spigot you still see your own skin there, but everyone else sees the bot either way). Your own things and your own skin come back when you hand it back.
 - **It does everything you do**, 20 times a second: where you go and look, crouching, sprinting and every swing. It wears and holds what you do.
 - **Your hits are its hits.** Whoever you hit is hit by the bot, so a bot you hit fights back against it, and kills go to the bot. Arrows you shoot are its arrows too. What you type in chat, the bot says. Commands stay yours.
+- **Crits, sprint hits and the mace work as your own do (6.6.0).** A hit while you're falling is a critical hit, a sprinting hit knocks back further, and a mace smash does its fall damage and Wind Burst bounces you. Your shield, gliding and swimming show on the bot too.
 - **Your voice comes out of the bot (6.4.4).** With Simple Voice Chat, players near the bot hear what you say from the bot, not from where you're hidden, and whispering stays a whisper. In a voice chat group you're heard by your group as normal. \`control.voice: false\` turns it off.
 - **What happens to it happens to you.** When it's hit, you lose the health, your screen jolts, and you're knocked back just as far as a player would be. Its armour wears down and its totems go off in your hands.
 - **When it ends**, the gear goes back to the bot as it is by then, used up or worn down, and you get your own things, health, hunger and game mode back. You're put back where you were when you took it over (\`control.go-back: false\` leaves you where the bot is). It ends if the bot dies or is removed, or if you leave. Your own things are written to \`plugins/FightBot/control/\` first, so they come back the next time you join even if the server stops while you're controlling a bot.
@@ -888,7 +889,7 @@ On an action's screen, click a command to change it, or right-click to take it o
 - \`{player}\` in a command becomes whoever clicks: \`fb march --all {player}\`.
 - A line \`wait 20\` waits 20 ticks (a second) before the next command, for bots to finish spawning before they're grouped, say.
 - \`/fb quick run <name>\` (or its number) runs one from the console or a command block, and \`/fb quick list\` lists them.
-- They're kept in \`plugins/FightBot/quick-actions.yml\`, up to 45 of them.` },
+- They're kept in \`plugins/FightBot/quick-actions.yml\`, up to 45 of them. After editing that file, \`/fb reload\` reads it again (6.6.0; before, it took a restart).` },
   { id: "fighting", title: "Fighting",
     body: `| Command | What it does |
 |---|---|
@@ -968,6 +969,7 @@ On average every level is just as strong as before: the habits spread bots out a
 - A hunting bot runs a stretch the way its prey is, then looks again, every few seconds. Once it **sees them** (within 24 blocks, nothing in the way) it fights them as usual.
 - **After a kill it goes on hunting:** the same player once they're back, or whoever is nearest now. It goes back to tracking anyone who gets more than 48 blocks away mid-fight.
 - **Who it can't track:** anyone in another world, in creative or spectator, hidden from it by a vanish plugin, in its own group, or with the \`fightbot.hunt.exempt\` permission. And, as on the locator bar, anyone **invisible, crouching or wearing a carved pumpkin or a mob head**. It waits where it is until there's someone it can track.
+- **A target that flies off (6.6.0):** a hunting bot runs after someone gliding away on an elytra, towards where they're heading, instead of standing underneath, and shoots at anyone above it with a bow or crossbow if it has one. More than 48 blocks away, it goes back to tracking them.
 - \`/fb hunt <bots> --stop\` or \`/fb stop\` ends it.
 - Players can hunt the bots too: turn \`performance.locator-bar\` on (or **On the locator bar** for one bot in its menu) and bots show on players' locator bars (1.21.6+).
 
@@ -1296,12 +1298,14 @@ Bots ride boats (6.4.13). Made for scenes on the water: a crew crossing the sea 
 - **The twelve groups** the config is in are underneath, for everything else: Fighting; Weapons and PvP styles; Orders and groups; Marching and formations; Walking, building and mining; Roaming and patrolling; Who the bots are; Bots that join, and the Player Cannon; Filming; Voice and AI; Performance; The server (6.4.8: there were eight, and building was hidden under marching). Each one opens its sections, and each section its settings, with what each one does, what it is now and its default. A setting you've changed is yellow.
 - **Quick actions** and the **Web editor** are along the bottom.
 - **Every setting says what it does (6.4.5).** A choice lists each option with what it means, the one it's on marked in yellow: \`building.only-own-blocks\` shows what kit, true and false each do. Settings whose key says little have a plain name, like "Build only with blocks it carries" or "Bridge across gaps". The web editor shows the same.
-- **Click a setting to change it.** A switch flips, a choice moves on to the next (shift-click: the one before), and anything else you type: a number, a name, a list (commas between), a key. **Right-click** puts it back to its default. A secret such as \`ai.api-key\` is never shown; shift-right-click clears it.
-- **Typing it:** on 1.21.7 and newer a **dialog box** opens, with what the setting does, a box to type in, and Save and Cancel. On older versions a **sign** goes up over your head (nobody else sees it, and the block goes back afterwards): a number goes on the first line, and longer text, like a list or a command, can run across all four. Something too long for a sign, like an AI key, says to use \`/fb web\` or \`config.yml\` instead. Nothing is typed in chat any more.
+- **Click a setting to change it.** A switch flips, a choice moves on to the next (shift-click: the one before), and anything else you type: a number, a name, a list (commas between), a key. **Right-click** puts it back to its default. A secret such as \`identity.skin-api-key\` is never shown; shift-right-click clears it. (The AI key is only ever set in \`config.yml\`, from 6.6.0.)
+- **Typing it:** on 1.21.7 and newer a **dialog box** opens, with what the setting does, a box to type in, and Save and Cancel. On older versions a **sign** goes up over your head (nobody else sees it, and the block goes back afterwards): a number goes on the first line, and longer text, like a list or a command, can run across all four. Something too long for a sign, like a key, says to use \`/fb web\` or \`config.yml\` instead. Nothing is typed in chat any more.
 - **It's saved at once:** written into \`config.yml\` with its comments kept, and the config is read again, as \`/fb reload\` would. Health, speed and damage only apply to bots spawned after. Staff are told what was changed, and by whom.
 - **Every bot's switches:** the same switches as in a bot's own menu (pearls, shield, mace, hardcore...), for every bot at once. \`/fb settings global\` goes straight there. A bot whose switch you changed in its own menu keeps its own, and the screen says how many have. **Every bot's difficulty** (6.5.0) is there too: it changes the server's level, and shift-click puts every bot on it.
 - **One bot's settings:** pick a bot, for its own menu (below).
-- Changing anything needs the \`fightbot.settings\` permission (ops have it). Without it, \`/fb settings\` opens the bots to pick from, as before.` },
+- Changing anything needs the \`fightbot.settings\` permission (ops have it). Without it, \`/fb settings\` opens the bots to pick from, as before.
+- **Turning the screens off (6.6.0).** In \`config.yml\`, \`in-game-editor.enabled: false\` turns these screens off, \`in-game-editor.bot-settings: false\` turns off every bot's own settings menu and switches, and \`in-game-editor.settings.<group>: false\` locks one of the twelve groups, so it can be looked at but not changed. Who can use which command is still up to permissions (LuckPerms).
+- **Settings only \`config.yml\` can change (6.6.0):** who may use the screens and the web editor (\`in-game-editor.*\`, \`web.*\`), extensions (\`extensions.*\`), the AI key and where AI requests go (\`ai.api-key\`, \`ai.base-url\`), and the network link (\`network.*\`). Neither the screens nor the web editor can change these, so whoever has the server's files decides.` },
   { id: "the-bot-settings-menu", title: "The bot settings menu",
     body: `Every bot has its own menu. Open it with \`/fb settings <bot>\` or \`/fb edit <bot>\`, or from **One bot's settings** in \`/fb settings\`.
 
@@ -1697,6 +1701,10 @@ With \`file\`, if \`botnames.yml\` is empty or every name in it is taken, bots g
 
 \`identity.protect-real-names\` (on by default) stops bots taking the name of anyone who has played on your server. Turn it off to let bots use those names too, for example on a scripted server. Online players, AuthMe and nLogin accounts, and banned names are still off-limits.
 
+### Names for a group
+
+New in 6.6.0. A group can have names of its own: put a \`botnames.txt\` in its folder, \`plugins/FightBot/skins/groups/<group>/\`, one name a line (3 to 16 letters, numbers and \`_\`). \`/fb spawn 5 --group red\` then names the bots from it, in a random order. When every name in it is taken, the rest get the usual names, and FightBot says so in chat. Names that aren't allowed are skipped, and the console says which.
+
 ### Returning players
 
 Every bot joins as a newcomer at first, so plugins that greet first-time players or send them to a first-join spawn world treat it as one every time. Turn on \`identity.returning-players\` (6.4.10, off at first) and **a bot whose name has been on your server before joins as a returning player**: ArenaBot spawned again is a player coming back, not a new one. Multiverse's first-spawn, EssentialsSpawn's newbie spawn and "welcome to the server" messages then leave it alone.
@@ -1806,7 +1814,7 @@ More come with updates. Each bot speaks in one voice, so it always sounds like t
 **Setting it up (Groq):**
 
 1. Make a key at **console.groq.com** (API Keys > Create API Key).
-2. In \`config.yml\`: \`ai.enabled: true\`, \`ai.provider: groq\`, and the key in \`ai.api-key\`. The web editor can switch AI chat on, but it never shows or sets the key: that only ever goes in the file on your own server.
+2. In \`config.yml\`: \`ai.enabled: true\`, \`ai.provider: groq\`, and the key in \`ai.api-key\`. The key only goes in \`config.yml\`: neither editor can set or see it (6.6.0). The other settings can be changed in the web editor too.
 3. \`/fb reload\`, then \`/fb ai\`: it should say **listening**.
 
 **Talking to a bot:** stand within 8 blocks (\`ai.range\`), look at it and say something. Only bots that talk in voice chat answer (\`/fb vc presence <bot> talks\`). With CPM on the server, bots stay quiet and don't answer (see [Player models](#player-models)). The first time a player is near one, they're told that what they say to it goes to the AI company. Nothing else they say is used. A bot remembers the last few things said in a chat (\`ai.memory\`), so it can follow a conversation; after \`ai.chat-again-minutes\` a new chat starts fresh. Asked whether it's a bot or an AI, it says yes, in its own way.
@@ -1858,7 +1866,7 @@ Every bot has its own **voice** and **personality** (6.5.2), picked from its nam
 |---|---|---|
 | \`ai.enabled\` | \`false\` | AI chat at all. |
 | \`ai.provider\` | \`groq\` | \`groq\`, \`gemini\` or \`openai\`. |
-| \`ai.api-key\` | | Your key from that company. Never shown or set from the web editor - put it in \`config.yml\` yourself. |
+| \`ai.api-key\` | | Your key from that company. Only set in \`config.yml\`, and never shown in either editor. |
 | \`ai.length\` | \`short\` | How long answers are: \`short\`, \`medium\` or \`long\` (6.5.2). |
 | \`ai.words\` | \`3\` | Short answers: the most words (1-12). |
 | \`ai.long-limit\` | \`0\` | Long answers: the most characters (\`0\`: no limit). |
@@ -1909,6 +1917,7 @@ With **Customizable Player Models** (CPM) on the server, each new bot wears one 
 - **draw march shapes** by dragging bots onto a grid (6.4.10), and pick which one marches use
 - put bots **and players** in groups, or every bot at once
 - **read the debug logs**, follow one live, or download it, or **report a bug** with it (6.5.2): the report page opens with the log attached
+- **see your extensions** and turn each on or off (6.6.0)
 
 **On a network** (Velocity or BungeeCord), each server still has its own editor with \`/fb web\`. Or type **\`/fbp web\` on the proxy** for one link that covers every server: the editor shows a server picker at the top, and each server's own editor opens from there. Anyone with that link can change FightBot on every server, so it's only given to people with \`fightbot.proxy\`. \`/fbp web stop\` closes all of it.
 
@@ -1918,7 +1927,27 @@ How it stays safe:
 - **Nothing to open up on your server.** Your server and the page both connect out to a relay, and everything between them is encrypted with a key that's only in your link. The relay can't read any of it.
 - **Only FightBot's own things.** The editor can't run commands or touch other files, and every change is checked like a config edit. Everyone with \`fightbot.use\` is told in chat what was changed from the web, and by whose link.
 - **Slow from far away?** When the link opens, FightBot times the relay. Over 700 ms a message, it tells you in game, and the console always says how fast it was.
-- \`web.read-only: true\` lets the editor look at everything but change nothing. \`web.enabled: false\` turns it off. It needs the \`fightbot.web\` permission (ops have it).` },
+- \`web.read-only: true\` lets the editor look at everything but change nothing. \`web.enabled: false\` turns it off. It needs the \`fightbot.web\` permission (ops have it).
+- **Turning parts of it off (6.6.0).** \`web.tabs.<tab>: false\` hides one tab of the editor (settings, bots, groups, kits, formations, skins, emotes, models, voice, ai, debug or extensions), and \`web.settings.<group>: false\` lets its Settings tab show one of the twelve groups but not change it. The server refuses anything from a tab that's off, whatever the page sends. These, and the rest of \`web.*\`, can only be changed in \`config.yml\`.
+- **Where links go.** If \`web.page\` or \`web.relay\` in your config points anywhere but fightmc.xyz, the console says so each time FightBot starts (6.6.0), in case you copied a config that set it. \`auto\` puts it back.` },
+  { id: "extensions", title: "Extensions",
+    body: `New in 6.6.0. Extensions are small add-ons that give bots new things to do. To add one, put its \`.jar\` in \`plugins/FightBot/extensions/\`, then run \`/fb extensions reload\` (or restart).
+
+| Command | What it does |
+|---|---|
+| \`/fb extensions\` | Lists your extensions. In game, it opens a screen with a switch for each. |
+| \`/fb extensions on <id>\` / \`off <id>\` | Turns one on or off. It stays that way after a restart. |
+| \`/fb extensions info <id>\` | What it is, who made it, what it can do and its commands, or why it was refused. |
+| \`/fb extensions reload\` | Reads the folder again and starts every extension afresh, checking each jar again. |
+
+**What an extension can do:** control bots, add its own \`/fb\` commands, show menus, particles, sounds and harmless fireworks, react when players join, chat or hit a bot, run timers, and keep a few values of its own.
+
+**What it can't:** reach the internet, read or write files, change FightBot's config, skins or models, download or install anything, or touch other plugins or the server. FightBot checks every class in a jar before any of it runs and refuses one that tries; the console says what it used. Each extension also runs in a space of its own, can spawn at most \`extensions.max-bots-each\` bots (50), and is turned off if it has 20 errors in a minute.
+
+- Using an extension's commands needs \`fightbot.extension.<id>\` (or \`fightbot.extensions\` for all of them). Turning extensions on and off needs \`fightbot.extensions\`. Ops have both.
+- \`extensions.enabled: false\` turns every extension off.
+- The web editor's Extensions tab lists them too, with a switch for each. Nothing is ever downloaded for you: an extension only gets onto your server when you put it in that folder.
+- **Making one:** see [Making an extension](https://www.fightmc.xyz/make-extension.html) on fightmc.xyz, with every tool an extension can use and the Dance Party example.` },
   { id: "networks-velocity-and-bungeecord", title: "Networks: Velocity and BungeeCord",
     body: `### New to proxies?
 
@@ -1992,7 +2021,7 @@ Bots come back after a server restart too, and after a FightBot update, since th
 - As the server stops, every bot is written down. As it starts, they come back where they stood, **in the world they were in**, with the same inventory, skin, health, settings and group. This works on Spigot too from 6.4.3; before, a Spigot server brought none back.
 - **A world that loads late:** a world plugin (Multiverse, or one that resets a world) may load its worlds a moment after FightBot starts. A bot in one of those waits, and comes back there the moment it loads. After \`restart.wait-for-world\` seconds (120) without it, it comes back at the main world's spawn instead (\`restart.missing-world: remove\` leaves it out). \`restart.missing-world: wait\` (6.4.4) keeps it waiting however long it takes, for worlds that only load when someone goes there. The console says which bots are waiting, and for which world.
 - **A world plugin that empties a world as the server stops** (Multiverse and others can) used to send the bots to the main world just before they were written down, so they came back there. Since 6.4.4 FightBot writes down where they really were, and the console names the plugin that moved them.
-- **A plugin that sends new players to spawn** (EssentialsX's spawn on join, Multiverse's first spawn, lobby plugins) sees every bot coming back as a new player, and used to move it there a moment later. Since 6.4.4, for \`restart.hold-in-place-seconds\` (10) after it's brought back, a bot stays where FightBot put it, and the console names the plugin, once. Bots you spawn yourself aren't held, except from being sent to the world spawn: for \`restart.stay-where-spawned-seconds\` (3) after one joins, a plugin sending it there is stopped and it stays where you spawned it (6.5.5). \`0\` turns each of these off.
+- **A plugin that sends new players to spawn** (EssentialsX's spawn on join, Multiverse's first spawn, lobby plugins) sees every bot coming back as a new player, and used to move it there a moment later. Since 6.4.4, for \`restart.hold-in-place-seconds\` (10) after it's brought back, a bot stays where FightBot put it, and the console names the plugin, once. Since 6.6.0 that's every move another plugin makes in those seconds, wherever it sends the bot, including EssentialsX's \`/setspawn\` spot and lobby spawns. Bots you spawn yourself are held for \`restart.stay-where-spawned-seconds\` (3) after they join: a plugin sending one to the world spawn, or moving it a moment after it joins the way spawn-on-join plugins do, is stopped, and it stays where you spawned it (6.5.5, and 6.6.0 for the moment-after moves). A plugin moving a bot straight away on purpose, like Skript or an arena plugin, still can. \`0\` turns each of these off.
 - **A world that was reset** while the server was down: if a bot's spot is inside blocks now, in lava or over nothing, it comes back on top of the ground there (or at the world's spawn).
 - **After a crash:** the bots are also written down every \`restart.save-every-seconds\` (60), so a server that crashes, or is killed without a proper stop, still brings them back from the last time. Since 6.4.9 this is done a few bots a tick and the file is written in the background, so it no longer pauses the server.
 - They **don't** carry on with what they were doing. Fights and routes start afresh.
@@ -2075,6 +2104,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`restart.wait-for-world\` / \`missing-world\` / \`save-every-seconds\` | \`120\` / \`spawn\` / \`60\` | After a restart: how long a bot waits for its world to load, what then (\`spawn\`, \`remove\` or \`wait\`), and how often the bots are written down meanwhile. See [Server restarts](#server-restarts). |
 | \`restart.hold-in-place-seconds\` | \`10\` | After a restart, how long a bot that's been brought back stays where FightBot put it, whatever other plugins do. \`0\`: off. |
 | \`restart.stay-where-spawned-seconds\` | \`3\` | How long after a bot joins a plugin sending it to the world spawn is stopped, so it stays where you spawned it (6.5.5). \`0\`: off. |
+| \`messages.bot-join-leave\` | \`true\` | "X joined the game" and "X left the game" for bots. \`false\`: bots come and go quietly. Real players' messages are never changed (6.6.0). |
 | \`performance.rest-when-idle\` | \`true\` | A bot with nothing to do is checked twice a second instead of twenty times. |
 | \`performance.quiet-steps\` | \`true\` | A bot no player is within 24 blocks of makes no footstep sounds, and in a crowd the 16 bots nearest each player make them. |
 | \`performance.unseen-roamers-rest\` | \`true\` | A free roamer no player can see stands about until someone comes (6.4.8). |

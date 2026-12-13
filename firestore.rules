@@ -24,19 +24,36 @@ service cloud.firestore {
     }
 
     // ---------------------------------------------------------------- users
+
+    // 6.6.0: a Minecraft name is 3-16 letters, numbers and _, and nobody but
+    // the owner may call themselves the plugin's author or "Staff" - otherwise
+    // anyone could share packs or reply under those names.
+    function reservedNames() {
+      return ['funnyfam14', 'staff', 'admin', 'administrator', 'owner', 'moderator', 'mod',
+              'fightbot', 'fightmc', 'paperfightbot', 'support', 'official'];
+    }
+    function nameOk(d) {
+      return d.get('mcName', '') == ''
+        || (d.mcName is string && d.mcName.matches('[A-Za-z0-9_]{3,16}')
+            && (d.get('role', '') == 'owner' || !(d.mcName.lower() in reservedNames())));
+    }
+
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isOwner());
 
       // you may create your own record, but only as a plain user
       allow create: if signedIn()
         && request.auth.uid == uid
-        && request.resource.data.role == 'user';
+        && request.resource.data.role == 'user'
+        && nameOk(request.resource.data);
 
       // you may edit your own record, but your role must stay as it was.
       // This is what stops anyone promoting themselves to owner.
       allow update: if signedIn()
         && request.auth.uid == uid
-        && request.resource.data.role == resource.data.role;
+        && request.resource.data.role == resource.data.role
+        && (request.resource.data.get('mcName', '') == resource.data.get('mcName', '')
+            || nameOk(request.resource.data));
 
       allow delete: if false;
     }
@@ -68,9 +85,15 @@ service cloud.firestore {
         function reportOwner() {
           return get(/databases/$(database)/documents/reports/$(id)).data.uid;
         }
+        // 6.6.0: only staff may post as staff (isStaff puts the badge on a reply)
         allow create: if signedIn()
           && request.resource.data.uid == request.auth.uid
-          && (reportOwner() == request.auth.uid || isOwner());
+          && (reportOwner() == request.auth.uid || isOwner())
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'body', 'isStaff', 'createdAt'])
+          && request.resource.data.body is string && request.resource.data.body.size() <= 20000
+          && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() <= 320
+          && (request.resource.data.get('isStaff', false) == false || isOwner())
+          && request.resource.data.createdAt == request.time;
         allow read: if signedIn()
           && (reportOwner() == request.auth.uid || isOwner());
         allow update, delete: if false;

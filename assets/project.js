@@ -72,7 +72,7 @@ async function load() {
   try {
     if (p.kind === "skins") skins = await getSkins(ID);
     else {
-      [versions, defaults] = await Promise.all([getVersions(ID),
+      [versions, defaults] = await Promise.all([getVersions(ID).then(cleanVersions),
         fetch("assets/fightbot-config.yml").then(r => r.ok ? r.text() : "").then(t => read(t)).catch(() => null)]);
     }
   } catch (e) { console.error(e); skins = skins || []; versions = versions || []; }
@@ -523,7 +523,7 @@ function uploadVersion() {
     go.disabled = true;
     try {
       await addVersion(ID, { fb: fb.value || p.fb, label: label.value, note: note.value, yaml });
-      versions = await getVersions(ID);
+      versions = cleanVersions(await getVersions(ID));
       await setCount(ID, versions.length);
       if (fb.value && fb.value !== p.fb) await saveDetails(ID, Object.assign({}, p, { fb: fb.value }), sharerName(who) || p.ownerName);
       p.fb = fb.value || p.fb; p.count = versions.length; p.updated = Date.now();
@@ -535,6 +535,14 @@ function uploadVersion() {
     el("h3", { textContent: "Upload a new version" }),
     file, say,
     el("div", { className: "two" }, fb, label), note, el("div", { className: "row" }, go));
+}
+
+/** 6.6.0: every version is scrubbed again as it's read, not just when it was
+    uploaded: an upload can skip this page, so what's shown, copied and
+    downloaded never carries a key or an address that sends things elsewhere. */
+function cleanVersions(list) {
+  for (const v of list || []) if (v && typeof v.yaml === "string") v.yaml = scrub(v.yaml).text;
+  return list;
 }
 
 function saveConfig(v) {
