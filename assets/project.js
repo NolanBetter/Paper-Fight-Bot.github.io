@@ -10,9 +10,10 @@ import { segmented, ago, shortNum, longDate, el, loadingLine } from "./ui.js";
 import {
   KINDS, catLabel, LIMITS, getProject, getSkins, getVersions, saveDetails, setCount, askApproval, takeDown, approve,
   countDownload, addSkins, renameSkin, deleteSkin, addVersion, deleteProject, readSkin, headCanvas, readConfigFile,
-  skinNameOf, onAuth, askSignIn, droppedFiles, sharerName, STAFF, slimOf, slimOfImage
+  skinNameOf, onAuth, askSignIn, droppedFiles, sharerName, STAFF, slimOf, slimOfImage,
+  RULES, RULES_VERSION, ruleLabel, agreeToRules, reportPack, blockOf, blockAccount
 } from "./ext-data.js";
-import { openForm, ask } from "./ext-form.js";
+import { openForm, ask, pickRule } from "./ext-form.js";
 import { read, compare, asYaml, scrub, looksLikeFightBot } from "./fbconfig.js";
 import { makeZip, bytesOf, saveFile } from "./zip.js";
 import { renderMarkdown } from "./md.js";
@@ -22,6 +23,7 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const ID = params.get("id") || "";
 let who = { ready: false };
+let myBlock = null;      // your account's block, if the site's owner blocked it: { reason }
 let p = null;            // the project
 let skins = null, versions = null;
 let defaults = null;     // FightBot's own config, read
@@ -67,6 +69,7 @@ async function load() {
     return gone("That didn't load. Check your connection and try again.");
   }
   if (!p) return gone("This has been deleted, or the link is wrong.");
+  myBlock = who.user ? await blockOf(who.user.uid) : null;
   document.title = p.title + " — Paper Fight Bot";
   draw();
   try {
@@ -97,6 +100,11 @@ function draw() {
   const parts = [];
 
   // where it stands, for whoever shared it and the site's owner
+  if (mine() && myBlock) {
+    parts.push(el("div", { className: "pj-blocked" },
+      el("b", { textContent: "Your account is blocked from sharing. " }),
+      "You can't share, change or report anything. Why: " + (myBlock.reason || "no reason was given") + ". You can still delete what you shared."));
+  }
   if (p.status !== "live" && (mine() || boss())) parts.push(standing());
 
   const actions = el("div", { className: "pj-actions" });
@@ -113,9 +121,12 @@ function draw() {
     actions.append(dl);
   }
   if (mine()) {
-    actions.append(button("Change details", "ghost", editDetails), button("Delete", "ghost danger-text", remove));
+    if (!myBlock) actions.append(button("Change details", "ghost", editDetails));
+    actions.append(button("Delete", "ghost danger-text", remove));
   }
+  if (!mine() && p.status === "live") actions.append(button("Report", "ghost", report));
   if (boss() && p.status === "live") actions.append(button("Take it down", "ghost danger-text", () => moderate("removed")));
+  if (boss() && !mine() && p.owner) actions.append(button("Block who shared it", "ghost danger-text", block));
 
   parts.push(el("div", { className: "pj-top glass" },
     iconOf(p, 112),
@@ -151,16 +162,60 @@ function button(text, kind, fn) {
   return b;
 }
 
+/** Anyone: report a pack that breaks a rule. Needs an account, so reports can't be sprayed. */
+async function report() {
+  if (!who.user) { askSignIn(); return; }
+  if (myBlock) { toast("Your account is blocked, so it can't report anything.", true); return; }
+  const pick = await pickRule({ title: "Report this " + (KINDS[p.kind] || KINDS.skins).one,
+    text: "Only the site's owner sees reports. Whoever shared it is never told who reported it.",
+    confirm: "Report it", rules: RULES, noteLabel: "What's wrong with it (optional)" });
+  if (pick == null) return;
+  try {
+    const r = await reportPack(p, pick.rule, pick.note, who.user.uid, sharerName(who) || who.user.email || "");
+    toast(r === "already" ? "You've already reported this one. Thanks." : "Reported. Thanks for letting us know.");
+  } catch (e) { oops(e, "That report wasn't sent"); }
+}
+
+/** The site's owner: block whoever shared it from sharing and reporting, and take down all they shared. */
+async function block() {
+  const pick = await pickRule({ title: "Block who shared it",
+    text: "They can't share, change or report anything, and everything they've shared is taken down with this reason. You can unblock them on the Approvals page.",
+    confirm: "Block them", danger: true, rules: RULES, noteLabel: "Why (they see this)" });
+  if (pick == null) return;
+  const why = (ruleLabel(pick.rule) + (pick.note ? ": " + pick.note : "")).slice(0, LIMITS.reason);
+  try {
+    const n = await blockAccount(p.owner, p.ownerName || "", why);
+    p.status = "removed"; p.reason = why; draw();
+    toast("Blocked. " + n + " of their uploads taken down.");
+  } catch (e) { oops(e, "They weren't blocked"); }
+}
+
+/** Before adding to a pack shared under older rules: agree to the rules as they are now. */
+async function agreedNow() {
+  if (p.agreed === RULES_VERSION) return true;
+  const yes = await ask({ title: "The rules have changed",
+    text: "Before you add to this, read the Rules for sharing (rules.html) and agree to them. Adding to it means it follows them.",
+    confirm: "I agree" });
+  if (yes == null) return false;
+  try { await agreeToRules(ID); p.agreed = RULES_VERSION; return true; }
+  catch (e) { oops(e, "That didn't save"); return false; }
+}
+
 /** Taken down, or waiting: the reason, and what to do about it. */
 function standing() {
   const box = el("div", { className: "pj-standing " + p.status });
   if (p.status === "removed") {
     box.append(el("h2", { textContent: "This was taken down" }),
       el("p", { className: "why" }, el("b", { textContent: "Why: " }), p.reason || "No reason was given."),
-      el("p", { textContent: mine() ? "Only you and the site's owner can see it now. Fix what's wrong, then send it to be approved." : "Only its owner and you can see it." }));
+      el("p", { innerHTML: mine()
+        ? 'Only you and the site\'s owner can see it now. Fix what\'s wrong, then send it to be approved. The <a href="rules.html">Rules for sharing</a> say what isn\'t allowed.'
+        : "Only its owner and you can see it." }));
     const row = el("div", { className: "row" });
-    if (mine()) row.append(button("Send it for approval", "", async () => {
-      try { await askApproval(ID); p.status = "pending"; draw(); toast("Sent. You'll see it go live once it's approved."); }
+    if (mine() && !myBlock) row.append(button("Send it for approval", "", async () => {
+      const yes = await ask({ title: "Send it for approval",
+        text: "The site's owner will look at it again. Sending it means it now follows the Rules for sharing.", confirm: "Send it" });
+      if (yes == null) return;
+      try { await askApproval(ID); p.status = "pending"; p.agreed = RULES_VERSION; draw(); toast("Sent. You'll see it go live once it's approved."); }
       catch (e) { oops(e, "That wasn't sent"); }
     }));
     if (boss()) row.append(button("Put it back up", "ghost", () => moderate("live")));
@@ -177,10 +232,12 @@ function standing() {
 
 async function moderate(to) {
   if (to === "removed") {
-    const why = await ask({ title: p.status === "live" ? "Take it down" : "Keep it down",
-      text: "Whoever shared it will see this, and can fix it and send it back.", field: "What's wrong with it?",
-      confirm: p.status === "live" ? "Take it down" : "Keep it down", danger: true, min: 3, max: LIMITS.reason });
-    if (why == null) return;
+    const pick = await pickRule({ title: p.status === "live" ? "Take it down" : "Keep it down",
+      text: "Whoever shared it sees the rule and your details, and can fix it and send it back.",
+      confirm: p.status === "live" ? "Take it down" : "Keep it down", danger: true, rules: RULES,
+      noteLabel: "What's wrong with it (they see this)" });
+    if (pick == null) return;
+    const why = (ruleLabel(pick.rule) + (pick.note ? ": " + pick.note : "")).slice(0, LIMITS.reason);
     try { await takeDown(ID, why); p.status = "removed"; p.reason = why; draw(); toast("Taken down."); }
     catch (e) { oops(e, "That wasn't taken down"); }
   } else {
@@ -273,6 +330,7 @@ function dropZone() {
 let adding = false;
 async function addFiles(list, status, bar) {
   if (adding) return;
+  if (!(await agreedNow())) return;
   const files = list.filter(f => /\.png$/i.test(f.name));
   const skipped = list.length - files.length;
   if (!files.length) {
@@ -520,6 +578,7 @@ function uploadVersion() {
   });
   const go = button("Upload this version", "", async () => {
     if (!yaml) { say.textContent = "Pick the config.yml first."; say.classList.add("bad"); return; }
+    if (!(await agreedNow())) return;
     go.disabled = true;
     try {
       await addVersion(ID, { fb: fb.value || p.fb, label: label.value, note: note.value, yaml });

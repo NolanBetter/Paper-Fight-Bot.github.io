@@ -139,6 +139,32 @@ What the new rules allow (the part headed "extensions"):
 The rules were tested against the Firestore emulator: 73 checks, including a
 jar dressed up as a PNG being refused and nobody making themselves owner.
 
+### Rules, reports and blocking (December 2026)
+
+Paste the new `firestore.rules` again for these. Until you do, sharing fails,
+because the site now sends the rules agreement the old rules don't know.
+
+- **Agreeing to the rules.** Sharing or changing a pack needs the box ticked
+  for the Rules for sharing (rules.html). The pack keeps the date of the rules
+  it agreed to (`agreed`). When the rules change, change the date in
+  `rulesVersion()` in firestore.rules and `RULES_VERSION` in
+  assets/ext-data.js: everyone agrees again the next time they share, change
+  or add to something.
+- **Reports** (`flags`): signed-in people can report a pack once each, picking
+  the rule it breaks. Only you can read or dismiss them, in **Admin ->
+  Approvals -> Reports**. Whoever shared the pack never sees who reported it.
+- **Blocked accounts** (`blocked`): "Block who shared it" on a pack's page
+  stops that account sharing, changing or reporting anything, and takes down
+  all it shared with your reason. Unblock in **Admin -> Approvals ->
+  Blocked**. Only you can block or unblock; someone blocked can see their own
+  block and its reason, and nothing else.
+- **Take-downs name a rule.** Taking something down, keeping it down and
+  blocking all ask which rule it broke. Whoever shared it sees "Rule 1, No
+  hate: ..." on the pack's page and on its card under **Yours**.
+
+These rules weren't run against the emulator (it couldn't be installed this
+time). If Publish shows an error, copy it.
+
 ## How the pieces behave
 
 ### Reports

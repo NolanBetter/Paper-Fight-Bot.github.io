@@ -3,8 +3,9 @@
    database here; anyone else sees a note saying so. */
 
 import { segmented, ago, longDate, el, loadingLine } from "./ui.js";
-import { KINDS, listByStatus, approve, takeDown, onAuth, askSignIn, LIMITS } from "./ext-data.js";
-import { ask } from "./ext-form.js";
+import { KINDS, listByStatus, approve, takeDown, onAuth, askSignIn, LIMITS,
+  listFlags, dismissFlag, ruleLabel, listBlocked, unblockAccount, RULES } from "./ext-data.js";
+import { ask, pickRule } from "./ext-form.js";
 
 const $ = id => document.getElementById(id);
 let which = "pending";
@@ -24,6 +25,7 @@ async function show() {
   }
   if (!who.owner) { list.replaceChildren(el("div", { className: "glass ex-empty" }, el("p", { textContent: "Only the site's owner can see approvals." }))); return; }
   list.replaceChildren(loadingLine("Loading…"));
+  if (which === "flags" || which === "blocked") { await showOther(list); return; }
   let rows;
   try { rows = (await listByStatus(which)).sort((a, b) => b.updated - a.updated); }
   catch (e) { console.error(e); list.replaceChildren(el("div", { className: "glass ex-empty" }, el("p", { textContent: "That didn't load. Check the Firestore rules are the new ones." }))); return; }
@@ -51,11 +53,62 @@ function row(p) {
     catch (e) { console.error(e); ok.disabled = false; }
   });
   no.addEventListener("click", async () => {
-    const why = await ask({ title: "Keep it down", text: "Whoever shared it will see this, and can fix it and send it back.",
-      field: "What's still wrong?", confirm: "Keep it down", danger: true, min: 3, max: LIMITS.reason, value: p.reason || "" });
-    if (why == null) return;
+    const pick = await pickRule({ title: "Keep it down", text: "Whoever shared it sees the rule and your details, and can fix it and send it back.",
+      confirm: "Keep it down", danger: true, rules: RULES, noteLabel: "What's still wrong (they see this)" });
+    if (pick == null) return;
+    const why = (ruleLabel(pick.rule) + (pick.note ? ": " + pick.note : "")).slice(0, LIMITS.reason);
     try { await takeDown(p.id, why); r.classList.add("done"); r.querySelector(".row").replaceChildren(el("span", { className: "chip bad", textContent: "Kept down" })); refreshDot(); }
     catch (e) { console.error(e); }
+  });
+  return r;
+}
+
+/** Reports of packs, and blocked accounts. */
+async function showOther(list) {
+  let rows;
+  try { rows = which === "flags" ? await listFlags() : await listBlocked(); }
+  catch (e) { console.error(e); list.replaceChildren(el("div", { className: "glass ex-empty" }, el("p", { textContent: "That didn't load. Check the Firestore rules are the new ones." }))); return; }
+  if (!rows.length) {
+    list.replaceChildren(el("div", { className: "glass ex-empty" }, el("p", { textContent: which === "flags" ? "No reports. 🎉" : "Nobody is blocked." })));
+    return;
+  }
+  list.replaceChildren(...rows.map(r => which === "flags" ? flagRow(r) : blockedRow(r)));
+}
+
+function flagRow(f) {
+  const done = el("button", { type: "button", className: "btn ghost sm", textContent: "Dismiss" });
+  const r = el("div", { className: "ap-row ap-flag glass" },
+    el("div", { className: "ap-body" },
+      el("a", { className: "ap-title", href: "project.html?id=" + encodeURIComponent(f.pack), textContent: f.title || "A pack" }),
+      el("p", { className: "ap-why" }, el("b", { textContent: ruleLabel(f.rule) }), f.note ? ": " + f.note : ""),
+      el("p", { className: "hint", textContent: "Reported by " + (f.name || "someone") + " · " + ago(f.at) })),
+    el("div", { className: "row" },
+      el("a", { className: "btn sm", href: "project.html?id=" + encodeURIComponent(f.pack), textContent: "Look at it" }), done));
+  // Dismissing only clears the report: take the pack down from its own page.
+  done.addEventListener("click", async () => {
+    done.disabled = true;
+    try { await dismissFlag(f.id); r.classList.add("done"); r.querySelector(".row").replaceChildren(el("span", { className: "chip", textContent: "Dismissed" })); }
+    catch (e) { console.error(e); done.disabled = false; }
+  });
+  return r;
+}
+
+function blockedRow(b) {
+  const un = el("button", { type: "button", className: "btn ghost sm", textContent: "Unblock" });
+  const r = el("div", { className: "ap-row glass" },
+    el("div", { className: "ap-body" },
+      el("p", { className: "ap-title", textContent: b.name || "An account with no Minecraft name" }),
+      el("p", { className: "ap-why" }, el("b", { textContent: "Why: " }), b.reason || ""),
+      el("p", { className: "hint", textContent: "Blocked " + ago(b.at) + " · " + b.uid })),
+    el("div", { className: "row" }, un));
+  // Unblocking lets them share again; what was taken down stays down until approved.
+  un.addEventListener("click", async () => {
+    const yes = await ask({ title: "Unblock " + (b.name || "this account"),
+      text: "They can share and report again. What was taken down stays down: approve it one by one if it's fine now.", confirm: "Unblock" });
+    if (yes == null) return;
+    un.disabled = true;
+    try { await unblockAccount(b.uid); r.classList.add("done"); r.querySelector(".row").replaceChildren(el("span", { className: "chip new", textContent: "Unblocked" })); }
+    catch (e) { console.error(e); un.disabled = false; }
   });
   return r;
 }

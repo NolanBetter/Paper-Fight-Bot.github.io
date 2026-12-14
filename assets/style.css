@@ -1163,3 +1163,21 @@ a.cx-topic:hover{color:var(--text)}
 .tl-sfile .tl-out{max-height:240px;margin:8px 0}
 .tl-empty{color:var(--text-3);margin:14px 0 0}
 @media(max-width:860px){.tl-grid,.tl-pick{grid-template-columns:1fr}.tl-three{grid-template-columns:1fr}.tl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Rules for sharing (rules.html): the numbered rules, cited by number when a pack is taken down ---------- */
+.wiki-body ol.rules{padding-left:1.7em;margin:0 0 8px}
+.wiki-body ol.rules li{margin:0 0 14px;padding-left:4px}
+.wiki-body ol.rules li:target{background:var(--glass-hi);outline:1px solid var(--edge-hi);border-radius:8px;scroll-margin-top:104px}
+
+/* ---------- agreeing to the rules before sharing (ext-form.js) ---------- */
+.form-grid label.agree{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.45;color:var(--text-2)}
+.form-grid label.agree input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ember)}
+.form-grid label.agree a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- reports and blocked accounts (project.js, approvals.js) ---------- */
+.pj-blocked{margin:0 0 18px;padding:14px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--edge)}
+.pj-blocked b{color:#fff}
+.ap-flag .ap-why{margin-top:4px}
+.ap-sub{margin:28px 0 12px;color:#fff}
+.ex-why{margin:10px 0 0;font-size:15px;color:var(--text-2);line-height:1.4}
+.ex-why b{color:var(--ember);font-weight:600}
