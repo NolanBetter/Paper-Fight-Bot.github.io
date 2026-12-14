@@ -171,7 +171,7 @@ async function report() {
     confirm: "Report it", rules: RULES, noteLabel: "What's wrong with it (optional)" });
   if (pick == null) return;
   try {
-    const r = await reportPack(p, pick.rule, pick.note, who.user.uid, sharerName(who) || who.user.email || "");
+    const r = await reportPack(p, pick.rule, pick.note, who.user.uid, sharerName(who) || "");
     toast(r === "already" ? "You've already reported this one. Thanks." : "Reported. Thanks for letting us know.");
   } catch (e) { oops(e, "That report wasn't sent"); }
 }
