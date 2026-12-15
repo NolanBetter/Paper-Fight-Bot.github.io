@@ -2,8 +2,8 @@
    The tabs: Extensions (on the way), Skins, Configs, and Yours once you're in. */
 
 import { segmented, ago, shortNum, longDate, el, loadingLine } from "./ui.js";
-import { KINDS, catLabel, listLive, listMine, createProject, addVersion, addSkins, setCount, onAuth, askSignIn, sharerName, STAFF } from "./ext-data.js";
-import { openForm } from "./ext-form.js";
+import { KINDS, catLabel, listLive, listMine, createProject, addVersion, addSkins, setCount, onAuth, askSignIn, sharerName, STAFF, blockOf } from "./ext-data.js";
+import { openForm, ask } from "./ext-form.js";
 
 const $ = id => document.getElementById(id);
 const TABS = ["extensions", "skins", "configs", "mine"];
@@ -43,7 +43,11 @@ function card(p, mine) {
         p.kind === "skins" ? el("span", { className: "chip", textContent: p.count === 1 ? "1 skin" : (p.count || 0) + " skins" }) : null,
         p.kind === "configs" && p.fb ? el("span", { className: "chip", textContent: "FightBot " + p.fb }) : null,
         el("span", { className: "chip quiet", textContent: "⬇ " + shortNum(p.downloads || 0) }),
-        el("span", { className: "chip quiet", title: longDate(p.updated || p.created), textContent: ago(p.updated || p.created || Date.now()) }))));
+        el("span", { className: "chip quiet", title: longDate(p.updated || p.created), textContent: ago(p.updated || p.created || Date.now()) })),
+      // yours, taken down: which rule it broke, right on the card
+      mine && p.status !== "live" && p.reason
+        ? el("p", { className: "ex-why" }, el("b", { textContent: p.status === "removed" ? "Taken down: " : "Was taken down: " }), p.reason)
+        : null));
   return a;
 }
 
@@ -126,9 +130,16 @@ function shareButton() {
   if (!b.hidden) b.textContent = "Share a " + KINDS[tab].one;
 }
 
-function share() {
+async function share() {
   if (!who.ready) return;
   if (!who.user) { askSignIn(); return; }
+  // a blocked account can't share: say why, rather than letting the form fail
+  const blocked = await blockOf(who.user.uid);
+  if (blocked) {
+    await ask({ title: "Your account can't share", text: "The site's owner blocked it from sharing. Why: "
+      + (blocked.reason || "no reason was given") + ". Ask on Discord if you think that's a mistake.", confirm: "OK" });
+    return;
+  }
   const kind = tab === "configs" ? "configs" : "skins";
   openForm(kind, null, async (f, say) => {
     const id = await createProject(kind, Object.assign({ owner: who.user.uid }, f), sharerName(who));

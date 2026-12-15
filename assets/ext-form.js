@@ -127,6 +127,12 @@ export function openForm(kind, project, save) {
   });
   const skinPicker = el("div", { className: "cfg-file" }, el("span", { className: "lab", textContent: "Its skins" }), skinZone);
 
+  // the rules: ticked before anything is shared or changed (the database checks it too)
+  const agree = el("input", { type: "checkbox", id: "fAgree" });
+  const agreeRow = el("label", { className: "agree" }, agree,
+    el("span", { innerHTML: 'I\'ve read the <a href="rules.html" target="_blank" rel="noopener">Rules for sharing</a> and the '
+      + '<a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>, and I have the right to share this.' }));
+
   const go = el("button", { type: "submit", className: "btn", textContent: isNew ? "Share it" : "Save" });
   const cancel = el("button", { type: "button", className: "btn ghost", textContent: "Cancel" });
   const x = el("button", { type: "button", className: "x", ariaLabel: "Close", textContent: "×" });
@@ -144,6 +150,7 @@ export function openForm(kind, project, save) {
     !cfg && isNew ? skinPicker : null,
     cfg ? lab("Its own version", version, el("span", { className: "opt", textContent: " (optional)" })) : null,
     lab("More about it", about, el("span", { className: "opt", textContent: " (optional, Markdown works)" })),
+    agreeRow,
     note,
     el("div", { className: "modal-foot" }, cancel, go));
 
@@ -165,6 +172,7 @@ export function openForm(kind, project, save) {
     if (t.length < LIMITS.title[0]) { say("Give it a name, three letters or more.", true); title.focus(); return; }
     if (cfg && isNew && !yaml) { say("Pick your config.yml.", true); file.focus(); return; }
     if (reading) { say("Still checking the skins - one moment.", true); return; }
+    if (!agree.checked) { say("Tick the box to agree to the rules first.", true); agree.focus(); return; }
     go.disabled = true;
     say(isNew ? "Sharing it…" : "Saving…");
     try {
@@ -209,5 +217,49 @@ export function ask({ title, text, field, confirm, danger, min = 0, max = 500, v
     });
     d.showModal();
     setTimeout(() => (box || ok).focus(), 30);
+  });
+}
+
+/**
+ * Pick which rule something breaks, with a note: for reporting a pack, taking
+ * one down, or blocking an account. Resolves to { rule, note } or null.
+ * rule is "1" to "10" (see RULES in ext-data.js) or "other".
+ */
+export function pickRule({ title, text, confirm, danger, rules, noteLabel, needNote }) {
+  return new Promise(done => {
+    const sel = el("select", { className: "ed-input" },
+      el("option", { value: "", textContent: "Pick the rule it breaks" }),
+      ...rules.map(([n, t]) => el("option", { value: n, textContent: "Rule " + n + ": " + t })),
+      el("option", { value: "other", textContent: "Something else" }));
+    const box = el("textarea", { className: "ed-input", rows: 3, maxLength: 400, placeholder: noteLabel || "Anything that helps (optional)" });
+    const note = el("p", { className: "form-note bad", hidden: true });
+    const ok = el("button", { type: "submit", className: "btn" + (danger ? " danger" : ""), textContent: confirm || "OK" });
+    const no = el("button", { type: "button", className: "btn ghost", textContent: "Cancel" });
+    const form = el("form", { className: "modal-in form-grid sm", noValidate: true },
+      el("div", { className: "modal-head" }, el("h2", { textContent: title })),
+      text ? el("p", { className: "hint", style: "font-size:16.5px", textContent: text }) : null,
+      el("label", {}, "Which rule", el("span", { className: "sel" }, sel)),
+      el("label", {}, "Details", box),
+      el("p", { className: "hint", innerHTML: 'The rules: <a href="rules.html" target="_blank" rel="noopener">Rules for sharing</a>' }),
+      note, el("div", { className: "modal-foot" }, no, ok));
+    const d = el("dialog", { className: "modal" }, form);
+    document.body.append(d);
+    let answer = null;
+    no.addEventListener("click", () => d.close());
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+    d.addEventListener("close", () => { d.remove(); done(answer); });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!sel.value) { note.textContent = "Pick a rule."; note.hidden = false; sel.focus(); return; }
+      const v = box.value.trim();
+      if ((needNote || sel.value === "other") && v.length < 3) {
+        note.textContent = sel.value === "other" ? "Say what's wrong with it." : "Add a few words about it.";
+        note.hidden = false; box.focus(); return;
+      }
+      answer = { rule: sel.value, note: v };
+      d.close();
+    });
+    d.showModal();
+    setTimeout(() => sel.focus(), 30);
   });
 }

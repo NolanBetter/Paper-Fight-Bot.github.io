@@ -65,7 +65,7 @@
         <a href="#limits">Limits</a>
         <a href="#build">Building the jar</a>
         <a href="#refused">When a jar is refused</a>
-        <a href="#example">The Dance Party example</a>
+        <a href="#example">The examples</a>
       </nav>
 
       <div class="wiki-body">
@@ -252,7 +252,7 @@ fightbot: 6.6.0                  <span class="c"># the oldest FightBot it works 
           <thead><tr><th>Method</th><th>What it does</th></tr></thead>
           <tbody>
             <tr><td><code>storage().get(key)</code>, <code>get(key, otherwise)</code></td><td>A value you kept, or null (or <code>otherwise</code>)</td></tr>
-            <tr><td><code>storage().set(key, value)</code></td><td>Keeps a value between restarts. <code>null</code> forgets it. False if you&rsquo;re over the limit</td></tr>
+            <tr><td><code>storage().set(key, value)</code></td><td>Keeps a value between restarts. <code>null</code> forgets it. False if you&rsquo;re over the limit. A key is 1 to 64 letters, numbers, <code>_</code> or <code>-</code></td></tr>
             <tr><td><code>storage().keys()</code></td><td>Every key you&rsquo;ve kept</td></tr>
           </tbody>
         </table></div>
@@ -312,12 +312,22 @@ com.yourname.wave.Wave uses java.net.URL - the internet isn't allowed</pre>
           reads files or uses the network is refused too. <code class="cmd">/fightbot extensions info &lt;id&gt;</code> shows
           what an extension uses, and why it was refused.</p>
 
-        <h2 id="example">The Dance Party example</h2>
+        <h2 id="example">The examples</h2>
+        <p>Two examples to start from. Each zip has the code, its <code class="cmd">extension.yml</code> and a script that
+          builds it.</p>
+
+        <h3>Example Extension</h3>
+        <p>Like an example mod: it doesn&rsquo;t do anything useful, it just uses every tool on this page, one class for
+          each, with comments saying what every line does. Copy it to start your own. <code class="cmd">/fightbot example</code>
+          opens a menu of demos: spawn a bot, make it fight you, effects, a countdown on a timer, what an extension knows
+          about you, and values kept between restarts. <code class="cmd">/fightbot example help</code> lists the rest.</p>
+        <p><a class="btn sm" href="assets/downloads/example-extension.zip" download>Download the Example Extension source</a></p>
+
+        <h3>Dance Party</h3>
         <p><code class="cmd">/fightbot party</code> sets the bots near you dancing, with note block music, notes over their
           heads and fireworks. <code class="cmd">/fightbot party music</code> opens a menu to choose the instrument, which it
-          remembers. It uses each of the tools on this page, with comments explaining each step.</p>
+          remembers. A small, finished extension, to see how the pieces fit together.</p>
         <p><a class="btn sm" href="assets/downloads/dance-party-example.zip" download>Download the Dance Party source</a></p>
-        <p>The zip has the code, its <code class="cmd">extension.yml</code> and a script that builds it.</p>
         <p>Sharing extensions on this site, the way skin packs are shared, is on the way. Every one will be checked before
           anyone can download it.</p>
       </div>
@@ -338,6 +348,8 @@ com.yourname.wave.Wave uses java.net.URL - the internet isn't allowed</pre>
     <a href="extensions.html">Extensions</a>
     <a href="tools.html">Tools</a>
     <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
     <a href="#" data-modrinth>Modrinth</a>
     <a href="#" data-discord>Discord</a>
     <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>

@@ -11,9 +11,23 @@
 
 import { db } from "./firebase.js";
 import {
-  collection, doc, getDoc, getDocs, query, where, limit, addDoc, updateDoc, deleteDoc,
+  collection, doc, getDoc, getDocs, setDoc, query, where, limit, addDoc, updateDoc, deleteDoc,
   writeBatch, serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+/** The Rules for sharing (rules.html) as they are now. Change this with
+    rulesVersion() in firestore.rules when the rules change: everyone then
+    agrees again the next time they share or change something. */
+export const RULES_VERSION = "2026-12-14";
+
+/** The rules by number, for reports and take-downs. */
+export const RULES = [
+  ["1", "No hate"], ["2", "Nothing sexual"], ["3", "Keep it suitable for everyone"], ["4", "Leave real people alone"],
+  ["5", "Only share what you may"], ["6", "Don't pretend to be someone else"], ["7", "Say what it is"],
+  ["8", "Don't try to get around the site"], ["9", "Extensions must be open about what they do"],
+  ["10", "Follow the law and Minecraft's rules"]
+];
+export const ruleLabel = n => { const r = RULES.find(x => x[0] === n); return r ? "Rule " + r[0] + ", " + r[1] : "Something else"; };
 
 export const KINDS = {
   skins: {
@@ -84,7 +98,7 @@ export async function createProject(kind, f, ownerName) {
     kind, title: clip(f.title, LIMITS.title[1]), summary: clip(f.summary, LIMITS.summary), about: clip(f.about, LIMITS.about),
     icon: f.icon || "", version: clip(f.version, LIMITS.version), fb: clip(f.fb, LIMITS.fb), category: f.category || "other",
     owner: f.owner, ownerName: ownerName || "", status: "live", reason: "", count: 0, downloads: 0,
-    createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+    agreed: RULES_VERSION, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
   });
   return ref.id;
 }
@@ -93,19 +107,66 @@ export async function saveDetails(id, f, ownerName) {
   await updateDoc(doc(db, "projects", id), {
     title: clip(f.title, LIMITS.title[1]), summary: clip(f.summary, LIMITS.summary), about: clip(f.about, LIMITS.about),
     icon: f.icon || "", version: clip(f.version, LIMITS.version), fb: clip(f.fb, LIMITS.fb), category: f.category || "other",
-    ownerName: ownerName || "", updatedAt: serverTimestamp()
+    ownerName: ownerName || "", agreed: RULES_VERSION, updatedAt: serverTimestamp()
   });
 }
+
+/** Whoever shared it agrees to the rules as they are now (before adding to an older pack). */
+export const agreeToRules = id => updateDoc(doc(db, "projects", id), { agreed: RULES_VERSION, updatedAt: serverTimestamp() });
 
 /** How many skins (or versions) it has, after adding or taking some away. */
 export const setCount = (id, n) => updateDoc(doc(db, "projects", id), { count: n, updatedAt: serverTimestamp() });
 
-/** Taken down and fixed: back to the site's owner to look at. */
-export const askApproval = id => updateDoc(doc(db, "projects", id), { status: "pending", updatedAt: serverTimestamp() });
+/** Taken down and fixed: back to the site's owner to look at (agreeing to the rules again). */
+export const askApproval = id => updateDoc(doc(db, "projects", id), { status: "pending", agreed: RULES_VERSION, updatedAt: serverTimestamp() });
 
 /** The site's owner: take it down (with a reason), or approve it. */
 export const takeDown = (id, reason) => updateDoc(doc(db, "projects", id), { status: "removed", reason: clip(reason, LIMITS.reason), updatedAt: serverTimestamp() });
 export const approve = id => updateDoc(doc(db, "projects", id), { status: "live", reason: "", updatedAt: serverTimestamp() });
+
+// ── reports and blocked accounts ────────────────────────────────────────
+
+/** Report a pack. One a person a pack: reporting it again says "already". */
+export async function reportPack(p, rule, note, uid, name) {
+  const ref = doc(db, "flags", p.id + "_" + uid);
+  try {
+    await setDoc(ref, { pack: p.id, title: clip(p.title, 60), rule, note: clip(note, LIMITS.note), uid,
+      name: clip(name, 320), at: serverTimestamp() });
+    return "sent";
+  } catch (e) {
+    // a second report is an update, which nobody may make
+    if (e && e.code === "permission-denied") return "already";
+    throw e;
+  }
+}
+
+/** For the site's owner: every report, newest first. */
+export async function listFlags() {
+  const snap = await getDocs(query(collection(db, "flags"), limit(300)));
+  return snap.docs.map(d => Object.assign({ id: d.id }, d.data(), { at: ms(d.data().at) })).sort((a, b) => b.at - a.at);
+}
+export const dismissFlag = id => deleteDoc(doc(db, "flags", id));
+
+/** Your own block, if the site's owner has blocked your account: { reason } or null. */
+export async function blockOf(uid) {
+  try { const d = await getDoc(doc(db, "blocked", uid)); return d.exists() ? d.data() : null; }
+  catch (e) { return null; }
+}
+/** For the site's owner: block an account from sharing and reporting, and take down all it shared. */
+export async function blockAccount(uid, name, reason) {
+  await setDoc(doc(db, "blocked", uid), { name: clip(name, 64), reason: clip(reason, LIMITS.reason), at: serverTimestamp() });
+  let down = 0;
+  for (const p of await listMine(uid)) {
+    if (p.status === "removed") continue;
+    try { await takeDown(p.id, reason); down++; } catch (e) { console.error(e); }
+  }
+  return down;
+}
+export const unblockAccount = uid => deleteDoc(doc(db, "blocked", uid));
+export async function listBlocked() {
+  const snap = await getDocs(query(collection(db, "blocked"), limit(300)));
+  return snap.docs.map(d => Object.assign({ uid: d.id }, d.data(), { at: ms(d.data().at) })).sort((a, b) => b.at - a.at);
+}
 
 /** One more download (once a visit, per pack). */
 export function countDownload(id) {

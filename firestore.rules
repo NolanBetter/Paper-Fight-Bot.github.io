@@ -131,9 +131,20 @@ service cloud.firestore {
       // what the site's owner shares shows as "Staff"
       return n == 'Staff' && isOwner();
     }
+    // Rules for sharing (rules.html): the date of the version someone agreed to.
+    // Change this - and RULES_VERSION in assets/ext-data.js - when the rules
+    // change, and everyone agrees again the next time they share or edit.
+    function rulesVersion() {
+      return '2026-12-14';
+    }
+    // an account the site's owner has blocked from sharing and reporting
+    function notBlocked() {
+      return !exists(/databases/$(database)/documents/blocked/$(request.auth.uid));
+    }
     function projectOk(d) {
       return d.keys().hasOnly(['kind', 'title', 'summary', 'about', 'icon', 'version', 'fb', 'category',
-                               'owner', 'ownerName', 'status', 'reason', 'count', 'downloads', 'createdAt', 'updatedAt'])
+                               'owner', 'ownerName', 'status', 'reason', 'count', 'downloads', 'createdAt', 'updatedAt',
+                               'agreed'])
         && d.keys().hasAll(['kind', 'title', 'summary', 'about', 'icon', 'version', 'fb', 'category',
                             'owner', 'ownerName', 'status', 'reason', 'count', 'downloads', 'createdAt', 'updatedAt'])
         && d.kind in ['skins', 'configs']
@@ -155,8 +166,9 @@ service cloud.firestore {
       allow get: if resource == null || visible(resource.data);
       allow list: if visible(resource.data);
 
-      allow create: if signedIn()
+      allow create: if signedIn() && notBlocked()
         && projectOk(request.resource.data)
+        && request.resource.data.get('agreed', '') == rulesVersion()
         && request.resource.data.owner == request.auth.uid
         && request.resource.data.status == 'live' && request.resource.data.reason == ''
         && request.resource.data.count == 0 && request.resource.data.downloads == 0
@@ -166,8 +178,12 @@ service cloud.firestore {
       allow update: if
         // whoever shared it: its details - never who owns it, its downloads,
         // or the reason it was taken down. Taken down, they may send it back.
-        (signedIn() && resource.data.owner == request.auth.uid
+        (signedIn() && notBlocked() && resource.data.owner == request.auth.uid
           && projectOk(request.resource.data)
+          // agreed to the rules as they are now - except just the count of
+          // skins changing, which follows adding them (checked below)
+          && (request.resource.data.get('agreed', '') == rulesVersion()
+              || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'updatedAt']))
           && request.resource.data.diff(resource.data).unchangedKeys()
                .hasAll(['kind', 'owner', 'downloads', 'createdAt', 'reason'])
           && request.resource.data.updatedAt == request.time
@@ -199,7 +215,7 @@ service cloud.firestore {
       // a skin pack's skins: one PNG each
       match /skins/{sid} {
         allow read: if visible(project());
-        allow create, update: if sharedByMe()
+        allow create, update: if sharedByMe() && notBlocked() && project().get('agreed', '') == rulesVersion()
           && request.resource.data.keys().hasOnly(['name', 'png', 'slim', 'at'])
           && request.resource.data.keys().hasAll(['name', 'png', 'slim', 'at'])
           && text(request.resource.data.name, 1, 32)
@@ -212,7 +228,7 @@ service cloud.firestore {
       // a config's versions: the file as text
       match /versions/{vid} {
         allow read: if visible(project());
-        allow create: if sharedByMe()
+        allow create: if sharedByMe() && notBlocked() && project().get('agreed', '') == rulesVersion()
           && request.resource.data.keys().hasOnly(['fb', 'label', 'note', 'yaml', 'at'])
           && request.resource.data.keys().hasAll(['fb', 'label', 'note', 'yaml', 'at'])
           && text(request.resource.data.fb, 0, 16) && text(request.resource.data.label, 0, 24)
@@ -221,6 +237,36 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if sharedByMe() || isOwner();
       }
+    }
+
+    // ---------------------------------------------------- reports of packs
+    // One a person a pack: its id is the pack's id, "_", and who reported it.
+    // Only the site's owner reads them; whoever shared the pack never sees who.
+    match /flags/{fid} {
+      allow read, delete: if isOwner();
+      allow create: if signedIn() && notBlocked()
+        && request.resource.data.keys().hasOnly(['pack', 'title', 'rule', 'note', 'uid', 'name', 'at'])
+        && request.resource.data.keys().hasAll(['pack', 'title', 'rule', 'note', 'uid', 'name', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && fid == request.resource.data.pack + '_' + request.auth.uid
+        && text(request.resource.data.pack, 1, 40)
+        && exists(/databases/$(database)/documents/projects/$(request.resource.data.pack))
+        && request.resource.data.rule in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'other']
+        && text(request.resource.data.title, 0, 60) && text(request.resource.data.note, 0, 1000)
+        && text(request.resource.data.name, 0, 320)
+        && request.resource.data.at == request.time;
+    }
+
+    // ------------------------------------------------------ blocked accounts
+    // Blocked from sharing, changing what they shared, and reporting.
+    match /blocked/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isOwner());
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['name', 'reason', 'at'])
+        && request.resource.data.keys().hasAll(['name', 'reason', 'at'])
+        && text(request.resource.data.name, 0, 64) && text(request.resource.data.reason, 3, 500)
+        && request.resource.data.at == request.time;
+      allow delete: if isOwner();
     }
 
     // everything else is closed
