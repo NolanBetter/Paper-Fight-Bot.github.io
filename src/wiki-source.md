@@ -135,6 +135,7 @@ Outside a fight a bot turns its head at a person's pace, so a group turning a co
 | `/fb remove` (or `/kick`) | The bot leaves the game. |
 | `/ban` | It leaves, and that name can't be spawned again until `/pardon`. |
 | `/fb scene remove` | Takes a scene's bots out but keeps the scene, to load again. |
+| `idle-despawn.enabled: true` in `config.yml` | Bots with nothing to do leave by themselves after a while (6.6.1). See [Idle bots leave](#idle-bots-leave). |
 
 ### One bot, a group or everyone
 
@@ -1073,6 +1074,7 @@ Your `config.yml` sets how every bot behaves. These switches let one bot be diff
 | On the locator bar | Showing on players' locator bar (1.21.6+), so they can hunt it down. Off unless `performance.locator-bar` is on. |
 | Rides boats (6.4.13) | Getting into a boat it's pushed into. See [Boats](#boats). |
 | Drops items (6.4.4) | Dropping its gear when it dies. It starts out following `death.drop-items` and the world's keepInventory. Off, it drops nothing at all: everything it had just goes. |
+| Leaves when idle (6.6.1) | Logging out by itself after a while with nothing to do. It starts out following `idle-despawn.enabled` (off). Off keeps this bot when idle bots leave; on lets this one go even with the server setting off. See [Idle bots leave](#idle-bots-leave). |
 
 - **Glowing means on.** Click to flip a switch.
 - **Right-click** hands a switch back to the server, so it follows `config.yml` again.
@@ -1690,7 +1692,8 @@ New in 6.6.0. Extensions are small add-ons that give bots new things to do. To a
 - Using an extension's commands needs `fightbot.extension.<id>` (or `fightbot.extensions` for all of them). Turning extensions on and off needs `fightbot.extensions`. Ops have both.
 - `extensions.enabled: false` turns every extension off.
 - The web editor's Extensions tab lists them too, with a switch for each. Nothing is ever downloaded for you: an extension only gets onto your server when you put it in that folder.
-- **Making one:** see [Making an extension](https://www.fightmc.xyz/make-extension.html) on fightmc.xyz, with every tool an extension can use and the Dance Party example.
+- **Making one:** see [Making an extension](https://www.fightmc.xyz/make-extension.html) on fightmc.xyz, with every tool an extension can use and two examples: Dance Party, and the Example Extension, which uses every tool (`/fb example`).
+- **Bots aren't players to an extension** (6.6.1). An extension is told when a real player joins, leaves or dies, never a bot. When a bot dies, it hears about that separately, whoever killed it.
 
 ## Networks: Velocity and BungeeCord
 
@@ -1776,6 +1779,22 @@ Bots come back after a server restart too, and after a FightBot update, since th
 - At most **`restart.max-bots`** come back (100; `0` means all of them). Lower it if your server struggles with lots of bots.
 - **Crash-safe:** if the server goes down while bringing them back, the next start doesn't try again. It says so, and keeps them in `restart-bots-failed.yml`.
 - `restart.keep-bots: false` starts every restart with no bots, as before.
+
+### Idle bots leave
+
+New in 6.6.1, and off by default. Bots left with nothing to do can log out by themselves after a while, like a player gone AFK, so forgotten bots don't pile up.
+
+- **Turn it on in `config.yml`:** `idle-despawn.enabled: true`. Only the file turns it on or off, not a command or the editors.
+- **How long:** `idle-despawn.after-ticks`, in ticks (20 ticks is a second). The default, `12000`, is 10 minutes. 200 (10 seconds) up to 1728000 (a day).
+- **A warning first:** staff (anyone with `fightbot.use`) and the console are told before a bot leaves, `idle-despawn.warning-ticks` before (600, 30 seconds), so there's time to give it something to do. `idle-despawn.warning: false` turns the warning off.
+- **Only bots with nothing at all to do leave.** These are always kept:
+  - bots in a group, and so in an ally
+  - bots on a scoreboard team
+  - bots fighting, roaming, patrolling, walking somewhere, hunting, guarding, marching or surrounding someone, on an errand, doing an emote, being controlled or replaying
+  - bots riding something, and bots in spectator mode
+- A hit starts the count again, and so does anything that gives the bot something to do.
+- **One bot:** its **Leaves when idle** switch, in its settings menu (`/fb settings <bot>`). Off keeps it however long it's idle. On lets just that one go, even with `idle-despawn.enabled: false`.
+- A bot that leaves is removed like `/fb remove`, so it doesn't come back after a restart. The console says who left, and why.
 
 ## Updates
 
@@ -2176,7 +2195,7 @@ Fixed in 5.16.8: bots going after someone swim across. Free roamers stay on dry 
 Fixed in 5.16.8: see [Reloading FightBot](#reloading-fightbot-plugmanx-reload).
 
 **A bot disappeared.**
-It was killed, kicked or banned, and FightBot says which in chat. A name banned with `/ban` can't be spawned until `/pardon <name>`.
+It was killed, kicked or banned, and FightBot says which in chat. A name banned with `/ban` can't be spawned until `/pardon <name>`. If the console says it *left with nothing to do (idle-despawn)*, idle bots leave on your server: see [Idle bots leave](#idle-bots-leave) to keep it, or set `idle-despawn.enabled: false`.
 
 **I can't see a bot, but it's there (mobs go for it).**
 Update to 6.3.2 or newer: before that, an invisibility potion on a bot never wore off. If it still happens, look in the console: from 6.4.3 FightBot says when a player can't see a bot right beside them because another plugin hid it, and names any vanish plugin that marked the bot vanished.

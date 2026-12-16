@@ -240,8 +240,8 @@ fightbot: 6.6.0                  <span class="c"># the oldest FightBot it works 
           <thead><tr><th>Method</th><th>Called when</th></tr></thead>
           <tbody>
             <tr><td><code>events().onJoin(player -&gt; &hellip;)</code>, <code>onQuit(&hellip;)</code></td><td>A real player joins or leaves</td></tr>
-            <tr><td><code>events().onChat((player, text) -&gt; &hellip;)</code></td><td>A player chats</td></tr>
-            <tr><td><code>events().onDeath(player -&gt; &hellip;)</code></td><td>A player dies</td></tr>
+            <tr><td><code>events().onChat((player, text) -&gt; &hellip;)</code></td><td>A real player chats</td></tr>
+            <tr><td><code>events().onDeath(player -&gt; &hellip;)</code></td><td>A real player dies (a bot dying is <code>onBotDeath</code>)</td></tr>
             <tr><td><code>events().onBotHit((bot, player) -&gt; &hellip;)</code></td><td>A player hits a bot</td></tr>
             <tr><td><code>events().onBotDeath(bot -&gt; &hellip;)</code></td><td>A bot dies</td></tr>
           </tbody>
