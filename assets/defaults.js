@@ -416,6 +416,8 @@ In all four, a bot that's hit fights back and then takes its place again, and no
 | \`/fb action <bot> turn left\` | A turn from where it faces now, when the exact direction doesn't matter. |
 | \`left\` or \`right\` on a march or formation | Heads turned while they walk, like a parade. |
 
+**On its way to someone it can't see** (round a wall, behind a hill), a bot looks the way it's walking, not at them through the wall, and turns round quickly when it heads back the way it came (6.7.0, \`head-movement.look-where-going\`). Someone it can see, it keeps watching, unless the way it's running is so far round that a player couldn't sprint it looking at them.
+
 Outside a fight a bot turns its head at a person's pace, so a group turning a corner or a bot told to look somewhere doesn't snap round in one frame (6.4.6). A bot with nothing to do also **glances about** now and then: off to one side, or at someone close by, for a second or two, then back the way it was placed. A bot walking with \`/fb action walk\` keeps its eyes ahead and walks straight, and one turned with \`/fb action turn\` or teleported facing a new way glances out from that new way. Bots in a formation, or told where to look with \`/fb look\`, stay still. \`head-movement.idle-glance: false\` keeps every bot still.
 
 ### Stopping and removing
@@ -729,7 +731,7 @@ Scenes are kept in \`plugins/FightBot/scenes/\`. Before 6.4.4 a scene saved the 
 - **You go by its name.** What you type in chat comes from the bot, and your own tab list shows you under the bot's name. If chat still shows your own name, a chat plugin or your proxy is sending it before FightBot sees it.
 - **You carry its gear, and wear its skin.** Its armour, weapon and everything it carries are in your inventory, and you have its health and hunger. In third person (F5) and in your inventory screen you look like the bot (Paper and Purpur; on Spigot you still see your own skin there, but everyone else sees the bot either way). Your own things and your own skin come back when you hand it back.
 - **It does everything you do**, 20 times a second: where you go and look, crouching, sprinting and every swing. It wears and holds what you do.
-- **Your hits are its hits.** Whoever you hit is hit by the bot, so a bot you hit fights back against it, and kills go to the bot. Arrows you shoot are its arrows too. What you type in chat, the bot says. Commands stay yours.
+- **Your hits are its hits.** Whoever you hit is hit by the bot, so a bot you hit fights back against it, and kills go to the bot. On Paper your own attack is stopped before the game counts it, so combat-tag plugins like PvPManager never tag you for it (6.7.0). Arrows you shoot are its arrows too. What you type in chat, the bot says. Commands stay yours.
 - **Crits, sprint hits and the mace work as your own do (6.6.0).** A hit while you're falling is a critical hit, a sprinting hit knocks back further, and a mace smash does its fall damage and Wind Burst bounces you. Your shield, gliding and swimming show on the bot too.
 - **Your voice comes out of the bot (6.4.4).** With Simple Voice Chat, players near the bot hear what you say from the bot, not from where you're hidden, and whispering stays a whisper. In a voice chat group you're heard by your group as normal. \`control.voice: false\` turns it off.
 - **What happens to it happens to you.** When it's hit, you lose the health, your screen jolts, and you're knocked back just as far as a player would be. Its armour wears down and its totems go off in your hands.
@@ -758,7 +760,7 @@ Scenes are kept in \`plugins/FightBot/scenes/\`. Before 6.4.4 a scene saved the 
 
 ### Bots that join by themselves
 
-Off by default, so \`/fb spawn\` works exactly as before. Turn it on with \`joining.enabled: true\` and \`/fb reload\`. Every so often a bot joins the server the way a player does ("X joined the game"), at the world spawn or a spot you choose, and gets on with what it came for:
+Off by default, so \`/fb spawn\` works exactly as before. Turn it on with \`joining.enabled: true\` and \`/fb reload\`: \`/fb join\` then sends bots in. For bots to also join by themselves, turn on \`joining.on-their-own\` too (off by default since 6.7.0). Every so often a bot joins the server the way a player does ("X joined the game"), at the world spawn or a spot you choose, and gets on with what it came for:
 
 - **\`hunt\`** (the default): it goes after a player (the nearest, or a random one) and fights them.
 - **\`point\`**: it walks to a point you set.
@@ -773,7 +775,7 @@ If a player hits it on its way to the point, it fights back and then carries on 
 | Setting | Default | What it does |
 |---|---|---|
 | \`joining.enabled\` | \`false\` | Turns it all on. Off, \`/fb join\` says so and nothing joins. |
-| \`joining.on-their-own\` | \`true\` | Bots join by themselves at random times. \`false\`: only \`/fb join\` sends them in. |
+| \`joining.on-their-own\` | \`false\` | Bots also join by themselves at random times. Off (the default since 6.7.0): only \`/fb join\` sends them in. |
 | \`joining.at\` | \`spawn\` | Where they join: \`spawn\` (the main world's spawn), or \`"x y z world"\`. |
 | \`joining.spread\` | \`4\` | How far round that spot they appear, in blocks. |
 | \`joining.every-min-seconds\` / \`every-max-seconds\` | \`30\` / \`120\` | A bot joins after a random wait between these. |
@@ -1161,9 +1163,32 @@ A bot splashes potions at its own feet, the way a player does (6.4.9):
 
 - **Healing** when it's low: below \`potions.health-threshold\` (\`80\`, as a % of its health). Before 6.4.9, FightBot couldn't tell what was in a potion on Paper 1.20.5 and newer, so bots threw healing potions at full health.
 - **A buff** (speed, strength, fire resistance, regeneration...) when it hasn't got that effect on already. A side starting a fight doesn't all throw on the same tick.
+- **Not with an enemy next to it (6.7.0).** A buff splashes everyone close by, so it waits until nobody off its side is within \`potions.keep-clear\` (\`5\`) blocks, for example on its way into a fight. \`0\` throws whoever's there. Healing potions only ever heal the bot.
 - **Never a harmful one** at its own feet: harming, poison, slowness, weakness and the rest.
 
+A **Potion of Freezing** goes at an enemy instead. See [Freezing](#freezing).
+
 One bot throws at most one potion every \`potions.cooldown-seconds\` (\`2\`). \`potions.enabled: false\`, or the bot's own **Potions** switch, stops it. The debug log says which potion a bot threw and why.
+
+### Freezing
+
+New in 6.7.0, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Freezing slow whoever they hit, and hurt them once they're frozen through, like powder snow. On a server before 26.4 there's no Freezing and none of this happens.
+
+- **Potions of Freezing.** A bot with a splash or lingering Potion of Freezing throws it at someone it's after who is **running off**, or who is **out of its reach**. It's lobbed as a player throws, with its own run behind it, so it goes about 6 to 10 blocks. It's never thrown where it would catch the bot itself or its own side, and never at someone frozen already. A splash one is used first, and a lingering one leaves a cloud.
+- **Arrows of Freezing.** A bot picks its arrows: a harmful tipped arrow (Freezing first, then Slowness, Poison...) at someone who hasn't got that on yet, plain arrows otherwise. An arrow that helps (Strength, Healing...) is never shot at an enemy. \`freezing.arrows: false\` keeps it to plain arrows.
+- **In a cloud of Freezing,** it gets out of it at a run, looking where it's going.
+- **Frozen for a good while** (8 seconds or more left) **with milk**, it drinks the milk. Milk clears every effect, its own buffs too, as for a player.
+- **Frozen through, with whoever froze it keeping their distance,** it backs off rather than standing slowed in the open.
+- **Frostbites.** A bot hit by a Frostbite's ice balls fights back, as it does any mob that attacks it ([fighting back](#fighting-back)), from up to 22 blocks off.
+
+| Setting | Default | What it does |
+|---|---|---|
+| \`freezing.enabled\` | \`true\` | All of it. |
+| \`freezing.throw-potions\` | \`true\` | Throwing Potions of Freezing at enemies. |
+| \`freezing.arrows\` | \`true\` | Harmful tipped arrows at enemies, Freezing first. \`false\`: plain arrows only. |
+| \`freezing.leave-clouds\` | \`true\` | Getting out of a cloud of Freezing. |
+| \`freezing.drink-milk\` | \`true\` | Drinking milk when frozen for a while. |
+| \`freezing.take-cover\` | \`true\` | Backing off when frozen through by someone far off. |
 
 ### Axe fighting
 
@@ -1193,17 +1218,18 @@ One bot throws at most one potion every \`potions.cooldown-seconds\` (\`2\`). \`
 
 ### Elytra: chasing and air fights
 
-**Off for now:** turn it on with \`elytra.enabled: true\` (or for one bot, with **Elytra flying** in its settings). Then give a bot an **elytra and firework rockets** (anywhere in its inventory):
+**On since 6.7.0** for new configs. A server that had FightBot before keeps its setting: turn it on with \`elytra.enabled: true\`. Each bot also has **Elytra flying** in its settings. Give a bot an **elytra and firework rockets** (anywhere in its inventory):
 
 - **Someone gets far away** (more than 24 blocks): it puts the elytra on, takes off, crosses to them on rockets, and glides down to land beside them. Its chestplate goes back on, and it fights on foot.
-- **Someone flies off on an elytra:** it goes after them in the air, leading where they're going, and hits them mid-flight with its weapon. A bot with a spear charges them with it. See [Spears](#spears).
+- **Someone flies off on an elytra:** it goes after them in the air, out to 256 blocks, leading where they're going, and hits them mid-flight with its weapon. A bot with a spear charges them with it. See [Spears](#spears). Mid-jump when they took off, it goes the moment it lands (6.7.0).
+- **Bots without an elytra** run along underneath someone flying off, at a sprint, the whole way.
 - It levels off before the ground, so it lands without fall damage.
 - **Won the fight in the air** (or told to stop)? It glides back down to where the fight was, circling down round the spot, and lands there with its chestplate back on, instead of drifting off. Stuck against a tree or a wall, it drops out of the glide and lands.
 - A **mace** bot dives on you from the elytra instead. See [Mace](#mace). A **spear** bot makes spear runs at you. See [Spears](#spears).
 
 | Setting | Default | What it does |
 |---|---|---|
-| \`elytra.enabled\` | \`false\` | Elytra flying at all. Also **Elytra flying** in a bot's settings. |
+| \`elytra.enabled\` | \`true\` | Elytra flying at all (\`false\` before 6.7.0). Also **Elytra flying** in a bot's settings. |
 | \`elytra.chase\` | \`true\` | Flying after players who get far away. |
 | \`elytra.chase-distance\` | \`24\` | How far off someone has to be before it flies (12 to 200). |
 | \`elytra.air-fights\` | \`true\` | Chasing and hitting players who are flying. |
@@ -1214,6 +1240,7 @@ One bot throws at most one potion every \`potions.cooldown-seconds\` (\`2\`). \`
 Give a bot a **bow or crossbow and some arrows** (anywhere in its inventory). It shoots at players it can't hit with its weapon: further off than 8 blocks, or somewhere it can't walk to.
 
 - It **draws**, then **aims ahead** of someone running and **high enough** for the arrow's drop, and lets go. The game does the shot, so Power, Punch, Flame, Infinity, Piercing, Multishot, Quick Charge and tipped or spectral arrows all work.
+- **It picks its arrows (6.7.0):** a harmful tipped arrow (Freezing, Slowness, Poison...) at someone who hasn't got that on yet, plain ones otherwise, and never one that helps them. See [Freezing](#freezing).
 - A **crossbow** loads first, then fires when it has a clear shot. It keeps a loaded crossbow loaded for next time.
 - It moves slowly while it draws, like you. When you come close, its weapon comes back out.
 - Its aim isn't perfect: it misjudges your speed a little and its hand isn't quite steady (\`ranged.aim-error\`).
@@ -1946,6 +1973,8 @@ How it stays safe:
 
 **What it can't:** reach the internet, read or write files, change FightBot's config, skins or models, download or install anything, or touch other plugins or the server. FightBot checks every class in a jar before any of it runs and refuses one that tries; the console says what it used. Each extension also runs in a space of its own, can spawn at most \`extensions.max-bots-each\` bots (50), and is turned off if it has 20 errors in a minute.
 
+**The watchdog (6.7.0).** An extension that holds up the server's main thread for \`extensions.watchdog.hold-ms\` (\`200\`) or more in one go is named in the console and to staff, with what it was doing. Doing it \`strikes\` (\`3\`) times within \`within-minutes\` (\`5\`) turns it off, and it stays off, restarts included, until \`/fb extensions on <id>\`. \`strikes: 0\` only ever names it.
+
 - Using an extension's commands needs \`fightbot.extension.<id>\` (or \`fightbot.extensions\` for all of them). Turning extensions on and off needs \`fightbot.extensions\`. Ops have both.
 - \`extensions.enabled: false\` turns every extension off.
 - The web editor's Extensions tab lists them too, with a switch for each. Nothing is ever downloaded for you: an extension only gets onto your server when you put it in that folder.
@@ -2172,6 +2201,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`gear.repair-after-fight-seconds\` | \`30\` | How long after a fight a bot standing about gets its gear back to full. |
 | \`gear.durability\` | \`true\` | Bots' gear wears down like a player's. \`false\`: it never wears (6.4.9: the game's own wear is stopped too). |
 | \`potions.health-threshold\` / \`cooldown-seconds\` | \`80\` / \`2\` | Below this % of its health a bot splashes healing; the least time between two of its potions. See [Potions](#potions). |
+| \`potions.keep-clear\` | \`5\` | A buff potion waits until no enemy is this close (6.7.0). See [Potions](#potions). |
 | \`death.drop-items\` | \`auto\` | What a bot drops when it dies: \`auto\` (like a player), \`always\` or \`never\`. One bot: **Drops items** in its menu. |
 | \`death.hardcore\` | \`false\` | A bot that dies stays in the game as a spectator. See [Hardcore](#hardcore-dead-bots-stay-as-spectators). |
 | \`voice.enabled\` | \`true\` | Bots in voice chat, when Simple Voice Chat is on the server. |
@@ -2190,6 +2220,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`head-movement.smooth-turns\` | \`true\` | Head turns speed up and slow down like a person's (6.5.3). See [Moving like a player](#moving-like-a-player). |
 | \`head-movement.steady-aim\` | \`4.0\` | In a fight, holds its aim still while you're within this many degrees of it (6.5.3). \`0\`: off. |
 | \`head-movement.idle-glance\` | \`true\` | A bot with nothing to do glances about now and then, or at someone close by. See [Where a bot looks](#where-a-bot-looks). |
+| \`head-movement.look-where-going\` | \`true\` | On its way to someone it can't see, it looks where it's going (6.7.0). See [Where a bot looks](#where-a-bot-looks). |
 | \`ping.enabled\` | \`true\` | A realistic, wandering ping in the tab list. |
 | \`death.leave-message\` / \`sound\` | \`true\` | The "left the game" line when a bot dies (sent like a player's) and the death boom. |
 | \`reload.keep-bots\` | \`true\` | Bots come back after a plugin reload, doing what they were. |
