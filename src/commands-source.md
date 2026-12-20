@@ -92,7 +92,7 @@ A player is named on their own, a bot after `--bot`, a group after `--group`. Ta
 > **Difficulty levels (6.5.0):** 1 **Easy** fights the way bots always have (the default). 2 **Medium** fights like a decent player: quicker hands, more sprint hits, eats in the fight and only runs off when it's very low. 3 **Hard** fights like a skilled PvP player: it swings on full charge, lands a sprint hit with most swings (a w-tap after each), strafes while it recharges, holds the edge of its reach, crits when it's safe, and eats mid-fight instead of running off. Every level plays by a player's rules, with no extra damage, reach, speed or health. `difficulty` in config.yml sets the level of every bot without its own.
 
 ### Managing bots
-- `/fb list` — Every bot (in game: their heads; click one for its menu)
+- `/fb list` — Every bot (in game: their heads; click one for its menu), and how many are allowed if there's a bot limit (`performance.max-bots`)
 - `/fb remove <bot|--all|--group <group>>` — Remove bots: one, all, or everyone in a group
 - `/fb remove --dead` — Remove only the bots that died and are spectating (hardcore)
 - `/fb remove --free` — Remove every bot that isn't in a group
