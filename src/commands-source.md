@@ -233,22 +233,24 @@ Bots fight back when a player hits them, or when another bot hits them on purpos
 A bot does one job at a time: fighting, roaming or patrolling. To give a busy bot a new job, or to open its gear, stop it first. FightBot tells you when. With `orders.must-stop-first: false` in the config, a new order takes over instead (opening its gear still needs it stopped).
 
 ### Kits & saves
-- `/fb kits` (or `kit`) — One screen with both: kits on one side, saves on the other. Seven of each, plus five ready-made loadouts underneath: `diamond-sword`, `netherite-sword`, `mace`, `crystal` and `cart`
+- `/fb kits` (or `kit`) — One screen with both: kits on one side, saves on the other. Seven a page, with arrows at the top. A new page opens once the ones before are full, up to 98 of each. Rename gives one a name. Five ready-made loadouts sit underneath: `diamond-sword`, `netherite-sword`, `mace`, `crystal` and `cart`
 - `/fb loads` (or `load`) — Straight to the kits. `/fb saves` (or `save`) — straight to the saves. Each has a door (Back) to the screen with both; Esc closes it
 
 ### Kits — re-gear bots you already have
-- `/fb saveload <bot> [1-7]` — Store a bot's gear and potion effects (like invisibility) as a kit (no number: the first free slot)
-- `/fb kit <bot> <1-7|ready-made>` (or `load`) — Give a bot a kit or a ready-made loadout (`/fb kit Bob mace`), replacing what it carries
-- `/fb kit --all <1-7|ready-made>` — Give every bot the kit (busy bots are skipped)
-- `/fb kit --group <group> <1-7|ready-made>` — Give a whole group the kit
-- `/fb delload <1-7>` — Delete a kit (the ready-made ones can't be deleted)
+- `/fb saveload <bot> [slot]` — Store a bot's gear and potion effects (like invisibility) as a kit (no number: the first free slot)
+- `/fb kit <bot> <slot|ready-made>` (or `load`) — Give a bot a kit or a ready-made loadout (`/fb kit Bob mace`), replacing what it carries
+- `/fb kit --all <slot|ready-made>` — Give every bot the kit (busy bots are skipped)
+- `/fb kit --group <group> <slot|ready-made>` — Give a whole group the kit
+- `/fb delload <slot>` — Delete a kit (the ready-made ones can't be deleted)
+
+Slots are numbered across the pages: 1 to 7 on page 1, 8 to 14 on page 2, and so on.
 
 In the kits screen, pick a kit, then pick as many bots as you like. Each one drops off the list once it has the kit.
 
 ### Saves — spawn new bots with stored gear and settings
-- `/fb savegear <bot> [1-7]` — Store a bot's gear, settings and potion effects (like invisibility) in a save slot (no number: the first free slot)
-- `/fb save <1-7|ready-made> [count|--name <name>] [--location <x> <y> <z> ...]` — Spawn bots from a save, or wearing a ready-made loadout (`/fb save crystal`, `/fb save mace 10`, `/fb save mace --name Steve`)
-- `/fb delsave <1-7>` — Delete a save
+- `/fb savegear <bot> [slot]` — Store a bot's gear, settings and potion effects (like invisibility) in a save slot (no number: the first free slot)
+- `/fb save <slot|ready-made> [count|--name <name>] [--location <x> <y> <z> ...]` — Spawn bots from a save, or wearing a ready-made loadout (`/fb save crystal`, `/fb save mace 10`, `/fb save mace --name Steve`)
+- `/fb delsave <slot>` — Delete a save
 
 ### Groups
 - `/fb groups` — Open the groups screen
