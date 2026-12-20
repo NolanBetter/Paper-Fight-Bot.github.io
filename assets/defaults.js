@@ -215,7 +215,8 @@ bots to give it to, or click one in Saves and a new bot spawns wearing it. \`/fi
 
 All the armour has Mending and Unbreaking III, every enchantment is at its normal maximum, and none of
 them put potion effects on a bot. They cannot be changed or deleted, so the ones you build yourself go
-in your own slots — **seven kits and seven saves**, up from five.
+in your own slots: **seven kits and seven saves a page**, and since 6.6.2 a new page opens once one is full,
+up to 98 of each, with names.
 [The wiki](wiki.html#ready-made-loadouts) lists what is in each one.` },
   { id: "proxy", q: "Does it work on a network with a proxy?",
     a: `Yes, from 5.18.0. Put the same jar in your Velocity or BungeeCord proxy's \`plugins\` folder as well, and
@@ -349,7 +350,7 @@ A command typed wrong shows how it's written and says which \`/fb help\` explain
 | Use | Best when | Not the one when |
 |---|---|---|
 | \`/fb spawn\` | You want bots now. Names and skins are picked for you. | They should arrive ready to fight: a new bot carries nothing and hits with its fists. |
-| \`/fb save <1-7\\|ready-made>\` | Every bot should arrive geared and set up the same way: an army, an arena's fighters. \`/fb save mace --random 10\` needs nothing set up first. | You want to change bots that are already in the game. That's a kit. |
+| \`/fb save <slot\\|ready-made>\` | Every bot should arrive geared and set up the same way: an army, an arena's fighters. \`/fb save mace --random 10\` needs nothing set up first. | You want to change bots that are already in the game. That's a kit. |
 | \`/fb edit clone\` | You've set one bot up by hand and want more of exactly that, right now. | You'll want them again tomorrow. A clone needs the bot to copy; a save doesn't. |
 | \`/fb scene load\` | You're filming, and want the same bots back in the same places between takes. | You want new bots. A scene only brings back the bots it saved. |
 | \`/fb join\` | Bots should turn up by themselves like players, at spawn, and go after someone. | You want to choose where each one stands and what it does. |
@@ -416,7 +417,7 @@ In all four, a bot that's hit fights back and then takes its place again, and no
 | \`/fb action <bot> turn left\` | A turn from where it faces now, when the exact direction doesn't matter. |
 | \`left\` or \`right\` on a march or formation | Heads turned while they walk, like a parade. |
 
-**On its way to someone it can't see** (round a wall, behind a hill), a bot looks the way it's walking, not at them through the wall, and turns round quickly when it heads back the way it came (6.7.0, \`head-movement.look-where-going\`). Someone it can see, it keeps watching, unless the way it's running is so far round that a player couldn't sprint it looking at them.
+**On its way to someone it can't see** (round a wall, behind a hill), a bot looks the way it's walking, not at them through the wall, and turns round quickly when it heads back the way it came (6.6.2, \`head-movement.look-where-going\`). Someone it can see, it keeps watching, unless the way it's running is so far round that a player couldn't sprint it looking at them.
 
 Outside a fight a bot turns its head at a person's pace, so a group turning a corner or a bot told to look somewhere doesn't snap round in one frame (6.4.6). A bot with nothing to do also **glances about** now and then: off to one side, or at someone close by, for a second or two, then back the way it was placed. A bot walking with \`/fb action walk\` keeps its eyes ahead and walks straight, and one turned with \`/fb action turn\` or teleported facing a new way glances out from that new way. Bots in a formation, or told where to look with \`/fb look\`, stay still. \`head-movement.idle-glance: false\` keeps every bot still.
 
@@ -731,7 +732,7 @@ Scenes are kept in \`plugins/FightBot/scenes/\`. Before 6.4.4 a scene saved the 
 - **You go by its name.** What you type in chat comes from the bot, and your own tab list shows you under the bot's name. If chat still shows your own name, a chat plugin or your proxy is sending it before FightBot sees it.
 - **You carry its gear, and wear its skin.** Its armour, weapon and everything it carries are in your inventory, and you have its health and hunger. In third person (F5) and in your inventory screen you look like the bot (Paper and Purpur; on Spigot you still see your own skin there, but everyone else sees the bot either way). Your own things and your own skin come back when you hand it back.
 - **It does everything you do**, 20 times a second: where you go and look, crouching, sprinting and every swing. It wears and holds what you do.
-- **Your hits are its hits.** Whoever you hit is hit by the bot, so a bot you hit fights back against it, and kills go to the bot. On Paper your own attack is stopped before the game counts it, so combat-tag plugins like PvPManager never tag you for it (6.7.0). Arrows you shoot are its arrows too. What you type in chat, the bot says. Commands stay yours.
+- **Your hits are its hits.** Whoever you hit is hit by the bot, so a bot you hit fights back against it, and kills go to the bot. On Paper your own attack is stopped before the game counts it, so combat-tag plugins like PvPManager never tag you for it (6.6.2). Arrows you shoot are its arrows too. What you type in chat, the bot says. Commands stay yours.
 - **Crits, sprint hits and the mace work as your own do (6.6.0).** A hit while you're falling is a critical hit, a sprinting hit knocks back further, and a mace smash does its fall damage and Wind Burst bounces you. Your shield, gliding and swimming show on the bot too.
 - **Your voice comes out of the bot (6.4.4).** With Simple Voice Chat, players near the bot hear what you say from the bot, not from where you're hidden, and whispering stays a whisper. In a voice chat group you're heard by your group as normal. \`control.voice: false\` turns it off.
 - **What happens to it happens to you.** When it's hit, you lose the health, your screen jolts, and you're knocked back just as far as a player would be. Its armour wears down and its totems go off in your hands.
@@ -760,7 +761,7 @@ Scenes are kept in \`plugins/FightBot/scenes/\`. Before 6.4.4 a scene saved the 
 
 ### Bots that join by themselves
 
-Off by default, so \`/fb spawn\` works exactly as before. Turn it on with \`joining.enabled: true\` and \`/fb reload\`: \`/fb join\` then sends bots in. For bots to also join by themselves, turn on \`joining.on-their-own\` too (off by default since 6.7.0). Every so often a bot joins the server the way a player does ("X joined the game"), at the world spawn or a spot you choose, and gets on with what it came for:
+Off by default, so \`/fb spawn\` works exactly as before. Turn it on with \`joining.enabled: true\` and \`/fb reload\`: \`/fb join\` then sends bots in. For bots to also join by themselves, turn on \`joining.on-their-own\` too (off by default since 6.6.2). Every so often a bot joins the server the way a player does ("X joined the game"), at the world spawn or a spot you choose, and gets on with what it came for:
 
 - **\`hunt\`** (the default): it goes after a player (the nearest, or a random one) and fights them.
 - **\`point\`**: it walks to a point you set.
@@ -775,14 +776,14 @@ If a player hits it on its way to the point, it fights back and then carries on 
 | Setting | Default | What it does |
 |---|---|---|
 | \`joining.enabled\` | \`false\` | Turns it all on. Off, \`/fb join\` says so and nothing joins. |
-| \`joining.on-their-own\` | \`false\` | Bots also join by themselves at random times. Off (the default since 6.7.0): only \`/fb join\` sends them in. |
+| \`joining.on-their-own\` | \`false\` | Bots also join by themselves at random times. Off (the default since 6.6.2): only \`/fb join\` sends them in. |
 | \`joining.at\` | \`spawn\` | Where they join: \`spawn\` (the main world's spawn), or \`"x y z world"\`. |
 | \`joining.spread\` | \`4\` | How far round that spot they appear, in blocks. |
 | \`joining.every-min-seconds\` / \`every-max-seconds\` | \`30\` / \`120\` | A bot joins after a random wait between these. |
 | \`joining.max-bots\` | \`10\` | The most joined bots in the game at once. Bots you spawn don't count. |
 | \`joining.min-players\` | \`1\` | Bots only join while at least this many real players are online. |
 | \`joining.group\` | \`""\` | A group they're put in as they join (made if it isn't there). |
-| \`joining.save\` | \`0\` | A save (1 to 7) to join wearing, gear and settings. \`0\`: the usual gear. |
+| \`joining.save\` | \`0\` | A save (its slot number) to join wearing, gear and settings. \`0\`: the usual gear. |
 | \`joining.objective\` | \`hunt\` | \`hunt\`, \`point\` or \`both\`. |
 | \`joining.point\` | \`""\` | The point for \`point\` and \`both\`: \`"x y z world"\` or \`spawn\`. Not set, they hunt instead. |
 | \`joining.hunt\` | \`nearest\` | Who they go after: \`nearest\` or \`random\`. Only players in survival or adventure, never bots, and never someone in the bot's own group. |
@@ -1163,7 +1164,7 @@ A bot splashes potions at its own feet, the way a player does (6.4.9):
 
 - **Healing** when it's low: below \`potions.health-threshold\` (\`80\`, as a % of its health). Before 6.4.9, FightBot couldn't tell what was in a potion on Paper 1.20.5 and newer, so bots threw healing potions at full health.
 - **A buff** (speed, strength, fire resistance, regeneration...) when it hasn't got that effect on already. A side starting a fight doesn't all throw on the same tick.
-- **Not with an enemy next to it (6.7.0).** A buff splashes everyone close by, so it waits until nobody off its side is within \`potions.keep-clear\` (\`5\`) blocks, for example on its way into a fight. \`0\` throws whoever's there. Healing potions only ever heal the bot.
+- **Not with an enemy next to it (6.6.2).** A buff splashes everyone close by, so it waits until nobody off its side is within \`potions.keep-clear\` (\`5\`) blocks, for example on its way into a fight. \`0\` throws whoever's there. Healing potions only ever heal the bot.
 - **Never a harmful one** at its own feet: harming, poison, slowness, weakness and the rest.
 
 A **Potion of Freezing** goes at an enemy instead. See [Freezing](#freezing).
@@ -1172,7 +1173,7 @@ One bot throws at most one potion every \`potions.cooldown-seconds\` (\`2\`). \`
 
 ### Freezing
 
-New in 6.7.0, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Freezing slow whoever they hit, and hurt them once they're frozen through, like powder snow. On a server before 26.4 there's no Freezing and none of this happens.
+New in 6.6.2, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Freezing slow whoever they hit, and hurt them once they're frozen through, like powder snow. On a server before 26.4 there's no Freezing and none of this happens.
 
 - **Potions of Freezing.** A bot with a splash or lingering Potion of Freezing throws it at someone it's after who is **running off**, or who is **out of its reach**. It's lobbed as a player throws, with its own run behind it, so it goes about 6 to 10 blocks. It's never thrown where it would catch the bot itself or its own side, and never at someone frozen already. A splash one is used first, and a lingering one leaves a cloud.
 - **Arrows of Freezing.** A bot picks its arrows: a harmful tipped arrow (Freezing first, then Slowness, Poison...) at someone who hasn't got that on yet, plain arrows otherwise. An arrow that helps (Strength, Healing...) is never shot at an enemy. \`freezing.arrows: false\` keeps it to plain arrows.
@@ -1218,10 +1219,10 @@ New in 6.7.0, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Fre
 
 ### Elytra: chasing and air fights
 
-**On since 6.7.0** for new configs. A server that had FightBot before keeps its setting: turn it on with \`elytra.enabled: true\`. Each bot also has **Elytra flying** in its settings. Give a bot an **elytra and firework rockets** (anywhere in its inventory):
+**On since 6.6.2** for new configs. A server that had FightBot before keeps its setting: turn it on with \`elytra.enabled: true\`. Each bot also has **Elytra flying** in its settings. Give a bot an **elytra and firework rockets** (anywhere in its inventory):
 
 - **Someone gets far away** (more than 24 blocks): it puts the elytra on, takes off, crosses to them on rockets, and glides down to land beside them. Its chestplate goes back on, and it fights on foot.
-- **Someone flies off on an elytra:** it goes after them in the air, out to 256 blocks, leading where they're going, and hits them mid-flight with its weapon. A bot with a spear charges them with it. See [Spears](#spears). Mid-jump when they took off, it goes the moment it lands (6.7.0).
+- **Someone flies off on an elytra:** it goes after them in the air, out to 256 blocks, leading where they're going, and hits them mid-flight with its weapon. A bot with a spear charges them with it. See [Spears](#spears). Mid-jump when they took off, it goes the moment it lands (6.6.2).
 - **Bots without an elytra** run along underneath someone flying off, at a sprint, the whole way.
 - It levels off before the ground, so it lands without fall damage.
 - **Won the fight in the air** (or told to stop)? It glides back down to where the fight was, circling down round the spot, and lands there with its chestplate back on, instead of drifting off. Stuck against a tree or a wall, it drops out of the glide and lands.
@@ -1229,7 +1230,7 @@ New in 6.7.0, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Fre
 
 | Setting | Default | What it does |
 |---|---|---|
-| \`elytra.enabled\` | \`true\` | Elytra flying at all (\`false\` before 6.7.0). Also **Elytra flying** in a bot's settings. |
+| \`elytra.enabled\` | \`true\` | Elytra flying at all (\`false\` before 6.6.2). Also **Elytra flying** in a bot's settings. |
 | \`elytra.chase\` | \`true\` | Flying after players who get far away. |
 | \`elytra.chase-distance\` | \`24\` | How far off someone has to be before it flies (12 to 200). |
 | \`elytra.air-fights\` | \`true\` | Chasing and hitting players who are flying. |
@@ -1240,7 +1241,7 @@ New in 6.7.0, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Fre
 Give a bot a **bow or crossbow and some arrows** (anywhere in its inventory). It shoots at players it can't hit with its weapon: further off than 8 blocks, or somewhere it can't walk to.
 
 - It **draws**, then **aims ahead** of someone running and **high enough** for the arrow's drop, and lets go. The game does the shot, so Power, Punch, Flame, Infinity, Piercing, Multishot, Quick Charge and tipped or spectral arrows all work.
-- **It picks its arrows (6.7.0):** a harmful tipped arrow (Freezing, Slowness, Poison...) at someone who hasn't got that on yet, plain ones otherwise, and never one that helps them. See [Freezing](#freezing).
+- **It picks its arrows (6.6.2):** a harmful tipped arrow (Freezing, Slowness, Poison...) at someone who hasn't got that on yet, plain ones otherwise, and never one that helps them. See [Freezing](#freezing).
 - A **crossbow** loads first, then fires when it has a clear shot. It keeps a loaded crossbow loaded for next time.
 - It moves slowly while it draws, like you. When you come close, its weapon comes back out.
 - Its aim isn't perfect: it misjudges your speed a little and its hand isn't quite steady (\`ranged.aim-error\`).
@@ -1442,13 +1443,17 @@ Since 6.5.2 a bot looks after its gear in a fight, one piece at a time and about
 - **Nearly broken gear is saved** (\`gear.save-durability\`, 20). A piece of armour or a weapon without Mending that's this close to breaking is swapped for a spare of the same kind it carries, and kept for later. Gear with Mending stays on: the bot mends it with XP bottles. \`0\` lets each piece wear out.
 - **Totems and shields** (\`gear.totem-swap\`). With a shield in its offhand and a totem in its pack: \`auto\` (the default) has Easy bots always hold the totem, while Medium and Hard keep blocking with the shield, swap to the totem when their health drops to \`gear.totem-swap-health\` (50%) and swap back once it's well up again. \`always\` has every bot hold the totem, \`low-health\` has every bot swap like Medium and Hard, and \`off\` never swaps by itself.` },
   { id: "kits-and-saves", title: "Kits and saves",
-    body: `\`/fb kits\` opens one screen, with **Kits** on one side and **Saves** on the other. \`/fb loads\` goes straight to the kits and \`/fb saves\` straight to the saves, each with a door (Back) to the screen with both; Esc closes it. Both hold up to seven loadouts and survive restarts.
+    body: `\`/fb kits\` opens one screen, with **Kits** on one side and **Saves** on the other. \`/fb loads\` goes straight to the kits and \`/fb saves\` straight to the saves, each with a door (Back) to the screen with both; Esc closes it. Everything in them survives restarts.
+
+**Pages (6.6.2).** Each screen shows 7 at a time, with arrows in its top corners to go between pages. It always opens on page 1, and a new page only turns up once every slot before it is filled, up to 14 pages: 98 kits and 98 saves. The slots are numbered across the pages, 1 to 7 on page 1, 8 to 14 on page 2 and so on, so \`/fb kit Bob 9\` gives Bob the second kit on page 2. A command can use any slot on the pages there are; a slot further on says it isn't open yet. \`kits-and-saves.max-pages\` (14) sets the most pages. Lowering it never hides a page that already has something on it.
+
+**Names (6.6.2).** Under each kit and save are **Delete** and, under that, **Rename**. Rename asks for a name of up to 32 characters, in a dialog box on 1.21.7 and newer or on a sign before that. The name goes on its book, and in messages: "Bob is now carrying kit 8 (Mace PvP)". A \`-\` on its own takes the name away. Commands still use the slot's number. Filling a slot again keeps its name; deleting it drops the name.
 
 A kit changes the gear on bots you already have; a save spawns new bots with gear and settings together. More in [Which one should I use?](#gear-a-kit-a-save-or-a-ready-made-loadout)
 
 ### Ready-made loadouts
 
-Five loadouts come with FightBot, on the bottom row of the kits and saves screens. Click one in **Kits** and pick the bots to give it to; click one in **Saves** and a new bot spawns wearing it. Nothing to fill in first.
+Five loadouts come with FightBot, on the bottom row of the kits and saves screens, on every page. Click one in **Kits** and pick the bots to give it to; click one in **Saves** and a new bot spawns wearing it. Nothing to fill in first.
 
 | Name | Fights with |
 |---|---|
@@ -1464,11 +1469,11 @@ All the armour has Mending and Unbreaking III, and none of them put potion effec
 
 | Command | What it does |
 |---|---|
-| \`/fb saveload <bot> [1-7]\` | Stores a bot's gear as a kit. Leave out the number to use the first free slot. |
-| \`/fb kit <bot> <1-7\\|ready-made>\` (or \`load\`) | Gives one bot the kit, replacing what it carries. |
-| \`/fb kit --all <1-7\\|ready-made>\` | Gives every bot the kit. Busy bots are skipped, and FightBot tells you how many. |
-| \`/fb kit --group <group> <1-7\\|ready-made>\` | Gives a whole group the kit. |
-| \`/fb delload <1-7>\` | Deletes a kit. |
+| \`/fb saveload <bot> [slot]\` | Stores a bot's gear as a kit. Leave out the number to use the first free slot (a new page's first, once the others are full). |
+| \`/fb kit <bot> <slot\\|ready-made>\` (or \`load\`) | Gives one bot the kit, replacing what it carries. |
+| \`/fb kit --all <slot\\|ready-made>\` | Gives every bot the kit. Busy bots are skipped, and FightBot tells you how many. |
+| \`/fb kit --group <group> <slot\\|ready-made>\` | Gives a whole group the kit. |
+| \`/fb delload <slot>\` | Deletes a kit. |
 
 In the screen, click a kit, then click as many bots as you like. Each one drops off the list once it has the kit. Close the screen when you're finished.
 
@@ -1476,9 +1481,9 @@ In the screen, click a kit, then click as many bots as you like. Each one drops 
 
 | Command | What it does |
 |---|---|
-| \`/fb savegear <bot> [1-7]\` | Stores a bot's gear **and settings**. Leave out the number to use the first free slot. |
-| \`/fb save <1-7\\|ready-made> [--amount <count>\\|--name <name>]\` | Spawns bots from a save, or wearing a ready-made loadout: \`/fb save mace --amount 10\`, or \`/fb save mace --name Steve\` for one with that name. It takes every \`--\` word \`/fb spawn\` does (6.5.2): \`/fb save crystal --amount 5 --difficulty 3 --group red --location 0 64 0\`. A level given here wins over the one in the save. |
-| \`/fb delsave <1-7>\` | Deletes a save. |
+| \`/fb savegear <bot> [slot]\` | Stores a bot's gear **and settings**. Leave out the number to use the first free slot. |
+| \`/fb save <slot\\|ready-made> [--amount <count>\\|--name <name>]\` | Spawns bots from a save, or wearing a ready-made loadout: \`/fb save mace --amount 10\`, or \`/fb save mace --name Steve\` for one with that name. It takes every \`--\` word \`/fb spawn\` does (6.5.2): \`/fb save crystal --amount 5 --difficulty 3 --group red --location 0 64 0\`. A level given here wins over the one in the save. |
+| \`/fb delsave <slot>\` | Deletes a save. |
 
 A save only remembers the settings you changed on that bot, so later config changes still reach everything else. Hover over a save to see which settings its bots spawn with.
 
@@ -1973,7 +1978,7 @@ How it stays safe:
 
 **What it can't:** reach the internet, read or write files, change FightBot's config, skins or models, download or install anything, or touch other plugins or the server. FightBot checks every class in a jar before any of it runs and refuses one that tries; the console says what it used. Each extension also runs in a space of its own, can spawn at most \`extensions.max-bots-each\` bots (50), and is turned off if it has 20 errors in a minute.
 
-**The watchdog (6.7.0).** An extension that holds up the server's main thread for \`extensions.watchdog.hold-ms\` (\`200\`) or more in one go is named in the console and to staff, with what it was doing. Doing it \`strikes\` (\`3\`) times within \`within-minutes\` (\`5\`) turns it off, and it stays off, restarts included, until \`/fb extensions on <id>\`. \`strikes: 0\` only ever names it.
+**The watchdog (6.6.2).** An extension that holds up the server's main thread for \`extensions.watchdog.hold-ms\` (\`200\`) or more in one go is named in the console and to staff, with what it was doing. Doing it \`strikes\` (\`3\`) times within \`within-minutes\` (\`5\`) turns it off, and it stays off, restarts included, until \`/fb extensions on <id>\`. \`strikes: 0\` only ever names it.
 
 - Using an extension's commands needs \`fightbot.extension.<id>\` (or \`fightbot.extensions\` for all of them). Turning extensions on and off needs \`fightbot.extensions\`. Ops have both.
 - \`extensions.enabled: false\` turns every extension off.
@@ -2157,6 +2162,8 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`performance.quiet-steps\` | \`true\` | A bot no player is within 24 blocks of makes no footstep sounds, and in a crowd the 16 bots nearest each player make them. |
 | \`performance.unseen-roamers-rest\` | \`true\` | A free roamer no player can see stands about until someone comes (6.4.8). |
 | \`performance.max-visible-bots\` | \`0\` | The most bots each player is sent, nearest first. \`0\`: all of them. For players whose game slows down in a crowd. See [Performance](#performance). |
+| \`performance.max-bots\` | \`0\` | The bot limit: the most bots there can be at once, every kind counted (6.6.2). \`0\`: no limit. See [The bot limit](#the-bot-limit). |
+| \`kits-and-saves.max-pages\` | \`14\` | The most pages of kits and of saves, 7 a page (1 to 14) (6.6.2). See [Kits and saves](#kits-and-saves). |
 | \`combat.use-pearls\`, \`use-cobwebs\`, \`use-shield\`, \`use-axe-swap\`, \`use-water-bucket\` | \`true\` | Which tricks bots use. Each is also a switch in a bot's own settings. |
 | \`combat.pearl-away-distance\` | \`0\` | How far a bot pearls to get away, in blocks (4 to 35), never over a wall. \`0\`: a full-strength throw. See [Ender pearls](#ender-pearls). |
 | \`orders.bots-in-player-names\` | \`false\` | Tab offers only real players as plain names (in \`/fb fight\`, \`look\`, \`tp\`, \`march\` and the rest); bots come after \`--bot\`. \`true\`: bots with the players too. |
@@ -2201,7 +2208,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`gear.repair-after-fight-seconds\` | \`30\` | How long after a fight a bot standing about gets its gear back to full. |
 | \`gear.durability\` | \`true\` | Bots' gear wears down like a player's. \`false\`: it never wears (6.4.9: the game's own wear is stopped too). |
 | \`potions.health-threshold\` / \`cooldown-seconds\` | \`80\` / \`2\` | Below this % of its health a bot splashes healing; the least time between two of its potions. See [Potions](#potions). |
-| \`potions.keep-clear\` | \`5\` | A buff potion waits until no enemy is this close (6.7.0). See [Potions](#potions). |
+| \`potions.keep-clear\` | \`5\` | A buff potion waits until no enemy is this close (6.6.2). See [Potions](#potions). |
 | \`death.drop-items\` | \`auto\` | What a bot drops when it dies: \`auto\` (like a player), \`always\` or \`never\`. One bot: **Drops items** in its menu. |
 | \`death.hardcore\` | \`false\` | A bot that dies stays in the game as a spectator. See [Hardcore](#hardcore-dead-bots-stay-as-spectators). |
 | \`voice.enabled\` | \`true\` | Bots in voice chat, when Simple Voice Chat is on the server. |
@@ -2220,7 +2227,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | \`head-movement.smooth-turns\` | \`true\` | Head turns speed up and slow down like a person's (6.5.3). See [Moving like a player](#moving-like-a-player). |
 | \`head-movement.steady-aim\` | \`4.0\` | In a fight, holds its aim still while you're within this many degrees of it (6.5.3). \`0\`: off. |
 | \`head-movement.idle-glance\` | \`true\` | A bot with nothing to do glances about now and then, or at someone close by. See [Where a bot looks](#where-a-bot-looks). |
-| \`head-movement.look-where-going\` | \`true\` | On its way to someone it can't see, it looks where it's going (6.7.0). See [Where a bot looks](#where-a-bot-looks). |
+| \`head-movement.look-where-going\` | \`true\` | On its way to someone it can't see, it looks where it's going (6.6.2). See [Where a bot looks](#where-a-bot-looks). |
 | \`ping.enabled\` | \`true\` | A realistic, wandering ping in the tab list. |
 | \`death.leave-message\` / \`sound\` | \`true\` | The "left the game" line when a bot dies (sent like a player's) and the death boom. |
 | \`reload.keep-bots\` | \`true\` | Bots come back after a plugin reload, doing what they were. |
@@ -2247,6 +2254,7 @@ To the server a bot is a real player, and the server does a lot for every player
 | \`performance.unseen-roamers-rest\` | \`true\` | A bot roaming about freely that no player is near enough to see (the server's tracking range for players, at least 64 blocks) stands about until someone comes, and then rests like any idle bot (6.4.8). Roaming bots standing about where a player could see them rest too. Off: roamers wander about whether anyone's there or not. |
 | \`performance.quiet-steps\` | \`true\` | A bot no player is within 24 blocks of makes no footstep sounds. For every step a player takes, the server goes through everyone online to see who should hear it, so an army walking together spent a lot of each tick on sounds nobody heard. With a crowd round a player, the 16 bots nearest them make the footsteps: a game can't play hundreds a second anyway. |
 | \`performance.max-visible-bots\` | \`0\` | The most bots each player is sent: the ones nearest them (20 or more). \`0\`: all of them. See [Low FPS in a crowd](#low-fps-in-a-crowd). |
+| \`performance.max-bots\` | \`0\` | The most bots there can be at once (6.6.2). \`0\`: no limit. See [The bot limit](#the-bot-limit). |
 
 FightBot also does these for every bot, with no setting:
 - Bots aren't sent what's around them (they have no screen), so the server doesn't work out and send every nearby entity's movement to them.
@@ -2272,6 +2280,10 @@ A tick has 50 ms before the server drops below 20 TPS. Your numbers depend on yo
 **Big fights (6.4.9).** In a 125-against-125 group fight on our test server, an average tick went from 57 ms on 6.4.8 to 49 ms, and the slowest one in ten from 100 to 75 ms. Most of what's left is the game itself moving the bots and working out their hits, the same work it does for players. Bots now read their potions properly, play each hurt sound once, wear their gear down once, and look through their packs less often. Writing the bots down for a restart (\`restart.save-every-seconds\`) no longer pauses the server every minute.
 
 **A very big crowd.** A thousand bots work, but a thousand in one place cost more than a thousand spread out. For every player the server looks at every other player near it, each tick, to decide who can see whom and what should stay awake. That work grows with the square of the crowd, it is the server's own, and no plugin can switch it off. On our test server 1000 bots standing together took about 40 ms a tick and 1000 marching about 75 ms (about 86 ms before 6.1.1), where 300 marching took 7 ms. If a crowd that size lags, split it: two armies of 500 a few hundred blocks apart cost less than one of 1000.
+
+### The bot limit
+
+\`performance.max-bots\` (6.6.2) caps how many bots there can be at once. Every bot counts the same: spawned with \`/fb spawn\`, from a save or a scene, a clone, one coming back after a restart, one that joined by itself, the Player Cannon's and an extension's. Once there are that many, a new one is turned away with a message saying so, and the rest of a big \`/fb spawn\` is left out: \`/fb spawn 50\` with room for 20 spawns 20. After a restart, the bots that don't fit stay out, and the console says how many. Renaming a bot still works at the limit, since it's the same bot. It's \`0\` at first, which means no limit. Change it in \`/fb settings\`, the web editor or config.yml. The other limits (\`restart.max-bots\`, \`joining.max-bots\`, \`cannon.max-bots\` and \`extensions.max-bots-each\`) still apply as well.
 
 ### Low FPS in a crowd
 

@@ -283,7 +283,8 @@ bots to give it to, or click one in Saves and a new bot spawns wearing it. `/fig
 
 All the armour has Mending and Unbreaking III, every enchantment is at its normal maximum, and none of
 them put potion effects on a bot. They cannot be changed or deleted, so the ones you build yourself go
-in your own slots — **seven kits and seven saves**, up from five.
+in your own slots: **seven kits and seven saves a page**, and since 6.6.2 a new page opens once one is full,
+up to 98 of each, with names.
 [The wiki](wiki.html#ready-made-loadouts) lists what is in each one.
 
 <!-- id: proxy -->

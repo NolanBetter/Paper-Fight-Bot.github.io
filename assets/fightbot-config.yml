@@ -223,6 +223,11 @@ head-movement:
   # close by for a few seconds, like a person standing around. Bots in a
   # formation, or told where to look with /fb look, stay still.
   idle-glance: true
+  # 6.6.2: on its way to someone it can't see (round a wall, behind a hill)
+  # it looks the way it's going, not at them through the wall - and it never
+  # runs backwards or sideways a long way while watching someone it can see.
+  # false: as before (it looked ahead only far off and well off course).
+  look-where-going: true
 
 # ── Splash potions ──────────────────────────────────────────────────
 # Splash potions anywhere in the bot's inventory get thrown at its own
@@ -232,6 +237,26 @@ potions:
   enabled: true            # false: bots never drink or throw potions
   cooldown-seconds: 2      # the least time between two potions from one bot
   health-threshold: 80     # % health below which it considers healing potions
+  # 6.6.2: a buff potion (Strength, Speed...) splashes everyone close by, enemies
+  # too - so it waits to throw one until nobody off its side is this many blocks
+  # away or nearer. 0: throws whoever's there. (Healing ones only ever heal the bot.)
+  keep-clear: 5
+
+# ── Freezing (Minecraft 26.4 and up) ─────────────────────────────────
+# Potions and Arrows of Freezing slow whoever they hit and hurt them once
+# they're frozen through. Nothing here happens on a server before 26.4.
+freezing:
+  enabled: true
+  # A Potion of Freezing (splash or lingering) it carries goes at someone it's
+  # after who's running off, or out of its reach - lobbed, as a player throws
+  throw-potions: true
+  # Tipped arrows that harm (Freezing first, Slowness, Poison...) go at someone
+  # who hasn't got that on yet; plain ones otherwise. Ones that help are never
+  # shot at an enemy. false: it shoots only plain arrows.
+  arrows: true
+  leave-clouds: true   # standing in a cloud of Freezing, it gets out of it
+  drink-milk: true     # frozen for a good while, it drinks milk if it has some (milk clears every effect)
+  take-cover: true     # frozen through, with whoever froze it far off, it backs off instead of standing in the open
 
 # ── Water bucket handling ───────────────────────────────────────────
 water:
@@ -365,9 +390,10 @@ mace:
 # that lands it beside them - then fights on foot. Someone flying off on an
 # elytra gets chased in the air and hit mid-flight. Its chestplate goes back
 # on when it lands. (Mace bots dive from the elytra instead - see mace:.)
-# Off for now - turn it on to try it (or for one bot, in its settings menu).
+# Bots without an elytra run along underneath someone flying off.
+# On at first since 6.6.2 (each bot has its own switch in its settings menu).
 elytra:
-  enabled: false        # true: bots with an elytra and rockets fly in fights
+  enabled: true         # false: bots never fly in fights
   chase: true           # fly after a target that runs far off
   chase-distance: 24    # further off than this, it flies after them (12 to 200)
   air-fights: true      # chase players flying on an elytra and hit them in the air
@@ -436,7 +462,8 @@ cart:
 
 # ══════════════════════════════════════════════════════════════════════
 #   3. ORDERS AND GROUPS
-#   What a busy bot does with a new order, and groups.
+#   What a busy bot does with a new order, groups, allies, and how many
+#   kits and saves there can be.
 # ══════════════════════════════════════════════════════════════════════
 
 # ── Orders ──────────────────────────────────────────────────────────
@@ -510,6 +537,18 @@ allies:
   # group. true: bots of the other groups in its ally roaming or patrolling
   # nearby come too. false: only its own group.
   help-each-other: true
+
+# ── Kits and saves (6.6.2) ──────────────────────────────────────────
+# /fb kits: kits dress bots you already have, saves spawn new ones. Each
+# screen shows 7 at a time, with arrows in its top corners for the pages.
+# It always opens on page 1, and a new page only turns up once every slot
+# before it is filled - slots 1-7 are page 1, 8-14 page 2, and so on. The
+# Rename button under each one gives it a name, shown on its book.
+kits-and-saves:
+  # The most pages each screen can grow to, 7 slots a page: 1 (7 kits and
+  # 7 saves, as before 6.6.2) to 14 (98 of each). Lowering it never hides a
+  # page that already has something on it.
+  max-pages: 14
 
 # ══════════════════════════════════════════════════════════════════════
 #   4. MARCHING AND FORMATIONS
@@ -945,8 +984,9 @@ anticheat:
 # straight away (players and command blocks alike) - everything else is set here.
 joining:
   enabled: false  # true: bots log in by themselves, like players
-  # Bots join by themselves at random times. false: only /fb join sends them in.
-  on-their-own: true
+  # Bots also join by themselves at random times. false: only /fb join sends them in.
+  # (6.6.2: false at first, so turning joining on doesn't start random joins straight away)
+  on-their-own: false
   # Where they join: spawn (the main world's spawn), or "x y z world"
   at: spawn
   # How far round that spot they appear, in blocks, so they don't all turn up in one block
@@ -960,7 +1000,7 @@ joining:
   min-players: 1
   # A group they're put in as they join - made if it isn't there. "" for none
   group: ""
-  # A save to join wearing - its gear and settings (1 to 7, see /fb saves). 0: the usual gear
+  # A save to join wearing - its gear and settings (its slot number, see /fb saves). 0: the usual gear
   save: 0
   # What they come for:
   #   point - walk to the point below
@@ -1230,6 +1270,32 @@ performance:
   # isn't sent them, and they're off that player's tab list meanwhile.
   # 20 or more.
   max-visible-bots: 0
+  # 6.6.2: the most bots there can be at once - every kind counted together:
+  # spawned, from saves and scenes, clones, bots coming back after a restart,
+  # bots that join by themselves, the Player Cannon's and extensions'. Once
+  # there are this many, more are turned away with a message saying why
+  # (restart.max-bots, joining.max-bots, cannon.max-bots and
+  # extensions.max-bots-each still apply as well). 0: no limit.
+  max-bots: 0
+
+# ── Idle bots leave ─────────────────────────────────────────────────
+# Bots left standing about with nothing to do log out by themselves after a
+# while, like a player who's gone AFK and left. Only a bot doing nothing at
+# all counts: not fighting, roaming, patrolling, marching, guarding, hunting,
+# walking somewhere, acting out a recording, emoting, riding, or being
+# controlled with /fb control. Bots in a group (and so in an ally) or on a
+# scoreboard team never leave this way. Each bot has a "Leaves when idle"
+# switch too, to keep one. Only this file changes these.
+idle-despawn:
+  enabled: false  # true: idle bots leave by themselves
+  # How long a bot has to be idle before it leaves, in ticks (20 ticks is a
+  # second: 12000 is 10 minutes). 200 to 1728000 (a day). Anything that keeps
+  # it busy, or hurts it, starts the count again.
+  after-ticks: 12000
+  # A warning before it leaves, to staff (anyone with fightbot.use) in chat
+  # and in the console, so there's time to give it something to do.
+  warning: true
+  warning-ticks: 600  # how long before it leaves the warning comes, in ticks (600: 30 seconds)
 
 # ══════════════════════════════════════════════════════════════════════
 #   12. THE SERVER
@@ -1320,6 +1386,14 @@ web:
 extensions:
   enabled: true         # false: no extension runs
   max-bots-each: 50     # the most bots one extension can have out at once (0 to 500)
+  # 6.6.2: an extension that holds up the server (its main thread) this long in
+  # one go is named in the console and to staff, with what it was doing. Doing it
+  # "strikes" times within "within-minutes" turns it off until /fb extensions on.
+  watchdog:
+    enabled: true
+    hold-ms: 200          # 4 ticks (20 to 10000)
+    strikes: 3            # 0: only ever named, never turned off
+    within-minutes: 5
 
 # ── The in-game settings screens ────────────────────────────────────
 # What /fb settings may change in game (6.6.0). Like web: above, these can
