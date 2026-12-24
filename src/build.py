@@ -294,8 +294,8 @@ def every_setting():
             text = re.sub(r"^\s*#\s?", "", line)
             if re.match(r"^[─═]+", text) or re.search(r"[─═]{4,}", text):
                 notes = []
-            elif re.match(r"^\s{4,}", text) and rows and not notes and re.match(r"^\s{12,}#", line):
-                rows[-1] = rows[-1][:-2] + " " + cell(text) + " |"     # a comment beside a setting, carried on
+            elif rows and not notes and re.match(r"^\s{12,}#", line):
+                rows[-1] = rows[-1][:-2] + " " + cell(text) + " |"     # the comment beside a setting, carried on
             else:
                 notes.append(text.strip())
             continue
@@ -319,6 +319,8 @@ def every_setting():
         if not about and path[:-1] == last and rows:
             about = "Goes with the one above."
         last = path[:-1]
+        if re.match(r"[a-z]", about) and not re.match(r"(true|false)\b|[a-z-]+: ?|[a-z-]+ - ", about):
+            about = about[0].upper() + about[1:]
         shown = value if value else ("a list" if nxt.strip().startswith("- ") else "empty")
         rows.append("| `%s` | %s | %s |" % (".".join(path), "`%s`" % cell(shown) if value else shown, cell(about)))
         notes = []
