@@ -85,6 +85,7 @@
       <details id="anticheat">
         <summary>An anticheat flags or kicks bots</summary>
         <p>Anticheats judge players by what their game sends, and bots have no game. FightBot tags bots as NPCs when an anticheat is installed (<code class="cmd">anticheat.npc-tag: auto</code>), which tells most anticheats to leave them alone, and it cancels kicks that are about what a player's game sends, for bots only. <code class="cmd">/kick</code>, bans and ban plugins still remove bots, as they would a player.</p>
+<p>Still flagged or kicked? Set <code class="cmd">anticheat.npc-tag: true</code> in <code class="cmd">config.yml</code> and spawn the bots again. The tag is on them before the join event since 6.6.3, so plugins that check players as they join see it. If that plugin doesn't look for the tag, send its author <a href="wiki-for-developers.html" rel="noopener">this page</a>: it shows how to tell a bot from a player in one line.</p>
       </details>
       <details id="login-plugin">
         <summary>A login plugin like AuthMe holds bots or kicks them</summary>

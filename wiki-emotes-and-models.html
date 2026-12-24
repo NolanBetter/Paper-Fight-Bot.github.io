@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotes and player models — Paper Fight Bot wiki</title>
+<meta name="description" content="Waves, dances and custom player models.">
+<meta property="og:title" content="Emotes and player models — Paper Fight Bot wiki">
+<meta property="og:description" content="Waves, dances and custom player models.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-emotes-and-models.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Emotes and player models</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html" class="on" aria-current="page">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<ul><li><strong>Emotes</strong> need the Emotecraft plugin and mod. Put emote files in <code class="cmd">plugins/FightBot/emotes/</code>, then <code class="cmd">/fb emote</code> lists them and <code class="cmd">/fb emote BotName &lt;emote&gt;</code> plays one.</li><li><strong>Player models</strong> need Customizable Player Models. Put <code class="cmd">.cpmmodel</code> files in <code class="cmd">plugins/FightBot/models/</code>.</li></ul>
+<p>Only players who have the mod can see them.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Two mods that change how players look. Each needs its plugin on the server <strong>and</strong> the mod in the player's game - players without the mod see an ordinary bot.</p>
+<h2 id="emotes">Emotes</h2>
+<p>With <strong>Emotecraft</strong> on the server, bots play emotes when you tell them to:</p>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb emote</code></td><td>Every emote bots can play.</td></tr><tr><td><code class="cmd">/fb emote &lt;bot|--all|--group &lt;group&gt;&gt; &lt;emote&gt;</code></td><td>Plays an emote.</td></tr><tr><td><code class="cmd">/fb emote &lt;bot|--all|--group &lt;group&gt;&gt; --stop</code></td><td>Stops it.</td></tr></tbody></table></div>
+<p>Put emote files (<code class="cmd">.json</code> or <code class="cmd">.emotecraft</code>) in <code class="cmd">plugins/FightBot/emotes/</code> and <code class="cmd">/fb reload</code>, or upload them in the web editor. An emote is named after its file. A bot told to fight stops its emote. <code class="cmd">emotes.enabled: false</code> turns this off.</p>
+<h2 id="player-models">Player models</h2>
+<p>With <strong>Customizable Player Models</strong> (CPM) on the server, each new bot wears one of the models in <code class="cmd">plugins/FightBot/models/</code> at random. Put <code class="cmd">.cpmmodel</code> files there and <code class="cmd">/fb reload</code>, or upload them in the web editor.</p>
+<ul><li><code class="cmd">identity.models.enabled</code> (<code class="cmd">true</code>) and <code class="cmd">identity.models.chance</code> (<code class="cmd">100</code>, how many bots in 100 wear one).</li><li><strong>A <code class="cmd">.cpmproject</code> isn't a model.</strong> It's the CPM editor's save file, which is how a lot of models are shared. Open it in the CPM editor (in game: <strong>Open Skin Editor</strong>), then File &gt; Export with <strong>Export mode: Model</strong>, and use the <code class="cmd">.cpmmodel</code> it makes.</li><li><strong>With CPM on the server, bots show no voice chat icon and stay quiet, by themselves.</strong> Right now the Simple Voice Chat and CPM mods crash some players' games (Minecraft 26.3) when Voice Chat draws an icon above someone: any bot, wearing a model or not. So while CPM is on the server, every bot shows as connected to voice chat (no icon) and never speaks: no voice lines and no AI answers. <code class="cmd">/fb vc</code> and <code class="cmd">/fb ai</code> say so. Once both mods have fixed it, <code class="cmd">identity.models.voice-safe: false</code> turns this off; each bot's own voice chat setting was kept for then.</li><li>Turning models off with <code class="cmd">/fb reload</code> takes them off the bots already wearing one.</li></ul>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-ai.html"><small>Previous</small>Talking to bots (AI)</a><a class="next" href="wiki-settings.html"><small>Next</small>Changing settings</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

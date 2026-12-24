@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kicking and banning bots — Paper Fight Bot wiki</title>
+<meta name="description" content="What happens when you kick or ban a bot.">
+<meta property="og:title" content="Kicking and banning bots — Paper Fight Bot wiki">
+<meta property="og:description" content="What happens when you kick or ban a bot.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-kicks-and-bans.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Kicking and banning bots</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html" class="on" aria-current="page">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<ul><li><code class="cmd">/kick BotName</code> removes a bot, like <code class="cmd">/fb remove</code>.</li><li><code class="cmd">/ban BotName</code> removes it and blocks its name. <code class="cmd">/pardon BotName</code> allows the name again.</li></ul>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Bots are players, so they can be kicked and banned like players.</p>
+<ul><li><strong><code class="cmd">/kick &lt;bot&gt;</code></strong> removes the bot, the same as <code class="cmd">/fb remove</code>.</li><li><strong><code class="cmd">/ban &lt;bot&gt;</code></strong> removes it, and the name can't be spawned again until you run <strong><code class="cmd">/pardon &lt;bot&gt;</code></strong>. FightBot tells you this if you try.</li><li>Bans from plugins that keep their own ban list, like LiteBans, still remove the bot. Only the server's own list stops the name being spawned again.</li><li><strong>Ban plugins</strong> work too. This includes death-ban plugins like the Unstable SMP ones, which kick and then ban a player who dies. The bot is removed, and its name stays banned until it's pardoned.</li><li>Random names skip banned names.</li></ul>
+<p>Some kicks are ignored for bots, because they can only be about a real player's game:</p>
+<ul><li>flying, lag and odd packets</li><li>idling</li><li>turning down the resource pack</li><li>the whitelist (bots skip it)</li><li>IP bans (every bot shares one address, so one IP ban would take them all)</li></ul>
+<p>FightBot notes this in the console the first time it happens.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-names.html"><small>Previous</small>Names</a><a class="next" href="wiki-fighting.html"><small>Next</small>Fighting</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

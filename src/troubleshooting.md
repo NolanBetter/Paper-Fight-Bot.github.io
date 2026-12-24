@@ -29,6 +29,8 @@ That's expected and nothing is wrong. PacketEvents, on its own or inside a plugi
 
 Anticheats judge players by what their game sends, and bots have no game. FightBot tags bots as NPCs when an anticheat is installed (`anticheat.npc-tag: auto`), which tells most anticheats to leave them alone, and it cancels kicks that are about what a player's game sends, for bots only. `/kick`, bans and ban plugins still remove bots, as they would a player.
 
+Still flagged or kicked? Set `anticheat.npc-tag: true` in `config.yml` and spawn the bots again. The tag is on them before the join event since 6.6.3, so plugins that check players as they join see it. If that plugin doesn't look for the tag, send its author [this page](wiki-for-developers.html): it shows how to tell a bot from a player in one line.
+
 <!-- id: login-plugin -->
 ## A login plugin like AuthMe holds bots or kicks them
 

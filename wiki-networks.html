@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks: Velocity and BungeeCord — Paper Fight Bot wiki</title>
+<meta name="description" content="Bots across several servers, and moving them between servers.">
+<meta property="og:title" content="Networks: Velocity and BungeeCord — Paper Fight Bot wiki">
+<meta property="og:description" content="Bots across several servers, and moving them between servers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-networks.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Networks: Velocity and BungeeCord</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="on adv-only" aria-current="page">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Bots across several servers, and moving them between servers.</p>
+<p class="wiki-more">This topic is only in the Advanced version. <button type="button" class="linkish" data-level="advanced">Show it</button></p>
+</div>
+<div class="lv lv-a">
+<nav class="wiki-toc" aria-label="On this page"><b>On this page</b><a href="#new-to-proxies">New to proxies?</a><a href="#what-it-does">What it does</a><a href="#proxy-commands">Proxy commands</a><a href="#setting-it-up">Setting it up</a></nav>
+<h2 id="new-to-proxies">New to proxies?</h2>
+<p>A proxy (Velocity or BungeeCord) is the <strong>front door</strong> of a network. Players connect to it, and it sends them on to the servers behind it, like a lobby and an arena. The proxy has no worlds and no bots of its own. The bots live on the servers.</p>
+<ul><li><strong>Which servers need FightBot?</strong> Only the ones where you want bots. Servers without it just show as "not linked" in <code class="cmd">/fbp list</code>, and nothing breaks. Bots can only be sent to servers that have FightBot.</li><li><strong>Two kinds of config.</strong> The proxy has its own (<code class="cmd">velocity.toml</code> on Velocity, <code class="cmd">config.yml</code> on BungeeCord) for your server list and forwarding. FightBot on the proxy has a small <code class="cmd">config.yml</code> of its own in its folder (see <a href="#setting-it-up" rel="noopener">the proxy's settings</a>). Each server keeps its full FightBot <code class="cmd">config.yml</code>, same as without a proxy.</li></ul>
+<h2 id="what-it-does">What it does</h2>
+<p>Got a proxy in front of your servers? <strong>Put the FightBot jar (the Paper build) in the proxy's <code class="cmd">plugins</code> folder too.</strong> It works on Velocity and BungeeCord, and their forks (like Waterfall). The servers link up to it by themselves. Then:</p>
+<ul><li><strong>Bots count as players</strong> in the server list's player count, and show up in its hover list of names, alongside real players.</li><li><strong>Tab list</strong> (Velocity only): bots on the other servers can show in everyone's tab list. Turn this on with <code class="cmd">tab-list: true</code> in the proxy's FightBot config, if your network shows everyone in tab.</li><li><strong><code class="cmd">/fbp</code> on the proxy</strong> runs FightBot commands on any server. See below.</li><li><strong>Bots can move between servers.</strong> <code class="cmd">/fb send &lt;bot&gt; &lt;server&gt;</code> takes a bot to another server with its gear, health, skin and settings, like a player switching servers. It arrives at that server's spawn, or next to a player you name.</li><li><strong>Kits and saves can be shared.</strong> Turn on <code class="cmd">network.share-kits</code> and <code class="cmd">network.share-saves</code> on the servers that should share them. A kit saved on one is the same on all of them, and deleting one deletes it everywhere. Whatever a server had before is kept in its <code class="cmd">old-kits/</code> folder first.</li><li><strong>Skins and voice lines can be shared.</strong> Turn on <code class="cmd">network.share-skins</code> and <code class="cmd">network.share-voice</code>. A skin image or voice line added on one server goes to all the others that share them, and a deleted one goes from all of them. Each server checks what arrives the same way as a web editor upload (skins must be real 64×64 skins, voice lines must play), and keeps anything replaced or deleted in its <code class="cmd">old-files/</code> folder. A skin is only ever signed once: the signed copy is shared too.</li><li><strong>One web editor link for the whole network.</strong> <code class="cmd">/fbp web</code> on the proxy gives you one link with a server picker at the top. See <a href="wiki-web-editor.html" rel="noopener">The web editor</a>.</li></ul>
+<p><code class="cmd">/fb network</code> on a server shows whether it's linked, and the bots on every server.</p>
+<p><strong>Updating:</strong> the proxy updates itself too (5.18.1 and up). It looks on Modrinth when it starts and twice a day, downloads a new version, checks it, and puts it in place when the proxy stops, so the next start runs it. <code class="cmd">/fbp update</code> looks right away. On Windows the running jar can't be replaced, so FightBot leaves the new one in its <code class="cmd">update</code> folder and says to copy it in. If your proxy has 5.18.0, copy 5.18.1 in yourself once.</p>
+<h2 id="proxy-commands">Proxy commands</h2>
+<p>On the proxy, with the <code class="cmd">fightbot.proxy</code> permission (or from the proxy console):</p>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fbp list</code></td><td>Every server, whether it's linked, and its bots.</td></tr><tr><td><code class="cmd">/fbp &lt;server&gt; &lt;command&gt;</code></td><td>Runs a FightBot command on that server, like <code class="cmd">/fbp arena spawn 5 --random --location 0 64 0</code>. The answer comes back to you.</td></tr><tr><td><code class="cmd">/fbp all &lt;command&gt;</code></td><td>Runs it on every linked server.</td></tr><tr><td><code class="cmd">/fbp send &lt;bot&gt; &lt;server&gt; [player]</code></td><td>Moves a bot to another server.</td></tr><tr><td><code class="cmd">/fbp web</code></td><td>One web editor link for every server, with a server picker. <code class="cmd">/fbp web stop</code> closes it.</td></tr><tr><td><code class="cmd">/fbp update</code></td><td>Looks for a newer FightBot for the proxy now.</td></tr><tr><td><code class="cmd">/fbp status</code></td><td>How the link is doing, and whether an update is waiting.</td></tr></tbody></table></div>
+<h2 id="setting-it-up">Setting it up</h2>
+<p><strong>Velocity with modern forwarding:</strong> nothing to do. The servers already share Velocity's forwarding secret, and FightBot uses it.</p>
+<p><strong>BungeeCord, or Velocity without modern forwarding:</strong> start the proxy once, open <code class="cmd">plugins/FightBot/link-secret.txt</code> on it (<code class="cmd">plugins/fightbot/</code> on Velocity), and paste what's inside into <code class="cmd">network.secret</code> in each server's FightBot <code class="cmd">config.yml</code>. Then <code class="cmd">/fb reload</code> on each server.</p>
+<p>The link is encrypted, and both ends prove they know the secret before anything is sent. The servers connect out to the proxy on port <strong>25599</strong>, so nothing new is opened on the servers.</p>
+<p><strong>Servers on another machine, or in containers</strong> (like a hosting panel): set <code class="cmd">network.proxy</code> on each server to the proxy's address and port, like <code class="cmd">"10.0.0.5:25599"</code>, and make sure that port is open to them. Once a player has joined a server through the proxy, the proxy tells it its address too.</p>
+<p>The proxy's own settings are in <code class="cmd">config.yml</code> in its FightBot folder:</p>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">link-port</code></td><td><code class="cmd">25599</code></td><td>The port the servers connect to.</td></tr><tr><td><code class="cmd">link-bind</code></td><td><code class="cmd">0.0.0.0</code></td><td>Which address to listen on. <code class="cmd">127.0.0.1</code> if every server is on the same machine.</td></tr><tr><td><code class="cmd">count-bots</code></td><td><code class="cmd">true</code></td><td>Bots count in the player count.</td></tr><tr><td><code class="cmd">hover-list</code></td><td><code class="cmd">true</code></td><td>Bots show in the server list's hover list.</td></tr><tr><td><code class="cmd">tab-list</code></td><td><code class="cmd">false</code></td><td>Velocity only: bots on other servers show in the tab list.</td></tr><tr><td><code class="cmd">update-check</code> / <code class="cmd">update-download</code> / <code class="cmd">update-betas</code></td><td><code class="cmd">true</code> / <code class="cmd">true</code> / <code class="cmd">false</code></td><td>The proxy's own updates, as above.</td></tr></tbody></table></div>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous adv-only" href="wiki-every-setting.html"><small>Previous</small>Every setting</a><a class="next adv-only" href="wiki-reloading.html"><small>Next</small>Reloading FightBot</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

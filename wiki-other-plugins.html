@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using other plugins — Paper Fight Bot wiki</title>
+<meta name="description" content="What works with FightBot, and what to do about anticheats.">
+<meta property="og:title" content="Using other plugins — Paper Fight Bot wiki">
+<meta property="og:description" content="What works with FightBot, and what to do about anticheats.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-other-plugins.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Using other plugins</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html" class="on" aria-current="page">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Bots work with most plugins, including AuthMe, LuckPerms, WorldGuard and EssentialsX.</p>
+<p><strong>An anticheat kicks your bots?</strong> Set <code class="cmd">anticheat.npc-tag</code> to <code class="cmd">true</code> in <code class="cmd">/fb settings</code>, then restart the server.</p>
+<p><strong>Bots can't hurt anyone?</strong> Check that PvP is on in that world.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>FightBot checks what's installed at startup and says, in the console, anything that affects bots.</p>
+<ul><li><strong>AuthMe:</strong> bots can't type a password, so FightBot logs its own bots in as they join. It only does this for bots, and no AuthMe accounts are made. A name that has an AuthMe account belongs to a real player, so it can't be used for a bot.</li><li><strong>nLogin:</strong> nLogin sets each player up while they connect, and a bot never connects the way a player does, so nLogin can't log it in. Instead, as each bot joins, FightBot puts its name on nLogin's list of names that skip the login (<code class="cmd">limbo.unrestricted.nicknames</code>, which nLogin has for plugins that make players). The name is only in nLogin's memory, never written to its config, and it comes off the list when the bot leaves. Nothing goes into nLogin's accounts. A name that already has an nLogin account belongs to a real player, so it's never used for a bot. Tested with nLogin 2.0.24.</li><li><strong>SimpleLogin:</strong> bots can't type a password, so FightBot marks its own bots logged in as they join, and takes off the blindness and frozen walking speed SimpleLogin puts on new players. Nothing goes into SimpleLogin's accounts. SimpleLogin keeps accounts by player ID, and a bot's ID is FightBot's own, so a bot can never use a real player's account.</li><li><strong>Other login plugins</strong> (LoginSecurity, LibreLogin and others): these hold players who haven't logged in, and bots can't log in. If bots won't fight, that's why.</li><li><strong>PacketEvents</strong> (on its own or inside GrimAC): it tries to kick players whose connection it can't hook, and bots have none. FightBot stops that kick, for bots only.</li><li><strong>ViaVersion:</strong> its "Could not find UserConnection" warning when a bot joins is harmless.</li><li><strong>ProtocolLib</strong> and other plugins that hook every player's connection (StaffPlusPlus, MTVehicles, FastLoginPlus): from 6.5.4, a bot's connection looks like a player's to them, with the same named parts and the address <code class="cmd">127.0.0.1</code>, so they work with bots instead of throwing errors as each bot joins. Tested with bots joining and fighting alongside ProtocolLib, MTVehicles, FastLoginPlus, LuckPerms, Vault, WorldGuard, FastAsyncWorldEdit, PacketEvents, GrimAC, EssentialsX, TAB, PlaceholderAPI, Geyser and Floodgate. See <a href="troubleshooting.html" rel="noopener">Troubleshooting</a> if one still does.</li><li><strong>Anticheats:</strong> they judge players by what their game sends, and bots have no game. Some flag a bot for packets "out of order" or missing whenever it fights. So when an anticheat is installed, bots carry the <strong>NPC tag</strong>, the one Citizens and other NPC plugins use, which tells anticheats and other plugins that follow it to leave that player alone (<code class="cmd">anticheat.npc-tag</code>: <code class="cmd">auto</code>, <code class="cmd">true</code> or <code class="cmd">false</code>). If one still kicks a bot, FightBot says why.</li><li><strong>Plugins that test a player's game as they join</strong> (xAntiFreecam's JoinGuard, FreecamGuard, ClientGuard and the like): they ask the game a question and kick whoever doesn't answer, and a bot has no game to answer with. From 6.6.3 FightBot knows these and gives bots the NPC tag there too, already on when the bot joins. If yours still kicks bots, set <code class="cmd">anticheat.npc-tag: true</code>, give bots its bypass permission through <a href="#luckperms" rel="noopener">LuckPerms</a>, or ask its author to use <a href="wiki-for-developers.html" rel="noopener">the bot API</a>.</li><li><strong>PvP turned off</strong> in a world: FightBot warns at startup and when a bot's hits don't land.</li><li><strong>WorldGuard</strong> and <strong>PvPManager</strong> (<code class="cmd">combat.avoid-no-pvp</code>, off by default): with it on, a bot in a fight doesn't follow anyone into a WorldGuard region with PvP denied. It waits at the edge until they come out, and doesn't pearl in. A bot in a fight (or in one in the last 15 seconds) can't get into such a region at all, the way PvPManager walls in a player in combat: not walking, running away, knocked back, or by a pearl (the pearl lands, the bot stays where it was). It also leaves alone a player PvPManager protects (PvP switched off, a newbie, just respawned). Off, bots go after their target wherever it is, as before, and their hits there come to nothing.</li><li><strong>Vanish plugins</strong> (EssentialsX, SuperVanish, PremiumVanish and others): bots are players to them. If a player can't see a bot that's right next to them, and FightBot didn't hide it, FightBot says so in the console (and to staff), naming the bot and whether a vanish plugin marked it vanished. Tested with EssentialsX and SuperVanish, which leave bots alone.</li><li><strong>PvPManager</strong> gives every new player newbie protection, and every bot is a new player, so bots couldn't hurt anyone or be hurt for their first 10 minutes. FightBot takes newbie protection off its own bots as they join, and switches their PvP on.</li><li><strong>LuckPerms:</strong> see <a href="#luckperms" rel="noopener">LuckPerms</a> below.</li><li><strong>Simple Voice Chat:</strong> bots can talk, and answer you with AI. See <a href="wiki-voice-chat.html" rel="noopener">Voice lines</a> and <a href="wiki-ai.html" rel="noopener">AI voice chat</a>.</li><li><strong>Emotecraft</strong> and <strong>Customizable Player Models:</strong> emotes and models on bots. See <a href="wiki-emotes-and-models.html" rel="noopener">Emotes and player models</a>.</li><li><strong>PlugManX</strong> and <code class="cmd">/reload</code>: see <a href="wiki-reloading.html" rel="noopener">Reloading FightBot</a> below.</li></ul>
+<h2 id="luckperms">LuckPerms</h2>
+<p>With LuckPerms on the server, each bot gets its LuckPerms data as it joins, just like a player:</p>
+<ul><li><strong>Groups, permissions, prefix and suffix.</strong> Tab list, name tag and chat plugins show a bot's prefix like anyone else's.</li><li><strong>Permission checks.</strong> LuckPerms answers every permission check on a bot. If a bot isn't allowed to do something, it can't do it.</li><li><strong><code class="cmd">/lp user &lt;bot&gt;</code> works.</strong> Give a bot a rank with <code class="cmd">/lp user &lt;bot&gt; parent add vip</code>, and every bot with that name has it from then on.</li></ul>
+<p>Settings:</p>
+<ul><li><code class="cmd">luckperms.group</code> puts every bot in a LuckPerms group while it's here, on top of its own groups. Use it for a <code class="cmd">[Bot]</code> prefix, or for permissions only bots should have. Make the group first with <code class="cmd">/lp creategroup bot</code>. It's kept in memory only, never saved.</li><li><code class="cmd">luckperms.wait-for-data</code> (6.5.4, <code class="cmd">2</code>): seconds a bot waits for LuckPerms to load its data before it joins, as a player's login does, so plugins that ask LuckPerms about a player as they join (WorldGuard, through Vault) get an answer for a bot too. It usually takes a few milliseconds. If the console says LuckPerms took longer, raise it. <code class="cmd">0</code> doesn't wait.</li><li><code class="cmd">luckperms.enabled: false</code> turns all of this off.</li></ul>
+<p>If a bot is spawned with the name of someone LuckPerms already knows, <code class="cmd">/lp user &lt;name&gt;</code> still means that player, not the bot.</p>
+<p><strong>Selling longer AI chats:</strong> chats with bots have no limit by default. Give <code class="cmd">fightbot.ai.limited</code> to the players who should get <code class="cmd">ai.limited-replies</code> answers (2), and take it off a rank you sell:</p>
+<pre>/lp group default permission set fightbot.ai.limited true
+/lp group vip permission set fightbot.ai.limited false</pre>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-extensions.html"><small>Previous</small>Extensions (add-ons)</a><a class="next" href="wiki-updates.html"><small>Next</small>Updates</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which command do I use? — Paper Fight Bot wiki</title>
+<meta name="description" content="The command for what you want to do.">
+<meta property="og:title" content="Which command do I use? — Paper Fight Bot wiki">
+<meta property="og:description" content="The command for what you want to do.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-which-command.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Which command do I use?</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html" class="on" aria-current="page">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<div class="tw"><table class="two"><thead><tr><th>I want to...</th><th>Use</th></tr></thead><tbody><tr><td>Add bots</td><td><code class="cmd">/fb spawn 10</code></td></tr><tr><td>Add bots that already have gear</td><td><code class="cmd">/fb save mace --amount 10</code></td></tr><tr><td>Change the gear of bots I have</td><td><code class="cmd">/fb kit --all mace</code></td></tr><tr><td>Make bots fight someone</td><td><code class="cmd">/fb fight --all Steve</code></td></tr><tr><td>Make two teams fight</td><td><code class="cmd">/fb groupfight red blue</code></td></tr><tr><td>Get bodyguards</td><td><code class="cmd">/fb protect --all</code></td></tr><tr><td>Have an army follow me</td><td><code class="cmd">/fb march --all</code></td></tr><tr><td>Make a town look busy</td><td><code class="cmd">/fb roamingfree --all</code></td></tr><tr><td>Play as a bot</td><td><code class="cmd">/fb control BotName</code></td></tr><tr><td>Make everything stop</td><td><code class="cmd">/fb stop</code></td></tr></tbody></table></div>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<nav class="wiki-toc" aria-label="On this page"><b>On this page</b><a href="#getting-bots-into-the-game">Getting bots into the game</a><a href="#gear-a-kit-a-save-or-a-ready-made-loadout">Gear: a kit, a save or a ready-made loadout</a><a href="#starting-a-fight">Starting a fight</a><a href="#following-a-player">Following a player</a><a href="#moving-bots-about">Moving bots about</a><a href="#where-a-bot-looks">Where a bot looks</a><a href="#stopping-and-removing">Stopping and removing</a><a href="#one-bot-a-group-or-everyone">One bot, a group or everyone</a><a href="#every-bot-or-just-one">Every bot, or just one</a><a href="#skins-and-names">Skins and names</a><a href="#voice-lines-or-ai-voice-chat">Voice lines or AI voice chat</a><a href="#a-recording-or-a-scene">A recording or a scene</a></nav>
+<p>Several commands do nearly the same job. This is how to choose between them.</p>
+<h2 id="getting-bots-into-the-game">Getting bots into the game</h2>
+<div class="tw"><table><thead><tr><th>Use</th><th>Best when</th><th>Not the one when</th></tr></thead><tbody><tr><td><code class="cmd">/fb spawn</code></td><td>You want bots now. Names and skins are picked for you.</td><td>They should arrive ready to fight: a new bot carries nothing and hits with its fists.</td></tr><tr><td><code class="cmd">/fb save &lt;slot|ready-made&gt;</code></td><td>Every bot should arrive geared and set up the same way: an army, an arena's fighters. <code class="cmd">/fb save mace --random 10</code> needs nothing set up first.</td><td>You want to change bots that are already in the game. That's a kit.</td></tr><tr><td><code class="cmd">/fb edit clone</code></td><td>You've set one bot up by hand and want more of exactly that, right now.</td><td>You'll want them again tomorrow. A clone needs the bot to copy; a save doesn't.</td></tr><tr><td><code class="cmd">/fb scene load</code></td><td>You're filming, and want the same bots back in the same places between takes.</td><td>You want new bots. A scene only brings back the bots it saved.</td></tr><tr><td><code class="cmd">/fb join</code></td><td>Bots should turn up by themselves like players, at spawn, and go after someone.</td><td>You want to choose where each one stands and what it does.</td></tr></tbody></table></div>
+<h2 id="gear-a-kit-a-save-or-a-ready-made-loadout">Gear: a kit, a save or a ready-made loadout</h2>
+<div class="tw"><table><thead><tr><th>Use</th><th>What it keeps</th><th>Best when</th></tr></thead><tbody><tr><td>A <strong>kit</strong> (<code class="cmd">/fb saveload</code>, then <code class="cmd">/fb kit</code>)</td><td>Gear and potion effects.</td><td>Re-gearing bots you already have: a new round, or the same army with maces instead of swords. Each bot keeps its own settings.</td></tr><tr><td>A <strong>save</strong> (<code class="cmd">/fb savegear</code>, then <code class="cmd">/fb save</code>)</td><td>Gear, potion effects <strong>and the settings you changed</strong> on that bot.</td><td>Spawning new bots that should also behave a certain way: pearls off, hardcore on, bridging on.</td></tr><tr><td>A <strong>ready-made loadout</strong> (<code class="cmd">mace</code>, <code class="cmd">crystal</code>, <code class="cmd">cart</code>...)</td><td>A full set of top gear. Works as a kit and as a save.</td><td>Trying something out, or when the best gear is what you want. They can't be changed, so for weaker or themed bots make your own.</td></tr><tr><td><strong>Right-click in creative</strong></td><td>Nothing. It's that one bot's inventory.</td><td>Putting a loadout together by hand, to store as a kit or a save afterwards.</td></tr></tbody></table></div>
+<p>In short: <strong>a kit changes the gear on bots you have. A save spawns new bots, gear and settings together.</strong></p>
+<p>The names are easy to mix up, so: <code class="cmd">saveload</code> stores a <strong>kit</strong> and <code class="cmd">savegear</code> stores a <strong>save</strong>. <code class="cmd">kit</code> (or <code class="cmd">load</code>) gives a kit to a bot, and <code class="cmd">save</code> spawns a bot from a save. <code class="cmd">/fb kits</code> shows both in one screen if you'd rather click.</p>
+<h2 id="starting-a-fight">Starting a fight</h2>
+<div class="tw"><table><thead><tr><th>Use</th><th>Best when</th><th>Keep in mind</th></tr></thead><tbody><tr><td>Hitting a bot</td><td>Practice. It fights back against whoever hit it.</td><td>Only in survival or adventure. Bots leave players in creative alone.</td></tr><tr><td><code class="cmd">/fb fight</code></td><td>You know exactly who should be attacked: <code class="cmd">/fb fight --all Nolan</code>, <code class="cmd">/fb fight Bot1 --bot Bot2</code>, <code class="cmd">/fb fight --group red --group blue</code>.</td><td>Every bot goes after whoever you name, so a crowd mobs them.</td></tr><tr><td><code class="cmd">/fb groupfight &lt;group&gt; &lt;group&gt;</code></td><td>Two sides. Each bot takes one opponent, then the next, so it looks like a battle and not a mob. <code class="cmd">/fb fight --group &lt;group&gt; --group &lt;group&gt;</code> is the same command.</td><td>Both sides have to be in groups first.</td></tr><tr><td><code class="cmd">/fb allyfight &lt;ally&gt; &lt;ally|group&gt;</code></td><td>The same, when a side is several groups: an <a href="wiki-allies.html" rel="noopener">ally</a> against another ally or a group (6.4.13).</td><td>Groups in one ally never fight each other.</td></tr><tr><td><code class="cmd">/fb charge</code></td><td>An army in a formation should attack whoever is near, without you naming anyone.</td><td>It goes for everyone in range except you, the player it followed and the other bots charging. Add <code class="cmd">players</code> or <code class="cmd">bots</code> to narrow it.</td></tr><tr><td><code class="cmd">/fb protect</code></td><td>Bots should only fight someone who hurts a certain player.</td><td>They never start a fight themselves.</td></tr><tr><td><code class="cmd">/fb hunt</code></td><td>Bots should track a player down, from anywhere in the world, like a player with the locator bar.</td><td>They only know which way, not where. Someone crouching or invisible can't be tracked.</td></tr><tr><td>A patrol (<code class="cmd">/fb patrollingstart</code>)</td><td>Guards for a place. They walk a route, attack only that route's targets, and go back to the route afterwards.</td><td>A route and its targets have to be set first.</td></tr></tbody></table></div>
+<h2 id="following-a-player">Following a player</h2>
+<div class="tw"><table><thead><tr><th>Use</th><th>Best when</th><th>Keep in mind</th></tr></thead><tbody><tr><td><code class="cmd">/fb march</code></td><td>An army walking behind someone. Nothing to choose, and a crowd widens by itself. With <code class="cmd">here</code> the rows hold the spot you stand on instead, which is the one for filming.</td><td>It's always rows. <code class="cmd">/fb formation</code> shows how they line up, and sets how wide or how long.</td></tr><tr><td><code class="cmd">/fb surround</code></td><td>A ring round a player, everyone looking in: a boss fight, a capture, a crowd round a speaker. <code class="cmd">here</code>: a ring round a spot.</td><td>The ring grows with the number of bots.</td></tr><tr><td><code class="cmd">/fb protect</code></td><td>Bodyguards. They keep close like marchers, watch the road, and go after anyone who hurts the player.</td><td>For a parade, use <code class="cmd">march</code>. Bodyguards leave their places to chase whoever lands the first hit.</td></tr></tbody></table></div>
+<p>In all four, a bot that's hit fights back and then takes its place again, and none of them fight back against the player they follow.</p>
+<h2 id="moving-bots-about">Moving bots about</h2>
+<div class="tw"><table><thead><tr><th>Use</th><th>Best when</th><th>Keep in mind</th></tr></thead><tbody><tr><td><code class="cmd">/fb tp</code></td><td>Putting bots somewhere at once, while you set things up.</td><td>They don't walk there, so it's not for a shot.</td></tr><tr><td><code class="cmd">/fb rtp</code></td><td>Scattering bots round a world, each in its own random safe spot.</td><td>You don't choose where they go.</td></tr><tr><td><code class="cmd">/fb roamingfree</code></td><td>Making a place look lived in. Nothing to set up: bots stroll about near where they are.</td><td>You don't choose where they go.</td></tr><tr><td><code class="cmd">/fb roamingstart &lt;bot&gt; &lt;route&gt;</code></td><td>Bots should walk a path you choose: guards on a wall, a street through a town. They find their own way from point to point.</td><td>You set the points first. <code class="cmd">/fb roamingpointtool</code> is the quick way.</td></tr><tr><td><code class="cmd">/fb patrollingstart &lt;bot&gt; &lt;route&gt;</code></td><td>The same walk, and they attack the route's targets when they see them.</td><td></td></tr><tr><td><code class="cmd">/fb march &lt;bots&gt; --route &lt;route&gt;</code></td><td>An army marching a route in rows, for a parade or a shot, with nobody leading (6.4.7).</td><td>They keep to rows: for bots each going their own way, roam.</td></tr><tr><td><code class="cmd">/fb walk &lt;bots&gt; &lt;point&gt;</code></td><td>Bots walking somewhere and standing about there, like survivors gathering after a fight (6.4.8).</td><td>Make the point first, with <code class="cmd">/fb point &lt;name&gt;</code>.</td></tr><tr><td><code class="cmd">/fb march &lt;bots&gt; --point &lt;point&gt;</code></td><td>An army marching in rows to a place, then holding there (6.4.8).</td><td></td></tr><tr><td>The Player Cannon (<code class="cmd">/fb cannon</code>)</td><td>Bots arriving round you by ender pearl, for a shot (6.4.8).</td><td>The pearls fall from above you (6.4.10), so it looks best with open sky. Under a low roof the bots just appear.</td></tr><tr><td><code class="cmd">/fb record</code> and <code class="cmd">/fb replay</code></td><td>A shot for a video. The bot does exactly what you did, looking about, crouching and swinging included, the same on every take.</td><td>It copies you; it doesn't find its own way. A block that wasn't there when you recorded stops it.</td></tr><tr><td><code class="cmd">/fb action &lt;bot&gt; walk</code></td><td>A simple move in a script or a command block: forward for 3 seconds.</td><td>Nothing is automatic. It walks into walls and off ledges.</td></tr></tbody></table></div>
+<h2 id="where-a-bot-looks">Where a bot looks</h2>
+<div class="tw"><table class="two"><thead><tr><th>Use</th><th>Best when</th></tr></thead><tbody><tr><td><code class="cmd">/fb look &lt;bot&gt; &lt;player&gt;</code></td><td>It should keep watching someone as they move.</td></tr><tr><td><code class="cmd">/fb look &lt;bot&gt; north</code> (or a yaw, or <code class="cmd">same</code>)</td><td>It should face one way and hold it. The one for lining up a shot.</td></tr><tr><td><code class="cmd">/fb look &lt;bot&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code></td><td>Everyone should look at one spot, like a stage or a door.</td></tr><tr><td><code class="cmd">/fb action &lt;bot&gt; turn left</code></td><td>A turn from where it faces now, when the exact direction doesn't matter.</td></tr><tr><td><code class="cmd">left</code> or <code class="cmd">right</code> on a march or formation</td><td>Heads turned while they walk, like a parade.</td></tr></tbody></table></div>
+<p><strong>On its way to someone it can't see</strong> (round a wall, behind a hill), a bot looks the way it's walking, not at them through the wall, and turns round quickly when it heads back the way it came (6.6.2, <code class="cmd">head-movement.look-where-going</code>). Someone it can see, it keeps watching, unless the way it's running is so far round that a player couldn't sprint it looking at them.</p>
+<p>Outside a fight a bot turns its head at a person's pace, so a group turning a corner or a bot told to look somewhere doesn't snap round in one frame (6.4.6). A bot with nothing to do also <strong>glances about</strong> now and then: off to one side, or at someone close by, for a second or two, then back the way it was placed. A bot walking with <code class="cmd">/fb action walk</code> keeps its eyes ahead and walks straight, and one turned with <code class="cmd">/fb action turn</code> or teleported facing a new way glances out from that new way. Bots in a formation, or told where to look with <code class="cmd">/fb look</code>, stay still. <code class="cmd">head-movement.idle-glance: false</code> keeps every bot still.</p>
+<h2 id="stopping-and-removing">Stopping and removing</h2>
+<div class="tw"><table class="two"><thead><tr><th>Use</th><th>What happens</th></tr></thead><tbody><tr><td><code class="cmd">/fb stop</code></td><td>Bots stay, and stop whatever they're doing. When in doubt, this one.</td></tr><tr><td><code class="cmd">/fb stop --group &lt;group&gt;</code> (or <code class="cmd">/fb groupstop &lt;group&gt;</code>)</td><td>The same, for one group. <code class="cmd">groupstop</code> takes two groups, to end both sides of a fight.</td></tr><tr><td><code class="cmd">/fb march &lt;…&gt; --stop</code>, <code class="cmd">/fb roamingstop</code>, <code class="cmd">/fb patrollingstop</code>, <code class="cmd">/fb look &lt;…&gt; --stop</code></td><td>Only that one job ends. A bot doing something else isn't touched.</td></tr><tr><td><code class="cmd">/fb remove</code> (or <code class="cmd">/kick</code>)</td><td>The bot leaves the game.</td></tr><tr><td><code class="cmd">/ban</code></td><td>It leaves, and that name can't be spawned again until <code class="cmd">/pardon</code>.</td></tr><tr><td><code class="cmd">/fb scene remove</code></td><td>Takes a scene's bots out but keeps the scene, to load again.</td></tr><tr><td><code class="cmd">idle-despawn.enabled: true</code> in <code class="cmd">config.yml</code></td><td>Bots with nothing to do leave by themselves after a while (6.6.1). See <a href="wiki-reloading.html#idle-bots-leave" rel="noopener">Idle bots leave</a>.</td></tr></tbody></table></div>
+<h2 id="one-bot-a-group-or-everyone">One bot, a group or everyone</h2>
+<p>Nearly every order takes a bot's name, <code class="cmd">--all</code>, <code class="cmd">--free</code> (every bot that isn't in a group, 6.4.8), <code class="cmd">--group &lt;group&gt;</code>, or <code class="cmd">--ally &lt;ally&gt;</code> (6.4.13: every group in an ally, each doing it on its own). Make groups as soon as you have two sides, or want to order part of an army about. A group is a team too: its bots don't fight back against each other, or against players in it. Groups on the same side go in an <a href="wiki-allies.html" rel="noopener">ally</a>.</p>
+<p><strong>Only the bots near you (6.4.10):</strong> add <code class="cmd">--distance &lt;blocks&gt;</code> to any of those, or use it on its own for every bot that close. <code class="cmd">/fb stop --distance 20</code> stops every bot within 20 blocks of you; <code class="cmd">/fb fight --group red --distance 30 Steve</code> sends only the bots of red within 30 blocks. It counts from wherever the command was run: you, a command block, or <code class="cmd">/execute as</code>.</p>
+<p><strong>In the game's own commands</strong>, <code class="cmd">@b</code> picks bots the way <code class="cmd">@a</code> picks players: <code class="cmd">/tp @b ~ ~ ~</code>, <code class="cmd">/effect give @b[distance=..20] speed</code>. See <a href="wiki-spawning.html#b-bots-in-any-command" rel="noopener">@b: bots in any command</a>.</p>
+<h2 id="every-bot-or-just-one">Every bot, or just one</h2>
+<div class="tw"><table><thead><tr><th>Change it in</th><th>It changes</th><th>Best when</th></tr></thead><tbody><tr><td><code class="cmd">config.yml</code>, then <code class="cmd">/fb reload</code></td><td>Every bot.</td><td>You have the server's files open anyway.</td></tr><tr><td><code class="cmd">/fb settings</code></td><td>The same settings as the config, as screens in the game, each one explained (<code class="cmd">/fb configure</code> opens them too). <strong>Every bot's switches</strong> has the switches from a bot's own menu, for every bot at once, and <strong>Update every bot's skin</strong>.</td><td>You're in the game and want to change something now.</td></tr><tr><td><code class="cmd">/fb web</code></td><td>The same settings as the config, in your browser, each one explained.</td><td>Your host makes files awkward to reach, or you'd rather type than click.</td></tr><tr><td><code class="cmd">/fb settings &lt;bot&gt;</code></td><td>One bot's switches. They beat the config for that bot.</td><td>One bot should be different: a boss with pearls, a dummy that doesn't fight back. Its switches are lost when it dies or the server restarts, unless you store it as a save.</td></tr></tbody></table></div>
+<h2 id="skins-and-names">Skins and names</h2>
+<div class="tw"><table class="two"><thead><tr><th><code class="cmd">identity.skin-source</code></th><th>Best when</th></tr></thead><tbody><tr><td><code class="cmd">random</code> (the default)</td><td>Bots should look like a real server's players, with nothing to set up.</td></tr><tr><td><code class="cmd">folder</code></td><td>You have your own skins: a themed army, the cast of a video. Each image is signed once, a few seconds an image.</td></tr><tr><td><code class="cmd">mojang</code></td><td>You want the skins of certain real accounts.</td></tr><tr><td><code class="cmd">none</code></td><td>Plain Steve and Alex are fine. Nothing is downloaded, by the server or by players' games.</td></tr></tbody></table></div>
+<p>Teams that should look alike, such as red and blue, can each have skins of their own: see <a href="wiki-groups.html#group-skins" rel="noopener">Group skins</a>.</p>
+<p>For names (<code class="cmd">identity.name-source</code>): <code class="cmd">random</code> reads as real players, <code class="cmd">file</code> is for a cast you've named yourself, and <code class="cmd">numbers</code> is for bots that should read as a unit, like <code class="cmd">Guard01</code> and <code class="cmd">Guard02</code>.</p>
+<h2 id="voice-lines-or-ai-voice-chat">Voice lines or AI voice chat</h2>
+<p>Both need Simple Voice Chat. <strong>Voice lines</strong> are sound files a bot plays: you decide exactly what's said, and it costs nothing. <strong>AI voice chat</strong> has a bot answer what a player says to it, in a word or two: it needs a key from an AI company, and what players say to a bot goes to that company.</p>
+<h2 id="a-recording-or-a-scene">A recording or a scene</h2>
+<p>A <strong>recording</strong> is what one player did, for bots to act out. A <strong>scene</strong> is where a set of bots stand and how each one is set up. They go together: save a scene while its bots are replaying, and <code class="cmd">/fb scene load</code> brings them back and starts them again.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-quick-start.html"><small>Previous</small>Quick start</a><a class="next" href="wiki-spawning.html"><small>Next</small>Adding and removing bots</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

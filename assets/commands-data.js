@@ -17,7 +17,7 @@ export const ARGS = {
   "<point>": { say: "a point's name (/fb point lists them)." },
   "<1-3>": { say: "1 easy, 2 medium or 3 hard - or the word.", opts: ["1", "2", "3", "easy", "medium", "hard", "default"] },
   "<slot>": { say: "a kit or save slot: 1 to 7 are page 1 of its screen, 8 to 14 page 2, and so on.", opts: ["1", "2", "3", "4", "5", "6", "7"] },
-  "<ready-made>": { say: "one of the ready-made loadouts.", opts: ["diamond-sword", "netherite-sword", "mace", "crystal", "cart"] },
+  "<ready-made>": { say: "one of the ready-made loadouts.", opts: ["diamond-sword", "netherite-sword", "mace", "crystal", "cart", "trident-mace"] },
   "<action>": { say: "what a player's keys do.", opts: ["jump", "crouch", "left-click", "right-click", "walk", "sprint", "turn", "stop", "boat"] },
   "<personality>": { say: "how the bot talks.", opts: ["friendly", "cocky", "chill", "shy", "grumpy", "funny", "tryhard", "polite", "hyper", "mysterious", "sarcastic", "none", "random", "default"] },
   "<voice>": { say: "one of your AI company's voices. Groq: autumn, diana, hannah, austin, daniel, troy. OpenAI: alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer, verse, marin, cedar. Gemini: Kore, Puck, Zephyr and 27 more.", opts: ["random", "default"] },
@@ -94,7 +94,7 @@ export const CATEGORIES = [
     id: "gear", title: "Gear", about: "Kits re-gear bots you have; saves spawn new bots, gear and settings together.",
     cmds: [
       { c: "/fb kits", w: "Kits and saves side by side, 7 a page with arrows at the top - a new page opens once one is full. Rename under each gives it a name. `/fb loads` or `/fb saves` for just one.", eg: ["/fb kits"], k: "gear armor armour weapons items inventory equipment loadout menu pages more slots rename name" },
-      { c: "/fb kit <bots> <slot|ready-made>", w: "Gives bots a kit, replacing what they carry.", eg: ["/fb kit --all mace", "/fb kit Steve 1"], k: "give gear armor armour sword weapons equip load loadout netherite diamond crystal mace cart" },
+      { c: "/fb kit <bots> <slot|ready-made>", w: "Gives bots a kit, replacing what they carry.", eg: ["/fb kit --all mace", "/fb kit Steve 1"], k: "give gear armor armour sword weapons equip load loadout netherite diamond crystal mace cart trident riptide" },
       { c: "/fb saveload <bot> [slot]", w: "Stores a bot's gear as a kit.", eg: ["/fb saveload Steve 1"], k: "save kit store gear keep" },
       { c: "/fb delload <slot>", w: "Deletes a kit.", eg: ["/fb delload 1"], k: "delete kit remove" },
       { c: "/fb save <slot|ready-made> [--amount <count>|--name <name>] [--difficulty <1-3>] [--group <group>] [--location <x> <y> <z>]", w: "Spawns bots from a save, or wearing a ready-made loadout - with the same `--` words as spawn.", eg: ["/fb save crystal", "/fb save mace --amount 10 --difficulty 3", "/fb save 1 --name Steve --group red"], k: "spawn geared ready made loadout bots with gear difficulty hard amount" },

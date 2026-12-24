@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something's wrong — Paper Fight Bot wiki</title>
+<meta name="description" content="The most common problems and their fixes.">
+<meta property="og:title" content="Something's wrong — Paper Fight Bot wiki">
+<meta property="og:description" content="The most common problems and their fixes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-problems.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Something's wrong</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html" class="on" aria-current="page">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<div class="tw"><table class="two"><thead><tr><th>Problem</th><th>Try this</th></tr></thead><tbody><tr><td>Bots won't fight</td><td>Is PvP on? Is a login plugin holding them? Type <code class="cmd">/fb stop</code>, then give the order again.</td></tr><tr><td>Bots have the wrong skins</td><td>Type <code class="cmd">/fb skins</code>. It tells you what's wrong.</td></tr><tr><td>"That bot is busy"</td><td>Type <code class="cmd">/fb stop BotName</code> first.</td></tr><tr><td>The server is slow</td><td>Use fewer bots, or see <a href="wiki-config.html#performance" rel="noopener">Performance</a>.</td></tr><tr><td>Bots keep joining by themselves</td><td>Set <code class="cmd">joining.on-their-own</code> to <code class="cmd">false</code>.</td></tr></tbody></table></div>
+<p>Still stuck? Type <code class="cmd">/fb debug on</code>, make it happen again, type <code class="cmd">/fb debug off</code>, and send the file with a <a href="report.html" rel="noopener">bug report</a>. There's more on the <a href="troubleshooting.html" rel="noopener">troubleshooting page</a>.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p><strong>Bots lag my server.</strong> Update to the newest version: 6.1.0 made bots cost a fifth to a third less in a fight, about half as much standing idle, and keep far less of a survival world loaded, and 6.4.9 took another seventh off big fights (see <a href="wiki-config.html#performance" rel="noopener">Performance</a>). If you changed the <code class="cmd">performance</code> settings, put them back to the defaults. Then check the rest:</p>
+<ul><li><strong>Debug logging</strong> (<code class="cmd">/fb debug off</code>) should be off unless you're recording a log for us.</li><li><strong>Mobs:</strong> a bot is a player to them, and they attack it. With <code class="cmd">performance.mob-spawning: false</code> they don't spawn round bots, but they still spawn round you.</li><li><strong>How many bots are fighting at once</strong> matters most. A bot standing in a formation costs a fraction of one in a fight.</li><li><strong>Slow to spawn?</strong> Every bot is a real player, so plugins that do something when a player joins do it for every bot too: a skin plugin looking the name up online, a join message, a database. From 6.4.5 the console says once when that makes spawning slow. A <a href="#still-stuck-send-a-debug-log" rel="noopener">debug log</a> lists every plugin with code that runs on join and how long the last spawn took, and from 6.4.9 every freeze names the plugin the server was busy in. The console says it too, once for each plugin. If the same freezes happen when a real player joins with no bots on, the plugin is slow for everyone; the bots just join more often. Scenes also load a few bots a tick now, so a big one doesn't freeze the server.</li><li><strong>Freezes?</strong> From 6.4.9 a <a href="#still-stuck-send-a-debug-log" rel="noopener">debug log</a> names what the server was busy with in every freeze, plugin by plugin, and a TIME line each minute shares out its time between the server, the bots, FightBot and each of your plugins.</li><li>Still slow? Run <code class="cmd">/spark profiler start</code>, play for a minute, <code class="cmd">/spark profiler stop</code>, and send us the link with a <a href="#still-stuck-send-a-debug-log" rel="noopener">debug log</a>.</li></ul>
+<p><strong>My FPS drops when there are lots of bots.</strong> That's your game drawing them, not the server. Set <code class="cmd">performance.max-visible-bots</code> (try <code class="cmd">150</code>), and in your own game turn Entity Distance down, Entity Shadows off and Particles to Minimal. See <a href="wiki-config.html#low-fps-in-a-crowd" rel="noopener">Low FPS in a crowd</a>.</p>
+<p><strong>My game crashes when a bot is near (with CPM on the server).</strong> That's the Simple Voice Chat and Customizable Player Models mods together (Minecraft 26.3): Voice Chat crashes drawing its icon above someone. From 6.0.1, with CPM on the server, bots never show an icon and stay quiet (<code class="cmd">identity.models.voice-safe</code>), so update FightBot. A real player can still set it off; that's for the mods to fix.</p>
+<p><strong>Bots stopped talking and answering.</strong> CPM is on your server, so bots stay quiet: that keeps the Voice Chat and CPM mods from crashing players' games. <code class="cmd">/fb vc</code> says so. Once both mods have fixed it, set <code class="cmd">identity.models.voice-safe: false</code>.</p>
+<p><strong>A bot doesn't answer when I talk to it.</strong> Type <code class="cmd">/fb ai watch</code>, then talk to it again. No <em>hearing you</em> at all: voice chat isn't sending your voice, so check your microphone in Voice Chat's settings. Otherwise it says why: not facing a bot that can answer, the bot is deafened, CPM is on the server (bots stay quiet), the chat's over, or an error from the AI company. <code class="cmd">/fb ai</code> shows whether it's listening at all.</p>
+<p><strong>The AI says Groq wants the terms accepted.</strong> On console.groq.com, open the Playground, pick <code class="cmd">canopylabs/orpheus-v1-english</code> and accept its terms. FightBot tries again by itself every 2 minutes.</p>
+<p><strong>My <code class="cmd">.cpmproject</code> file does nothing.</strong> It's the CPM editor's save file, not a model. Export it as a model first. See <a href="wiki-emotes-and-models.html#player-models" rel="noopener">Player models</a>.</p>
+<p><strong>Emotes or models don't show.</strong> You need the mod in your own game, as well as the plugin on the server. If the console says <em>"Client doesn't support emotes"</em> when you join, Emotecraft in your game didn't connect - usually your game is on a different Minecraft version than the server.</p>
+<p><strong>The skin signing service is "busy", or asked FightBot to wait.</strong> That's normal. FightBot waits and carries on by itself. <code class="cmd">/fb skins</code> shows progress. See <a href="wiki-skins.html#about-signing-the-wait-messages" rel="noopener">About signing</a>.</p>
+<p><strong>"Found names" isn't going up, or nothing shows in the console.</strong></p>
+<ul><li>It only looks <strong>while nobody is on the server</strong> (bots don't count). <code class="cmd">/fb skins</code> says who it's waiting for. To keep looking with players on, set <code class="cmd">identity.find-skins.only-when-empty: false</code>.</li><li>It's slow on purpose, to stay inside Mojang's limits: at most one name every 10 seconds, so give it a few minutes.</li><li>Hiding the player count in the server list ("???") doesn't affect it.</li></ul>
+<p><strong>Bot names look weird or fake.</strong> Fixed in 5.20.4: made-up names look like real players' names (<code class="cmd">jake2011</code>, <code class="cmd">SleepyPanda</code>, <code class="cmd">itz_ava</code>). Want your own? Set <code class="cmd">identity.name-source: file</code> and list them in <code class="cmd">botnames.yml</code>.</p>
+<p><strong>"No skin for 'TongZesu': no Minecraft account has that name."</strong> Fixed in 5.20.3. TongZesu was one of FightBot's built-in skins, and that account no longer exists. Nothing was wrong with your config.</p>
+<p><strong>Bots look like Steve.</strong> Type <code class="cmd">/fb skins</code>. It tells you what's missing. The usual causes:</p>
+<ul><li><code class="cmd">skin-source</code> is <code class="cmd">none</code></li><li>the skins folder is empty</li><li><code class="cmd">skin-names</code> is empty</li><li>the skins are still signing</li></ul>
+<p><strong>A bot never uses crystals.</strong> It needs end crystals, obsidian (or obsidian or bedrock nearby) and a target within <code class="cmd">crystal.range</code>. It also only places a crystal that hurts its target more than itself: with no armour, every crystal would cost it too much, so it doesn't crystal. Give it armour (Blast Protection helps) and totems. Check <strong>Crystal PvP</strong> in its settings and <code class="cmd">crystal.enabled</code>.</p>
+<p><strong>A bot never uses carts.</strong> It needs TNT minecarts, rails, arrows, and a bow or crossbow, plus flint and steel unless the bow has Flame (cobwebs help). It starts from about 3 to 5 blocks off, with room for a rail beside its target. It doesn't try in the rain, since rain puts burning arrows out. Check <strong>Cart PvP</strong> in its settings and <code class="cmd">cart.enabled</code>.</p>
+<p><strong>Bots spawned near the world spawn instead of where I said (1.20.5 to 1.21.x).</strong> Fixed in 6.0.10: bots appear exactly where they're spawned.</p>
+<p><strong>A server won't link to the proxy.</strong> Type <code class="cmd">/fb network</code> on that server. It says why. The usual causes:</p>
+<ul><li>FightBot isn't in the proxy's <code class="cmd">plugins</code> folder yet</li><li>BungeeCord: <code class="cmd">network.secret</code> isn't set (see <a href="wiki-networks.html#setting-it-up" rel="noopener">Setting it up</a>)</li><li>the proxy is on another machine: set <code class="cmd">network.proxy</code></li><li>the proxy can't tell which server it is: set <code class="cmd">network.server-name</code> to its name in the proxy's config</li></ul>
+<p><strong>A command block stopped spawning bots.</strong> FightBot stopped it for spawning too many bots too fast. Ops were told which one. Run <code class="cmd">/fb reload</code> to let it spawn again. See <a href="wiki-spawning.html#command-blocks" rel="noopener">Command blocks</a>.</p>
+<p><strong>I can't hit a bot right after it teleports or pearls.</strong> Fixed in 5.17.2: bots can be hit the moment they arrive, like players.</p>
+<p><strong>Bots crit me while walking, or hit me the instant I'm in reach.</strong> Fixed in 5.17.2: bots only crit when they jump and fall, like you, and take a moment to react. See <a href="wiki-fighting.html#how-bots-swing" rel="noopener">How bots swing</a>.</p>
+<p><strong>A dead bot didn't drop its armour.</strong> Fixed in 5.17.2: bots drop everything they had, like a player, unless the world keeps inventories (<code class="cmd">death.drop-items</code> changes that).</p>
+<p><strong>A bot fighting me stopped at the edge of a drop.</strong> Fixed in 5.17.4: when you're on a lower step, past a 3-block drop, the bot jumps down after you. From 6.1.0 it also crosses a dip when you're level with it or higher on the far side: it waits a moment, hops down if the fall is safe, and climbs up to you. If one still stops, turn on <code class="cmd">/fb debug on</code> and send the log from <code class="cmd">plugins/FightBot/debug/</code>.</p>
+<p><strong>Bots fall into the void while bridging, or push each other off.</strong> Update to 6.4.5. A bot no longer steps, drifts or gets pushed off an edge where the fall would kill it, and it bridges all the way across a gap over the void instead of jumping. Bots also bridge over water pouring off a ledge instead of walking off into it.</p>
+<p><strong>A bot is stuck under a ledge, jumping and crouching.</strong> Update to 6.4.5: it walks out from under the overhang to open sky and builds up from there. A bot you teleport also forgets where it was stuck, so it walks up steps instead of pillaring.</p>
+<p><strong><code class="cmd">/fb fight</code> says a player isn't online, but they are.</strong> They're probably nicked. From 6.4.5 every command finds a player by their nickname too, as long as no other player has the same one. From 6.4.8 that includes nicks that change the player's own name, like Scripted Solutions' nicks.</p>
+<p><strong>Bots spawn a block or two away from where I'm standing.</strong> From 6.4.5 <code class="cmd">/fb spawn</code> puts each bot exactly where you stand. Before, a new bot moved away from bots already there. Want that back? <code class="cmd">orders.spawn-apart: true</code>.</p>
+<p><strong>Bots leave their water behind.</strong> Update to 6.4.5: a bot goes back for its water within 16 blocks, and a bot that dies or is removed takes its water with it.</p>
+<p><strong>Bots hop up and down when they march along a path.</strong> Update to 6.4.6. A dirt path sits a pixel lower than grass, and bots took the next path block for a step to jump. Now they walk it, like a player.</p>
+<p><strong>Bots sprint-jump the whole time.</strong> Update to 6.4.6: they only sprint-jump to close a gap to someone they're fighting or hunting: 12 blocks or more, or someone running from them, plus the odd jump in for a crit. Marching, guarding and roaming bots never do. <code class="cmd">movement.sprint-jump: false</code> turns it off.</p>
+<p><strong>Bots won't bridge across the void.</strong> Update to 6.4.7, and check two things: <code class="cmd">building.bridge: true</code> (it's off at first), and blocks to build with. A bot that's been given a kit only builds with blocks it carries; from 6.4.7 blocks you give it with <code class="cmd">/give</code> count too. <code class="cmd">/fb debug on</code> says why a bot at the edge isn't bridging.</p>
+<p><strong>Bots stop at the edge of a path or bridge across the void.</strong> Update to 6.4.7. A bot after someone more than 40 blocks away never worked out a route, and walked straight at them; now it follows the path. Orders to a lot of bots also used to leave most of them without a route.</p>
+<p><strong>A bot fighting a crowd spins round and walks backwards.</strong> Update to 6.4.7. It backs off away from all of them now and keeps going that way, keeps at one enemy instead of turning to whoever's nearest, and runs forwards. Surrounded, it stands its ground.</p>
+<p><strong>Idle bots move their heads.</strong> That's the glance from 6.4.6, so a crowd doesn't stand like statues. Bots always come back the way they were placed. <code class="cmd">head-movement.idle-glance: false</code> keeps them still, and so does <code class="cmd">/fb look</code>.</p>
+<p><strong>Marching or surrounding bots teleport to me.</strong> Fixed in 6.4.8. They always walk to their place now, however far behind they are. On a laggy server, half a march used to jump to a leader who had got ahead. To have far-off bots brought to you again, set <code class="cmd">formation.teleport-distance</code> to a number (16 or more).</p>
+<p><strong>Bots with pickaxes stand stuck behind a wall.</strong> From 6.4.8 a bot carrying a pickaxe digs through to whoever it's after when there's no way to walk there, and mining is on by default. From 6.5.3 it also digs through a thin wall when they're close and the way round is long. Check <code class="cmd">mining.enabled</code> and the bot's own <strong>Mining</strong> switch, and that a protection plugin isn't stopping it (the debug log says so).</p>
+<p><strong>Free roamers walk into walls, or a crowd of roamers lags.</strong> Better in 6.4.8. Roamers pick open spots they can walk to, a crowd spreads out over more ground, and roamers nobody can see stand still and cost almost nothing (<code class="cmd">performance.unseen-roamers-rest</code>). See <a href="wiki-roaming.html#roaming" rel="noopener">Roaming</a>.</p>
+<p><strong>A group I send free roaming follows one leader.</strong> That's a squad. Add <code class="cmd">apart</code> (<code class="cmd">/fb roamingfree --group army apart</code>), or set <code class="cmd">roaming.free-apart: true</code> so a group always spreads out (6.4.8).</p>
+<p><strong>Bots on a route go stop, go, stop, go.</strong> Fixed in 6.4.8, with <code class="cmd">roaming.stop-at-points: false</code>. A bot now turns for the next point the moment it reaches one.</p>
+<p><strong>A patrol from the groups menu doesn't go after anyone.</strong> Its route had no targets. From 6.4.8 the route's targets screen opens straight after, so you can pick who they patrol for.</p>
+<p><strong>A bot is stuck in a hole.</strong> From 6.1.0 a bot in a hole it can't jump out of builds a block or two under itself and climbs out, or pearls out. It needs <strong>Pillaring</strong> on (<code class="cmd">building.pillar</code>, and the switch in its settings menu) and, with <code class="cmd">building.only-own-blocks</code> on, blocks in its pack.</p>
+<p><strong>Bots following me wander off.</strong> Fixed in 6.1.0. Marching bots keeping pace behind a walking player were wrongly counted as stuck every two seconds and sent round by another way.</p>
+<p><strong>A big march trails off in a long thin line, and bots jump about when I turn.</strong> Fixed in 6.1.1. A crowd now marches wider (1000 bots: 23 across instead of 3), and a bot at the back walks round a turn instead of being moved to its new place. See <a href="wiki-spawning.html#marching-and-surrounding" rel="noopener">Marching and surrounding</a>.</p>
+<p><strong>Bots following me suffocated in a wall.</strong> Fixed in 6.1.1. A bot brought to its place is put in the middle of a block of open ground, never against the side of a hill, and one that does end up inside a block steps straight out of it.</p>
+<p><strong>Bots pile up on me, or fall out of the sky, when I fly.</strong> Fixed in 6.1.1. With the player they follow in the air, bots keep their places on the ground underneath.</p>
+<p><strong>Mobs kill my bots while they stand there.</strong> From 6.1.0 bots hit back at mobs that attack them (<code class="cmd">combat.fight-back.mobs</code>), and mobs no longer spawn round a bot on its own (<code class="cmd">performance.mob-spawning</code>).</p>
+<p><strong>Bots don't talk.</strong> Type <code class="cmd">/fb vc</code>. Simple Voice Chat has to be on the server, and only bots that "talk" say anything. FightBot's own lines come with updates; your own files only play when someone types <code class="cmd">/fb vc &lt;name&gt;</code>.</p>
+<p><strong>Bots won't hurt anyone.</strong> FightBot tells you why in chat, and how to fix it on your version. Usually PvP is off, you're in creative, or a plugin such as WorldGuard blocks PvP there.</p>
+<p><strong>"X left the game" shows twice (or more) when a bot dies.</strong> Fixed in 5.20.2: a bot that dies leaves once, the way a player does. You get one "left the game", or none with <code class="cmd">death.leave-message: false</code>, and plugins that change or hide leave messages treat it like a player's. This includes servers with a plugin that kicks players when they die.</p>
+<p><strong>Bots stop at a river.</strong> Fixed in 5.16.8: bots going after someone swim across. Free roamers stay on dry land on purpose.</p>
+<p><strong>After a plugin reload, bots stood about doing nothing, or "name is already taken".</strong> Fixed in 5.16.8: see <a href="wiki-reloading.html" rel="noopener">Reloading FightBot</a>.</p>
+<p><strong>A bot disappeared.</strong> It was killed, kicked or banned, and FightBot says which in chat. A name banned with <code class="cmd">/ban</code> can't be spawned until <code class="cmd">/pardon &lt;name&gt;</code>. If the console says it <em>left with nothing to do (idle-despawn)</em>, idle bots leave on your server: see <a href="wiki-reloading.html#idle-bots-leave" rel="noopener">Idle bots leave</a> to keep it, or set <code class="cmd">idle-despawn.enabled: false</code>.</p>
+<p><strong>I can't see a bot, but it's there (mobs go for it).</strong> Update to 6.3.2 or newer: before that, an invisibility potion on a bot never wore off. If it still happens, look in the console: from 6.4.3 FightBot says when a player can't see a bot right beside them because another plugin hid it, and names any vanish plugin that marked the bot vanished.</p>
+<p><strong>A bot died "falling from a high place" when it was teleported.</strong> Fixed in 6.4.3. A bot teleported a long way down, from a tower to the ground or out of the Nether to a lower spot, was hurt as if it had fallen all that way. A teleport now starts its fall afresh, as it does for a player.</p>
+<p><strong>On Spigot, a bot teleported far away was "not in the game" a moment later.</strong> Fixed in 6.4.3. The ground under it could unload, and Spigot counts a bot there as gone, so orders said "None of them are in the game." Its ground now goes with it when it's teleported.</p>
+<p><strong>After a restart, bots didn't come back in the world they were in, or came back in the main world.</strong> Update to 6.4.4. In 6.4.3: on Spigot they didn't come back at all, and a bot in a world that a plugin loads a moment late (Multiverse, a world that resets) was left out; now it waits for that world. In 6.4.4: two kinds of plugin still moved them to the main world. One empties a world as the server stops; the other sends new players to spawn (EssentialsX, Multiverse's first spawn, a lobby plugin). FightBot now works round both, and the console names the plugin that tried. See <a href="wiki-reloading.html#server-restarts" rel="noopener">Server restarts</a>. Still happening? Run <code class="cmd">/fb debug on</code>, restart, and send the <a href="#still-stuck-send-a-debug-log" rel="noopener">debug log</a>.</p>
+<p><strong>"'Name' is banned on this server."</strong> That name was banned, perhaps by a death-ban plugin. Run <code class="cmd">/pardon &lt;name&gt;</code>, or use another name.</p>
+<p><strong>The plugin loads, but bots won't spawn.</strong> Check the console at startup. FightBot says whether your server can run bots and, if not, why. You need Paper 1.20.5 or newer with the Paper build, or Spigot or CraftBukkit 26.1 or newer with FightBot for Spigot.</p>
+<p><strong>A bot just stands there.</strong> It hasn't been told to fight anyone. Try <code class="cmd">/fb fight &lt;bot&gt; &lt;you&gt;</code>, or hit it. If it's chasing but stuck, it can't reach you. Pillaring gets it up to you. For gaps and water, turn on bridging.</p>
+<p><strong>Bots fight each other when I don't want them to.</strong> Set <code class="cmd">combat.fight-back.bots: false</code>, or switch <strong>Fights back: bots</strong> off in a bot's menu.</p>
+<p><strong>A bot's settings went back to normal.</strong> Settings belong to the bot, so they're lost when it dies or the server restarts. Put the setup in a save.</p>
+<p><strong>Config changes did nothing.</strong> Run <code class="cmd">/fb reload</code>. Health, speed and damage only apply to bots spawned after that. Also check the bot's own menu, because a changed switch there beats the config.</p>
+<p><strong>A bot dropped its mace (or another item) in a fight, with drops off.</strong> Update to 6.4.4. With a full pack, swapping weapons mid-fight dropped the extra item. Now it waits on the bot and goes back in its pack when there's room. To have one bot drop nothing at all when it dies, turn off <strong>Drops items</strong> in its menu.</p>
+<p><strong>Bots don't show on the locator bar.</strong> Update to 6.4.4; before, <code class="cmd">performance.locator-bar: true</code> didn't actually put them on it. The locator bar needs 1.21.6 or newer.</p>
+<h2 id="still-stuck-send-a-debug-log">Still stuck? Send a debug log</h2>
+<pre>/fb debug on</pre>
+<p>Make the problem happen, then run <code class="cmd">/fb debug off</code>. That's all: it tells you which file to send, in <code class="cmd">plugins/FightBot/debug/</code>. From 6.5.4 each day has a folder of its own, and each log is named by the time it started: <code class="cmd">plugins/FightBot/debug/2026-12-08/04-15-55.log</code>. (<code class="cmd">/fb debug</code> on its own shows whether it's on.) It only writes a file; nothing is sent anywhere.</p>
+<p>The log has three parts (6.4.6):</p>
+<ul><li><strong>At the start:</strong> how your server stands as you turn it on: your FightBot, server and Java versions, TPS, every plugin, every world, every bot and what it's doing, and <code class="cmd">config.yml</code> with keys, secrets and passwords hidden.</li><li><strong>In between:</strong> what each bot saw, chose and did, and why. Also every FightBot command, settings changed in <code class="cmd">/fb settings</code>, bots changing world and who moved them, worlds loading, what's saved and brought back over a restart, scenes, and voice chat while you control a bot. Once a minute there's a line on the server's TPS and its longest pause, and a note whenever the server freezes for 300 ms or more. From 6.4.9 each freeze says what the server was busy with, by plugin, and what that plugin was doing (writing a file, waiting for the network, the database...). A <strong>TIME</strong> line each minute shares out the server's busy time: the server itself, the bots' bodies (the game's own movement and hits), FightBot's thinking, and each other plugin.</li><li><strong>At the end:</strong> the same snapshot again as you turn it off, how long the last spawn took, and everything FightBot said in the console while it was on. The end is written when the server stops, too.</li></ul>
+<p><strong>What it says about your server.</strong> Besides the bots, the log has your plugin list and your TPS. Some servers keep those private: <code class="cmd">debug.include.plugins: false</code> and <code class="cmd">debug.include.tps: false</code> leave them out (6.4.7), and the top of the log says so. Read a log through before you send it anywhere.</p>
+<p><code class="cmd">/fb debug report</code> from 6.4.4 and 6.4.5 is gone: it's all in the one log now. A <code class="cmd">/fb reload</code> along the way doesn't stop the log (6.4.6); only changing <code class="cmd">debug.enabled</code> in the config does.</p>
+<p>More at <a href="https://www.fightmc.xyz" rel="noopener">fightmc.xyz</a></p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-updates.html"><small>Previous</small>Updates</a><a class="next adv-only" href="wiki-config.html"><small>Next</small>The config file</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

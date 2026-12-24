@@ -175,7 +175,7 @@
       <details>
         <summary>Can bots turn up by themselves, like players joining?</summary>
         <p>Yes, from 6.0.15, and it is <strong>off by default</strong> so nothing changes until you want it. With <code class="cmd">joining.enabled: true</code>, every so often a bot joins the way a player does — the real "X joined the game" line — at the world spawn or a spot you pick, and gets on with what it came for: hunt a player, walk to a point, or both.</p>
-<p><code class="cmd">/fightbot join &lt;number&gt;</code> sends up to 20 in right now. When one is done it wanders about, logs off like a player, or goes hunting again, and if someone hits it on the way it fights back, ignores them or runs, whichever you set. The whole thing is the <code class="cmd">joining.*</code> part of the config, and <a href="wiki.html#bots-that-join-by-themselves" rel="noopener">the wiki</a> walks through it.</p>
+<p><code class="cmd">/fightbot join &lt;number&gt;</code> sends up to 20 in right now. When one is done it wanders about, logs off like a player, or goes hunting again, and if someone hits it on the way it fights back, ignores them or runs, whichever you set. The whole thing is the <code class="cmd">joining.*</code> part of the config, and <a href="wiki-spawning.html#bots-that-join-by-themselves" rel="noopener">the wiki</a> walks through it.</p>
 <p>Joined bots do not come back after a restart — new ones join instead, which is what a player would do.</p>
       </details>
       <details>
@@ -186,13 +186,17 @@
       <details>
         <summary>Can bots guard me?</summary>
         <p>Yes, from 6.0.17. <code class="cmd">/fightbot protect --all</code> turns every bot into a bodyguard: they keep their places round you the way marchers do — behind you, ahead of you so they meet trouble first, or a line down each side — and they look where you look rather than at you.</p>
-<p>Hurt the player they are guarding and <strong>every one of them goes after whoever did it</strong>, whether it was a hit, an arrow or a crystal. Falling damage and fire set nothing off, since there is nobody to go after, and they leave anyone in that player's own group alone. Once the attacker is down, gone, or has left them alone for ten seconds, they fall back into place. <a href="wiki.html#protecting-a-player" rel="noopener">The wiki</a> has the settings.</p>
+<p>Hurt the player they are guarding and <strong>every one of them goes after whoever did it</strong>, whether it was a hit, an arrow or a crystal. Falling damage and fire set nothing off, since there is nobody to go after, and they leave anyone in that player's own group alone. Once the attacker is down, gone, or has left them alone for ten seconds, they fall back into place. <a href="wiki-spawning.html#protecting-a-player" rel="noopener">The wiki</a> has the settings.</p>
 <p>Marching, surrounding and guarding bots also never fight back against the player they follow, so you can turn round and hit your own column without starting a brawl. Set <code class="cmd">formation.ignore-leader: false</code> if you would rather they hit back.</p>
       </details>
       <details>
+        <summary>Do bots keep going after they win?</summary>
+        <p>No. From 6.6.3, once everyone they were told to fight is dead, they stop and go back to what they were doing. <code class="cmd">/fb hunt</code> is the one that keeps hunting the same player. To have every fight carry on after a respawn, set <code class="cmd">combat.stop-after-kill: false</code>.</p>
+      </details>
+      <details>
         <summary>Do I have to gear up every bot myself?</summary>
-        <p>Not any more. Five loadouts come with FightBot from 6.0.17 — <code class="cmd">diamond-sword</code>, <code class="cmd">netherite-sword</code>, <code class="cmd">mace</code>, <code class="cmd">crystal</code> and <code class="cmd">cart</code> — on the bottom row of the kits and saves screens. Click one in Kits and pick the bots to give it to, or click one in Saves and a new bot spawns wearing it. <code class="cmd">/fightbot kit Bob mace</code> and <code class="cmd">/fightbot save crystal</code> work too.</p>
-<p>All the armour has Mending and Unbreaking III, every enchantment is at its normal maximum, and none of them put potion effects on a bot. They cannot be changed or deleted, so the ones you build yourself go in your own slots: <strong>seven kits and seven saves a page</strong>, and since 6.6.2 a new page opens once one is full, up to 98 of each, with names. <a href="wiki.html#ready-made-loadouts" rel="noopener">The wiki</a> lists what is in each one.</p>
+        <p>Not any more. Six loadouts come with FightBot — <code class="cmd">diamond-sword</code>, <code class="cmd">netherite-sword</code>, <code class="cmd">mace</code>, <code class="cmd">crystal</code>, <code class="cmd">cart</code> and <code class="cmd">trident-mace</code> — on the bottom row of the kits and saves screens. Click one in Kits and pick the bots to give it to, or click one in Saves and a new bot spawns wearing it. <code class="cmd">/fightbot kit Bob mace</code> and <code class="cmd">/fightbot save crystal</code> work too.</p>
+<p>All the armour has Mending and Unbreaking III, every enchantment is at its normal maximum, and none of them put potion effects on a bot. They cannot be changed or deleted, so the ones you build yourself go in your own slots: <strong>seven kits and seven saves a page</strong>, and since 6.6.2 a new page opens once one is full, up to 98 of each, with names. <a href="wiki-kits-and-saves.html#ready-made-loadouts" rel="noopener">The wiki</a> lists what is in each one.</p>
       </details>
       <details>
         <summary>Does it work on a network with a proxy?</summary>
@@ -207,7 +211,7 @@
       </details>
       <details>
         <summary>My game lags near lots of bots.</summary>
-        <p>That's your game drawing them, not the server. Set <code class="cmd">performance.max-visible-bots: 150</code> and <code class="cmd">/fightbot reload</code>: each player is only sent the bots nearest them. In your own game, turn Entity Distance down and Entity Shadows off. <a href="wiki.html#performance" rel="noopener">The wiki</a> has the rest.</p>
+        <p>That's your game drawing them, not the server. Set <code class="cmd">performance.max-visible-bots: 150</code> and <code class="cmd">/fightbot reload</code>: each player is only sent the bots nearest them. In your own game, turn Entity Distance down and Entity Shadows off. <a href="wiki-config.html#performance" rel="noopener">The wiki</a> has the rest.</p>
       </details>
       <details>
         <summary>How do I keep bots inside my arena?</summary>

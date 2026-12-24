@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing settings in your browser — Paper Fight Bot wiki</title>
+<meta name="description" content="Set up bots, kits and settings on a web page.">
+<meta property="og:title" content="Changing settings in your browser — Paper Fight Bot wiki">
+<meta property="og:description" content="Set up bots, kits and settings on a web page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-web-editor.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Changing settings in your browser</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html" class="on" aria-current="page">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Type <code class="cmd">/fb web</code> and click the link. You can change settings, add skins and see your bots there.</p>
+<p><strong>Don't share the link.</strong> Anyone who has it can change FightBot on your server.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Change FightBot from your browser instead of the server files. Type <code class="cmd">/fb web</code> in game (or the console) and click the link - it takes about 5 seconds to make (up to 30 on a slow connection). The editor at fightmc.xyz lets you:</p>
+<ul><li><strong>change any setting</strong>, with each one explained, and saves and reloads it for you</li><li><strong>see the bots that are on</strong>, with their health, what they're doing, their group and where, and stop or remove them</li><li><strong>run the bots</strong>: make them fight, roam or patrol, groups, kits, and each bot's own settings (new bots are only spawned in game)</li><li><strong>upload skins</strong>, <strong>voice lines</strong>, <strong>emotes</strong> and <strong>player models</strong>, and play emotes on bots</li><li><strong>write AI lore</strong> (6.5.2): make, edit, upload and delete lore files (only <code class="cmd">.txt</code> and <code class="cmd">.md</code>, and only into the lore folder), and pick each bot's voice, personality and answer length</li><li><strong>draw march shapes</strong> by dragging bots onto a grid (6.4.10), and pick which one marches use</li><li>put bots <strong>and players</strong> in groups, or every bot at once</li><li><strong>read the debug logs</strong>, follow one live, or download it, or <strong>report a bug</strong> with it (6.5.2): the report page opens with the log attached</li><li><strong>see your extensions</strong> and turn each on or off (6.6.0)</li></ul>
+<p><strong>On a network</strong> (Velocity or BungeeCord), each server still has its own editor with <code class="cmd">/fb web</code>. Or type <strong><code class="cmd">/fbp web</code> on the proxy</strong> for one link that covers every server: the editor shows a server picker at the top, and each server's own editor opens from there. Anyone with that link can change FightBot on every server, so it's only given to people with <code class="cmd">fightbot.proxy</code>. <code class="cmd">/fbp web stop</code> closes all of it.</p>
+<p>How it stays safe:</p>
+<ul><li><strong>The link is the key.</strong> Anyone with it can change FightBot on your server, so don't share it. It stops working after <code class="cmd">web.idle-minutes</code> unused (30), after <code class="cmd">web.max-hours</code> (4), or when you type <code class="cmd">/fb web stop</code>. <code class="cmd">/fb web new</code> makes a fresh one.</li><li><strong>Nothing to open up on your server.</strong> Your server and the page both connect out to a relay, and everything between them is encrypted with a key that's only in your link. The relay can't read any of it.</li><li><strong>Only FightBot's own things.</strong> The editor can't run commands or touch other files, and every change is checked like a config edit. Everyone with <code class="cmd">fightbot.use</code> is told in chat what was changed from the web, and by whose link.</li><li><strong>Slow from far away?</strong> When the link opens, FightBot times the relay. Over 700 ms a message, it tells you in game, and the console always says how fast it was.</li><li><code class="cmd">web.read-only: true</code> lets the editor look at everything but change nothing. <code class="cmd">web.enabled: false</code> turns it off. It needs the <code class="cmd">fightbot.web</code> permission (ops have it).</li><li><strong>Turning parts of it off (6.6.0).</strong> <code class="cmd">web.tabs.&lt;tab&gt;: false</code> hides one tab of the editor (settings, bots, groups, kits, formations, skins, emotes, models, voice, ai, debug or extensions), and <code class="cmd">web.settings.&lt;group&gt;: false</code> lets its Settings tab show one of the twelve groups but not change it. The server refuses anything from a tab that's off, whatever the page sends. These, and the rest of <code class="cmd">web.*</code>, can only be changed in <code class="cmd">config.yml</code>.</li><li><strong>Where links go.</strong> If <code class="cmd">web.page</code> or <code class="cmd">web.relay</code> in your config points anywhere but fightmc.xyz, the console says so each time FightBot starts (6.6.0), in case you copied a config that set it. <code class="cmd">auto</code> puts it back.</li></ul>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-settings.html"><small>Previous</small>Changing settings</a><a class="next" href="wiki-extensions.html"><small>Next</small>Extensions (add-ons)</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

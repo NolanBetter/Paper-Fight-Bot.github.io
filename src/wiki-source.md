@@ -745,6 +745,7 @@ Mace combat is **on by default** from 6.0.0 (`mace.enabled`). A config from befo
 - **Pearl launch** (mace + ender pearls + wind charges): from further off than a wind jump (about 7 to 22 blocks), it throws a pearl that lands right next to you, then wind-jumps from there and smashes down. Nothing but the game's own moves: the pearl takes it where it lands, like yours does. Turn it off with `mace.pearl-launch: false`.
 - **Wind hops (6.5.4)** (mace + wind charges, no elytra or no rockets left): too far off for a wind jump (up to about 34 blocks), it hops toward you on wind charges, a charge behind its feet each time, about 6 blocks a hop, then wind-jumps and smashes. Coming down from a hop right on top of you, it smashes then and there. It only starts with a charge for every hop and one kept for the smash, and checks again every time it lands: if you've run off and it can't afford the rest, it runs in and keeps its charges. `mace.wind-hops: false` turns it off.
 - **No wasted wind jumps (6.5.4):** if you've got out of reach by the time it would throw the wind charge for a wind jump, it doesn't throw it.
+- **Trident mace (6.6.3)** (mace + a trident with **Riptide**): it holds the trident back for half a second, launches itself steeply up and over you, swaps to the mace on the way up and smashes on the way down. Riptide III takes it about 38 blocks up. See [Trident mace](#trident-mace).
 - **After a miss** with no rockets left, it saves itself the way you would: a wind charge just before it lands, a water bucket, or the elytra again.
 - **Against you** (`combat.mace-defence`, on by default): when you come down on a bot with a mace (a wind jump, a dive, a pearl in), it does something about it, but not every time, like a person. It gets its shield up in time, gets out from under you and stays clear until you land (then comes for you), or pearls away. Getting out of the way, it either turns and runs, or, with time to spare, steps aside watching you - one way, kept to (6.4.7). Now and then it doesn't react at all. It sees a mace on your hotbar too, so swapping to it at the last moment doesn't hide it.
 - **How hard they try** (`combat.mace-dodge`, `100`): above 100 a bot sees a dive coming from further off to the side, reacts sooner, all but never just stands there, and runs further clear; below 100, the other way (0 to 400). The shield is left as it is: `combat.shield-use` is still how often it blocks. Each dive is decided on its own, so a string of smashes gets a reaction every time, and a bot that's in the air when it sees one decides the moment it lands. Getting out of the way works best against a wind-charge jump, which can hardly steer once it's in the air. FightBot's own elytra divers aim where you're going to be, so against them the shield (or `combat.mace-shield-swap`) is what really stops the hit.
@@ -752,6 +753,23 @@ Mace combat is **on by default** from 6.0.0 (`mace.enabled`). A config from befo
 - **While you're in the air:** bots near you watch you all the way down. Bots further off (more than 8 blocks) look across at you and glance up now and then, each in its own time, instead of a whole army tipping its heads back at once. A jump, wind charge or mace leap doesn't count as "out of reach" either: bots wait for you to come down instead of pearling and building up after you.
 
 `mace.wind-jump`, `mace.elytra`, `mace.elytra-combo` and `mace.pearl-launch` turn each move off, and `mace.cooldown-seconds` is the least time between mace attacks. `mace.how-often` sets how keen bots are on these moves: `100` is normal, `50` half as often, `200` twice as often (10 to 400). Normal pearl throws go by `combat.pearl-cooldown-seconds` instead.
+
+### Trident mace
+
+New in 6.6.3. A bot with a mace and a Riptide trident does what players call trident macing. All of it is the game's own: the hold, the launch, the spin, the trident's wear and the mace's fall damage.
+
+- **It has to be wet.** Riptide only works in rain, in water, or while standing in water. When it's dry, a bot with a water bucket pours water at its feet, launches out of it, and goes back for the water afterwards (`trident.use-water-bucket`). It can't in the Nether, where water boils off.
+- **When it launches.** From about 3 to 26 blocks away, with open sky above both of you, and only with something to land safely with: a wind charge, a water bucket (a second one, if the first was poured to launch from) or an elytra. `mace.how-often` and `mace.cooldown-seconds` count for it too.
+- **The spin.** For a second after a launch the game counts every hit as the trident's, not the mace's. The bot waits that out before it smashes.
+- **Launching again.** In the rain, if you get out from under it, it launches again in mid-air and comes down on where you went, up to 4 launches. The fall so far still counts, so the smash gets harder.
+- **Landing.** After a miss it breaks its fall with a wind charge at the ground, or water where it's about to come down.
+- A trident without Riptide is never used for this. `/fb save trident-mace` spawns a bot with everything it needs.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `trident.mace` | `true` | Trident mace at all. A bot's own **Mace** switch turns it off as well. |
+| `trident.use-water-bucket` | `true` | Launching from its own water when it's dry. `false`: rain or water only. |
+| `trident.chase-flyers` | `true` | Chasing flyers on the trident in the rain. See [Elytra: chasing and air fights](#elytra-chasing-and-air-fights). |
 
 ### Cart PvP
 
@@ -790,8 +808,8 @@ Since 6.5.2 bots use shulker boxes the way PvP players do.
 
 1. It gets clear: an ender pearl away if it has one and isn't too low for the pearl's damage, then running until whoever it's fighting is well back. Hemmed in, it fights instead.
 2. It puts the box down beside it, looks at it and opens it. The lid opens as it does for a player.
-3. It takes what it's low on, a stack at a time, as fast as a person shift-clicks. When its pack is full it puts a stack of junk (dirt, cobblestone, gravel, netherrack, rotten flesh...) in the box to make room, then puts the rest of its junk away too. One stack of blocks stays, for building up and across.
-4. It closes the box, breaks it with its best pickaxe and picks it back up.
+3. It takes what it's short of, a stack at a time, as fast as a person shift-clicks. It counts what it still has and only fills up to the most it has carried since it got its gear, and leaves the rest in the box (6.6.3; before, it took every stack that fitted). A bot that never had much fills up to a sensible amount instead: a stack of XP bottles, crystals, obsidian or arrows, 16 pearls, golden apples, rails or cobwebs, 32 wind charges or rockets, 6 totems or TNT minecarts. When its pack is full it puts a stack of junk (dirt, cobblestone, gravel, netherrack, rotten flesh...) in the box to make room, then puts the rest of its junk away too. One stack of blocks stays, for building up and across.
+4. It closes the box, breaks it with its best pickaxe and picks it back up. If it's attacked and has no time to break it, it leaves the box and comes back for it: when they're off it, or once the fight is over (6.6.3).
 
 Out of a fight it does it where it stands. **6.5.3:** a few seconds after a fight it tops up whatever the fight used up, not just what's nearly gone (a quarter or more of the most it's carried), if there's room beside it. Packed in among other bots, it leaves it. It holds the box in its hand while its head turns down onto the spot, puts it down only once it's looking right at it, has a look over what's in it, then takes things out at a person's pace, one stack at a time, quicker the better the bot and slower out of a fight. It doesn't start with a pack too full for anything in the box (TNT minecarts don't stack, so each needs a square), and never leaves its own box on the ground over a full pack: the box waits on it till there's room. Hit while it's in the box, or with someone close enough to hit it, it closes up and breaks the box if that's quick, or leaves it and fights. A whole restock takes a couple of seconds. It does it at most once every `shulkers.restock-every-seconds` (45). The ready-made **Crystal** loadout carries a shulker box of totems, and **Cart** one of TNT minecarts, rails and arrows. Give your own kits and saves a box of what they use.
 
@@ -829,7 +847,8 @@ Rather have new orders just take over? Set `orders.must-stop-first: false`. Then
 A fight is over when there's nobody left in it, and the bot is free again straight away:
 
 - In a group fight, a bot moves on to the next opponent until the other side is beaten.
-- A target who dies, leaves the server or is removed is dropped.
+- **A target who dies is out of the fight (6.6.3).** Once everyone the bot was told to fight has died, the fight's over and it goes back to what it was doing. Before 6.6.3 it went after players again as they respawned: `combat.stop-after-kill: false` brings that back. `/fb hunt` keeps hunting either way, since that's what it's for.
+- A target who leaves the server or is removed is dropped.
 - A target who goes to another world, through a portal say, gets 30 seconds to come back. After that the bot gives up on them.
 
 ### Hardcore: dead bots stay as spectators
@@ -933,7 +952,9 @@ New in 6.6.2, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Fre
 
 - **Someone gets far away** (more than 24 blocks): it puts the elytra on, takes off, crosses to them on rockets, and glides down to land beside them. Its chestplate goes back on, and it fights on foot.
 - **Someone flies off on an elytra:** it goes after them in the air, out to 256 blocks, leading where they're going, and hits them mid-flight with its weapon. A bot with a spear charges them with it. See [Spears](#spears). Mid-jump when they took off, it goes the moment it lands (6.6.2).
-- **Bots without an elytra** run along underneath someone flying off, at a sprint, the whole way.
+- **Bots without an elytra** run along underneath someone flying off, at a sprint, the whole way. From 6.6.3 they can also get up there:
+- **On a trident, in the rain** (a Riptide trident, and something to land with): launch after launch, faster than you fly, hitting you as it goes by, until you land, it stops raining, or you're 200 blocks away (`trident.chase-flyers`).
+- **On a wind charge:** when you fly over it 3 to 8 blocks up, it jumps up at you on a wind charge and hits you on the way past (`elytra.wind-leaps`).
 - It levels off before the ground, so it lands without fall damage.
 - **Won the fight in the air** (or told to stop)? It glides back down to where the fight was, circling down round the spot, and lands there with its chestplate back on, instead of drifting off. Stuck against a tree or a wall, it drops out of the glide and lands.
 - A **mace** bot dives on you from the elytra instead. See [Mace](#mace). A **spear** bot makes spear runs at you. See [Spears](#spears).
@@ -945,6 +966,7 @@ New in 6.6.2, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Fre
 | `elytra.chase-distance` | `24` | How far off someone has to be before it flies (12 to 200). |
 | `elytra.air-fights` | `true` | Chasing and hitting players who are flying. |
 | `elytra.max-rockets` | `8` | Rockets it may use on one flight. |
+| `elytra.wind-leaps` | `true` | With no elytra: up at someone flying low over it, on a wind charge (6.6.3). |
 
 ### Bows and crossbows
 
@@ -1171,7 +1193,7 @@ A kit changes the gear on bots you already have; a save spawns new bots with gea
 
 ### Ready-made loadouts
 
-Five loadouts come with FightBot, on the bottom row of the kits and saves screens, on every page. Click one in **Kits** and pick the bots to give it to; click one in **Saves** and a new bot spawns wearing it. Nothing to fill in first.
+Six loadouts come with FightBot, on the bottom row of the kits and saves screens, on every page. Click one in **Kits** and pick the bots to give it to; click one in **Saves** and a new bot spawns wearing it. Nothing to fill in first.
 
 | Name | Fights with |
 |---|---|
@@ -1180,6 +1202,7 @@ Five loadouts come with FightBot, on the bottom row of the kits and saves screen
 | `mace` | Mace with Wind Burst, an elytra and firework rockets, wind charges, pearls, cobwebs, totems. Netherite armour with Thorns. |
 | `crystal` | End crystals and obsidian, XP bottles, lots of totems and a shulker box of 27 more for [restocking](#shulker-boxes) (6.5.2). Netherite armour, Blast Protection IV on the leggings. |
 | `cart` | TNT minecarts and rails, a crossbow, flint and steel, totems, and a shulker box of TNT minecarts, a stack of rails and a stack of arrows (6.5.2). Netherite armour, Blast Protection IV on the leggings and (6.5.3) the boots. |
+| `trident-mace` | A Riptide III trident and a Wind Burst mace for [trident mace](#trident-mace), two water buckets, wind charges, pearls, cobwebs, totems and strength potions. Netherite armour with Thorns (6.6.3). |
 
 All the armour has Mending and Unbreaking III, and none of them put potion effects on a bot. The Netherite kits' enchantments are at their normal maximum, and each carries a Netherite pickaxe with Efficiency V. The commands take their names too: `/fb kit Bob mace`, `/fb save crystal`, `/fb kit --all cart`. They can't be changed or deleted. Anything a Minecraft version doesn't have is left out.
 
@@ -1506,6 +1529,7 @@ FightBot checks what's installed at startup and says, in the console, anything t
 - **ViaVersion:** its "Could not find UserConnection" warning when a bot joins is harmless.
 - **ProtocolLib** and other plugins that hook every player's connection (StaffPlusPlus, MTVehicles, FastLoginPlus): from 6.5.4, a bot's connection looks like a player's to them, with the same named parts and the address `127.0.0.1`, so they work with bots instead of throwing errors as each bot joins. Tested with bots joining and fighting alongside ProtocolLib, MTVehicles, FastLoginPlus, LuckPerms, Vault, WorldGuard, FastAsyncWorldEdit, PacketEvents, GrimAC, EssentialsX, TAB, PlaceholderAPI, Geyser and Floodgate. See [Troubleshooting](troubleshooting.html) if one still does.
 - **Anticheats:** they judge players by what their game sends, and bots have no game. Some flag a bot for packets "out of order" or missing whenever it fights. So when an anticheat is installed, bots carry the **NPC tag**, the one Citizens and other NPC plugins use, which tells anticheats and other plugins that follow it to leave that player alone (`anticheat.npc-tag`: `auto`, `true` or `false`). If one still kicks a bot, FightBot says why.
+- **Plugins that test a player's game as they join** (xAntiFreecam's JoinGuard, FreecamGuard, ClientGuard and the like): they ask the game a question and kick whoever doesn't answer, and a bot has no game to answer with. From 6.6.3 FightBot knows these and gives bots the NPC tag there too, already on when the bot joins. If yours still kicks bots, set `anticheat.npc-tag: true`, give bots its bypass permission through [LuckPerms](#luckperms), or ask its author to use [the bot API](#for-developers).
 - **PvP turned off** in a world: FightBot warns at startup and when a bot's hits don't land.
 - **WorldGuard** and **PvPManager** (`combat.avoid-no-pvp`, off by default): with it on, a bot in a fight doesn't follow anyone into a WorldGuard region with PvP denied. It waits at the edge until they come out, and doesn't pearl in. A bot in a fight (or in one in the last 15 seconds) can't get into such a region at all, the way PvPManager walls in a player in combat: not walking, running away, knocked back, or by a pearl (the pearl lands, the bot stays where it was). It also leaves alone a player PvPManager protects (PvP switched off, a newbie, just respawned). Off, bots go after their target wherever it is, as before, and their hits there come to nothing.
 - **Vanish plugins** (EssentialsX, SuperVanish, PremiumVanish and others): bots are players to them. If a player can't see a bot that's right next to them, and FightBot didn't hide it, FightBot says so in the console (and to staff), naming the bot and whether a vanish plugin marked it vanished. Tested with EssentialsX and SuperVanish, which leave bots alone.
@@ -1894,6 +1918,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | `max-move-speed` | `0.28` | Top speed. |
 | `crit-chance` | `0.30` | Chance of a critical hit. |
 | `combat.fight-back.players` / `.bots` / `.mobs` | `true` | Fighting back, as above. |
+| `combat.stop-after-kill` | `true` | A fight you start ends once everyone in it has died (6.6.3). `false`: bots go after players again as they respawn. See [When a fight ends](#when-a-fight-ends). |
 | `combat.shield-use` | `75` | How often a bot puts its shield up between its own swings, in % (0 to 100). See [Shields](#shields). |
 | `combat.mace-shield-swap` | `false` | A totem in its offhand and a shield in its pack: the shield comes out for a mace dive. See [Mace](#mace). |
 | `combat.mace-dodge` | `100` | How hard bots try to get out from under a mace dive, in % (0 to 400). The shield is left as it is. See [Mace](#mace). |
@@ -2067,6 +2092,56 @@ Building is always a last resort. A bot looks for stairs, slopes and ways round 
 | `false` | Never. Bots build without carrying blocks. |
 
 `building.blocks` lists what they build with (or prefer, carrying several). Each bot picks one when it spawns.
+
+## For developers
+
+For plugin makers whose plugin meets bots (an anticheat, stats, an economy, a death message plugin), and for anyone who wants to know exactly what a bot is.
+
+### Is this player a bot?
+
+A bot is a real server-side player: `Bukkit.getOnlinePlayers()` has it, and it joins, dies and leaves with the normal events. To tell one from a person, any of these work:
+
+| Way | Needs FightBot's classes? | Right from |
+|---|---|---|
+| `FightBotAPI.isBot(player)` | Yes | Before the join event (6.6.3) |
+| Its UUID | No | Before the join event (every version) |
+| The `fightbot` scoreboard tag | No | Before the join event (6.6.3; just after it in older versions) |
+| The `NPC` metadata | No | Before the join event (6.6.3), when `anticheat.npc-tag` puts it on |
+
+**The API** (6.6.3). Add `softdepend: [FightBot]` to your plugin.yml. It can be called from any thread:
+
+```
+import com.example.fightbot.FightBotAPI;
+
+if (Bukkit.getPluginManager().isPluginEnabled("FightBot") && FightBotAPI.isBot(player)) {
+    return;   // one of FightBot's bots
+}
+```
+
+- `isBot(Player)` is all most plugins need.
+- `isBot(UUID)` knows every bot that has joined since the server started.
+- `isBot(UUID, String name)` works it out from the two alone, for a bot on another server.
+
+**Without the API**, the UUID says it for certain:
+
+```
+UUID bot = UUID.nameUUIDFromBytes(("FightBot:" + player.getName().toLowerCase(Locale.ROOT))
+        .getBytes(StandardCharsets.UTF_8));
+boolean isBot = player.getUniqueId().equals(bot);
+```
+
+Nobody can pass for a bot with this. Mojang accounts have version 4 UUIDs, cracked players get theirs from `OfflinePlayer:<name>`, and Bedrock players get Floodgate's. So an anticheat can skip bots without letting any player through.
+
+### What a bot has, and hasn't
+
+- **No client.** Nothing answers packets: no client brand, plugin channels, keep-alive or sign and anvil replies. A check that waits for an answer has to skip bots.
+- **The address `127.0.0.1`** on every bot.
+- **Real gameplay events.** Hits, projectiles, deaths and drops fire the usual events with the bot as the player.
+- **`/fb control`.** While someone plays as a bot, they're hidden and the bot does what they do. Their hits, arrows, wind charges that hit someone and TNT they light count as the bot's, so `getKiller()` is the bot (wind charges and TNT from 6.6.3). On Paper the driver's own attack is cancelled in `PrePlayerAttackEntityEvent`, before there's a damage event at all.
+
+### Making something that controls bots
+
+That's an [extension](#extensions): a small jar FightBot loads itself, with its own API for bots, commands, menus, events and timers. The [guide](make-extension.html) goes through it step by step, with a full example.
 
 ## Problems and answers
 

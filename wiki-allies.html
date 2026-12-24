@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allies — Paper Fight Bot wiki</title>
+<meta name="description" content="Who bots won't fight, and who they protect.">
+<meta property="og:title" content="Allies — Paper Fight Bot wiki">
+<meta property="og:description" content="Who bots won't fight, and who they protect.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-allies.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Allies</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html" class="on" aria-current="page">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>An ally is a team of teams. Put two groups in one ally and they help each other.</p>
+<ol><li><code class="cmd">/fb allycreate navy</code></li><li><code class="cmd">/fb allyadd navy red</code></li><li><code class="cmd">/fb allyadd navy blue</code></li><li><code class="cmd">/fb allyfight navy Steve</code>: both groups go after Steve.</li></ol>
+<p><code class="cmd">/fb allies</code> opens the screen.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>An <strong>ally</strong> (6.4.13) is a group of groups: groups on one side, given orders with one command. Say one group of yours walks a route and another wanders about: put both in an ally, and <code class="cmd">/fb allyfight navy pirates</code> sends them all in at once.</p>
+<ul><li><strong>One side.</strong> Groups in an ally never fight each other (with <code class="cmd">groups.friendly-fire</code> off, the default), and a roaming or patrolling bot that's attacked gets help from the other groups in its ally nearby, as well as its own (<code class="cmd">allies.help-each-other</code>, on at first).</li><li><strong><code class="cmd">--ally &lt;ally&gt;</code> works wherever <code class="cmd">--group</code> does.</strong> <code class="cmd">/fb roamingfree --ally navy</code>, <code class="cmd">/fb march --ally navy</code>, <code class="cmd">/fb stop --ally navy</code>. Each group in the ally carries it out on its own, so two groups sent roaming roam as two squads.</li><li><strong>Only groups go in an ally,</strong> one ally at a time: adding a group to another ally moves it. Players come in through their groups.</li><li><strong>Patrols can hunt an ally:</strong> a route's target can be a whole ally (<code class="cmd">/fb patrollingtargetadd &lt;route&gt; --ally &lt;ally&gt;</code>). A group can't join an ally that a route it patrols is hunting.</li><li>Allies are kept with your groups, across restarts. Renaming or deleting a group changes its ally to match.</li></ul>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb allies</code></td><td>Opens the allies screen. The groups screen has an <strong>Allies</strong> button too.</td></tr><tr><td><code class="cmd">/fb allycreate &lt;ally&gt;</code></td><td>Makes an ally.</td></tr><tr><td><code class="cmd">/fb allyadd &lt;ally&gt; &lt;group&gt;</code></td><td>Puts a group in it.</td></tr><tr><td><code class="cmd">/fb allyremove &lt;ally&gt; &lt;group&gt;</code></td><td>Takes a group out.</td></tr><tr><td><code class="cmd">/fb allydel &lt;ally&gt;</code></td><td>Deletes an ally. Its groups stay, on their own.</td></tr><tr><td><code class="cmd">/fb allylist [ally]</code></td><td>Lists allies, or one ally's groups. In game, this opens the screen.</td></tr><tr><td><code class="cmd">/fb allycheck &lt;group|bot|player&gt;</code></td><td>Which ally a group is in (or a bot's or player's group).</td></tr><tr><td><code class="cmd">/fb allychange &lt;ally&gt; &lt;new name&gt;</code></td><td>Renames an ally.</td></tr><tr><td><code class="cmd">/fb allyfight &lt;ally&gt; &lt;ally|group|player|--bot &lt;bot&gt;&gt;</code></td><td>Against another ally or a group: one-on-one duels, like a group fight. Against a player or a bot: everyone goes after them.</td></tr><tr><td><code class="cmd">/fb allystop &lt;ally&gt; [ally]</code></td><td>Stops everything the ally's bots are doing, or both sides of a fight.</td></tr></tbody></table></div>
+<p><strong>In the allies screen,</strong> click an ally for its groups. From there, <strong>Add a group</strong>, <strong>Stop the ally</strong>, <strong>Roam</strong> or <strong>Patrol</strong>, each group on its own. A group's own screen has an <strong>Ally</strong> button to put it in one, move it, or take it out.</p>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">allies.help-each-other</code></td><td><code class="cmd">true</code></td><td>A roaming or patrolling bot that's attacked gets help from the other groups in its ally nearby. <code class="cmd">false</code>: only its own group.</td></tr></tbody></table></div>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-groups.html"><small>Previous</small>Groups (teams)</a><a class="next" href="wiki-roaming.html"><small>Next</small>Walking around and guarding</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reloading FightBot — Paper Fight Bot wiki</title>
+<meta name="description" content="PlugManX, /reload, and what bots do meanwhile.">
+<meta property="og:title" content="Reloading FightBot — Paper Fight Bot wiki">
+<meta property="og:description" content="PlugManX, /reload, and what bots do meanwhile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-reloading.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Reloading FightBot</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="on adv-only" aria-current="page">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>PlugManX, /reload, and what bots do meanwhile.</p>
+<p class="wiki-more">This topic is only in the Advanced version. <button type="button" class="linkish" data-level="advanced">Show it</button></p>
+</div>
+<div class="lv lv-a">
+<p>You can reload FightBot while the server keeps running, with PlugManX (<code class="cmd">/plugman reload FightBot</code>) or <code class="cmd">/reload</code>. Turning it off and on again with <code class="cmd">/plugman disable</code> and <code class="cmd">/plugman enable</code> works too.</p>
+<ul><li>Every bot is written down first and comes straight back afterwards, in the same place, with the same skin, gear, health, settings and group.</li><li>Bots carry on with what they were doing: roaming, patrolling, fighting and group fights.</li><li>Any bot body an older copy of FightBot left behind is removed first, so its name is free again.</li><li><code class="cmd">reload.keep-bots: false</code> removes the bots on a reload instead.</li></ul>
+<h2 id="server-restarts">Server restarts</h2>
+<p>Bots come back after a server restart too, and after a FightBot update, since that needs a restart.</p>
+<ul><li>As the server stops, every bot is written down. As it starts, they come back where they stood, <strong>in the world they were in</strong>, with the same inventory, skin, health, settings and group. This works on Spigot too from 6.4.3; before, a Spigot server brought none back.</li><li><strong>A world that loads late:</strong> a world plugin (Multiverse, or one that resets a world) may load its worlds a moment after FightBot starts. A bot in one of those waits, and comes back there the moment it loads. After <code class="cmd">restart.wait-for-world</code> seconds (120) without it, it comes back at the main world's spawn instead (<code class="cmd">restart.missing-world: remove</code> leaves it out). <code class="cmd">restart.missing-world: wait</code> (6.4.4) keeps it waiting however long it takes, for worlds that only load when someone goes there. The console says which bots are waiting, and for which world.</li><li><strong>A world plugin that empties a world as the server stops</strong> (Multiverse and others can) used to send the bots to the main world just before they were written down, so they came back there. Since 6.4.4 FightBot writes down where they really were, and the console names the plugin that moved them.</li><li><strong>A plugin that sends new players to spawn</strong> (EssentialsX's spawn on join, Multiverse's first spawn, lobby plugins) sees every bot coming back as a new player, and used to move it there a moment later. Since 6.4.4, for <code class="cmd">restart.hold-in-place-seconds</code> (10) after it's brought back, a bot stays where FightBot put it, and the console names the plugin, once. Since 6.6.0 that's every move another plugin makes in those seconds, wherever it sends the bot, including EssentialsX's <code class="cmd">/setspawn</code> spot and lobby spawns. Bots you spawn yourself are held for <code class="cmd">restart.stay-where-spawned-seconds</code> (3) after they join: a plugin sending one to the world spawn, or moving it a moment after it joins the way spawn-on-join plugins do, is stopped, and it stays where you spawned it (6.5.5, and 6.6.0 for the moment-after moves). A plugin moving a bot straight away on purpose, like Skript or an arena plugin, still can. <code class="cmd">0</code> turns each of these off.</li><li><strong>A world that was reset</strong> while the server was down: if a bot's spot is inside blocks now, in lava or over nothing, it comes back on top of the ground there (or at the world's spawn).</li><li><strong>After a crash:</strong> the bots are also written down every <code class="cmd">restart.save-every-seconds</code> (60), so a server that crashes, or is killed without a proper stop, still brings them back from the last time. Since 6.4.9 this is done a few bots a tick and the file is written in the background, so it no longer pauses the server.</li><li>They <strong>don't</strong> carry on with what they were doing. Fights and routes start afresh.</li><li>They come back <strong>a few at a time</strong> (<code class="cmd">restart.per-second</code>, 10), so a big army doesn't hold the startup up.</li><li>At most <strong><code class="cmd">restart.max-bots</code></strong> come back (100; <code class="cmd">0</code> means all of them). Lower it if your server struggles with lots of bots.</li><li><strong>Crash-safe:</strong> if the server goes down while bringing them back, the next start doesn't try again. It says so, and keeps them in <code class="cmd">restart-bots-failed.yml</code>.</li><li><code class="cmd">restart.keep-bots: false</code> starts every restart with no bots, as before.</li></ul>
+<h2 id="idle-bots-leave">Idle bots leave</h2>
+<p>New in 6.6.1, and off by default. Bots left with nothing to do can log out by themselves after a while, like a player gone AFK, so forgotten bots don't pile up.</p>
+<ul><li><strong>Turn it on in <code class="cmd">config.yml</code>:</strong> <code class="cmd">idle-despawn.enabled: true</code>. Only the file turns it on or off, not a command or the editors.</li><li><strong>How long:</strong> <code class="cmd">idle-despawn.after-ticks</code>, in ticks (20 ticks is a second). The default, <code class="cmd">12000</code>, is 10 minutes. 200 (10 seconds) up to 1728000 (a day).</li><li><strong>A warning first:</strong> staff (anyone with <code class="cmd">fightbot.use</code>) and the console are told before a bot leaves, <code class="cmd">idle-despawn.warning-ticks</code> before (600, 30 seconds), so there's time to give it something to do. <code class="cmd">idle-despawn.warning: false</code> turns the warning off.</li><li><strong>Only bots with nothing at all to do leave.</strong> These are always kept:</li><li>bots in a group, and so in an ally</li><li>bots on a scoreboard team</li><li>bots fighting, roaming, patrolling, walking somewhere, hunting, guarding, marching or surrounding someone, on an errand, doing an emote, being controlled or replaying</li><li>bots riding something, and bots in spectator mode</li><li>A hit starts the count again, and so does anything that gives the bot something to do.</li><li><strong>One bot:</strong> its <strong>Leaves when idle</strong> switch, in its settings menu (<code class="cmd">/fb settings &lt;bot&gt;</code>). Off keeps it however long it's idle. On lets just that one go, even with <code class="cmd">idle-despawn.enabled: false</code>.</li><li>A bot that leaves is removed like <code class="cmd">/fb remove</code>, so it doesn't come back after a restart. The console says who left, and why.</li></ul>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous adv-only" href="wiki-networks.html"><small>Previous</small>Networks: Velocity and BungeeCord</a><a class="next adv-only" href="wiki-for-developers.html"><small>Next</small>For developers</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

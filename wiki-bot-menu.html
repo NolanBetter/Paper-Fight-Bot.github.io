@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bot's own menu — Paper Fight Bot wiki</title>
+<meta name="description" content="Change one bot with buttons: how it fights, what it wears, what it does.">
+<meta property="og:title" content="A bot's own menu — Paper Fight Bot wiki">
+<meta property="og:description" content="Change one bot with buttons: how it fights, what it wears, what it does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-bot-menu.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>A bot's own menu</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html" class="on" aria-current="page">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Type <code class="cmd">/fb settings BotName</code>, or click its head in <code class="cmd">/fb list</code>.</p>
+<p>From there you can:</p>
+<ul><li>open its gear, heal it, rename it or copy it</li><li>choose how well it fights: Easy, Medium or Hard</li><li>switch things on and off, like pearls, shield, mace or elytra</li></ul>
+<p>Glowing switches are on. A switch here only changes that one bot.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Every bot has its own menu. Open it with <code class="cmd">/fb settings &lt;bot&gt;</code> or <code class="cmd">/fb edit &lt;bot&gt;</code>, or from <strong>One bot's settings</strong> in <code class="cmd">/fb settings</code>.</p>
+<p>Hover over the head at the top to see the bot's health, group, what it's doing and how many settings you've changed.</p>
+<div class="tw"><table class="two"><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Bring here</strong></td><td>Teleports the bot to you, facing the way you are.</td></tr><tr><td><strong>Go to bot</strong></td><td>Teleports you to the bot.</td></tr><tr><td><strong>Rename</strong></td><td>A dialog box (1.21.7 and newer) or a sign asks for the new name. Type <code class="cmd">random</code> for a made-up one; leave it as it is, or Cancel, to keep the name.</td></tr><tr><td><strong>Clone</strong></td><td>A copy with a random name, the same gear and the same settings. Stays open, so you can keep clicking.</td></tr><tr><td><strong>Change group</strong></td><td>Moves it to another group, or <strong>No group</strong>.</td></tr><tr><td><strong>Open gear</strong></td><td>Its inventory. Stop it first if it's busy.</td></tr><tr><td><strong>Stop</strong></td><td>Stops whatever it's doing.</td></tr><tr><td><strong>Heal</strong></td><td>Back to full health.</td></tr><tr><td><strong>Update skin</strong></td><td>One of its group's skins, a different one each click, or its own skin back if it's out of a group. See <a href="wiki-groups.html#group-skins" rel="noopener">Group skins</a>.</td></tr><tr><td><strong>Difficulty</strong></td><td>How well it fights: click for Easy, Medium, Hard; right-click puts it back on the server's level. It also shows the bot's <a href="wiki-fighting.html#fighting-styles" rel="noopener">fighting style</a>. See <a href="wiki-fighting.html#difficulty-levels" rel="noopener">Difficulty levels</a> (6.5.0).</td></tr><tr><td><strong>Roam</strong> / <strong>Patrol</strong></td><td>Sets it roaming or patrolling.</td></tr><tr><td><strong>Reset settings</strong></td><td>Every switch goes back to the server's settings.</td></tr><tr><td><strong>Remove bot</strong></td><td><strong>Shift-click</strong> to remove it, so it can't happen by accident.</td></tr></tbody></table></div>
+<p>Renaming keeps everything: skin, gear, health, settings, group and fight. Minecraft doesn't let a player change their name while they're in the world, so behind the scenes the bot is swapped for an identical one with the new name. That's why you see it "join the game".</p>
+<h2 id="per-bot-switches">Per-bot switches</h2>
+<p>Your <code class="cmd">config.yml</code> sets how every bot behaves. These switches let one bot be different from the rest.</p>
+<div class="tw"><table class="two"><thead><tr><th>Switch</th><th>What it controls</th></tr></thead><tbody><tr><td>Ender pearls</td><td>Throwing pearls to chase and to escape.</td></tr><tr><td>Cobwebs</td><td>Placing cobwebs to trap and slow players.</td></tr><tr><td>Shield</td><td>Raising its shield to block hits.</td></tr><tr><td>Shield breaking</td><td>Switching to an axe to break a raised shield.</td></tr><tr><td>Water bucket</td><td>Washing out cobwebs and clutching big falls.</td></tr><tr><td>Potions</td><td>Splashing potions for the buff.</td></tr><tr><td>Mace combat</td><td>Pearling up and diving in with a mace.</td></tr><tr><td>Fights back: players</td><td>Hitting back when a player hits it.</td></tr><tr><td>Fights back: bots</td><td>Hitting back when another bot hits it on purpose.</td></tr><tr><td>Fights back: mobs</td><td>Hitting back at a mob that attacks it, when it isn't fighting anyone.</td></tr><tr><td>Pillaring</td><td>Going straight up when you're above it.</td></tr><tr><td>Bridging</td><td>Crossing gaps and water when there's no way round.</td></tr><tr><td>Mining</td><td>Breaking blocks in its way with a pickaxe.</td></tr><tr><td>Realistic ping</td><td>A wandering ping in the tab list.</td></tr><tr><td>Bow &amp; crossbow</td><td>Shooting players out of reach.</td></tr><tr><td>Spear fighting</td><td>Jabbing and charging with a spear.</td></tr><tr><td>Elytra flying</td><td>Flying after far-off players, and fighting in the air.</td></tr><tr><td>Cart PvP</td><td>Cobwebbing players and blowing them up with a TNT minecart.</td></tr><tr><td>Crystal PvP</td><td>Placing end crystals by players and setting them off.</td></tr><tr><td>Hardcore</td><td>Staying in the game as a spectator when it dies, instead of leaving.</td></tr><tr><td>On the locator bar</td><td>Showing on players' locator bar (1.21.6+), so they can hunt it down. Off unless <code class="cmd">performance.locator-bar</code> is on.</td></tr><tr><td>Rides boats (6.4.13)</td><td>Getting into a boat it's pushed into. See <a href="wiki-fighting.html#boats" rel="noopener">Boats</a>.</td></tr><tr><td>Drops items (6.4.4)</td><td>Dropping its gear when it dies. It starts out following <code class="cmd">death.drop-items</code> and the world's keepInventory. Off, it drops nothing at all: everything it had just goes.</td></tr><tr><td>Leaves when idle (6.6.1)</td><td>Logging out by itself after a while with nothing to do. It starts out following <code class="cmd">idle-despawn.enabled</code> (off). Off keeps this bot when idle bots leave; on lets this one go even with the server setting off. See <a href="wiki-reloading.html#idle-bots-leave" rel="noopener">Idle bots leave</a>.</td></tr></tbody></table></div>
+<ul><li><strong>Glowing means on.</strong> Click to flip a switch.</li><li><strong>Right-click</strong> hands a switch back to the server, so it follows <code class="cmd">config.yml</code> again.</li><li>Changes apply the moment you click. There's no save button.</li></ul>
+<p>A bot's settings belong to that bot. They're gone when it dies (after a restart, a bot comes back with them). To keep a setup, put it in a <strong>save</strong> (below).</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-spawning.html"><small>Previous</small>Adding and removing bots</a><a class="next" href="wiki-equipment.html"><small>Next</small>Giving a bot gear</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

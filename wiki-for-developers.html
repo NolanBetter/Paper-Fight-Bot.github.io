@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For developers — Paper Fight Bot wiki</title>
+<meta name="description" content="Telling a bot from a player, the bot API, and what a bot is underneath.">
+<meta property="og:title" content="For developers — Paper Fight Bot wiki">
+<meta property="og:description" content="Telling a bot from a player, the bot API, and what a bot is underneath.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-for-developers.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>For developers</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="on adv-only" aria-current="page">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Telling a bot from a player, the bot API, and what a bot is underneath.</p>
+<p class="wiki-more">This topic is only in the Advanced version. <button type="button" class="linkish" data-level="advanced">Show it</button></p>
+</div>
+<div class="lv lv-a">
+<p>For plugin makers whose plugin meets bots (an anticheat, stats, an economy, a death message plugin), and for anyone who wants to know exactly what a bot is.</p>
+<h2 id="is-this-player-a-bot">Is this player a bot?</h2>
+<p>A bot is a real server-side player: <code class="cmd">Bukkit.getOnlinePlayers()</code> has it, and it joins, dies and leaves with the normal events. To tell one from a person, any of these work:</p>
+<div class="tw"><table><thead><tr><th>Way</th><th>Needs FightBot's classes?</th><th>Right from</th></tr></thead><tbody><tr><td><code class="cmd">FightBotAPI.isBot(player)</code></td><td>Yes</td><td>Before the join event (6.6.3)</td></tr><tr><td>Its UUID</td><td>No</td><td>Before the join event (every version)</td></tr><tr><td>The <code class="cmd">fightbot</code> scoreboard tag</td><td>No</td><td>Before the join event (6.6.3; just after it in older versions)</td></tr><tr><td>The <code class="cmd">NPC</code> metadata</td><td>No</td><td>Before the join event (6.6.3), when <code class="cmd">anticheat.npc-tag</code> puts it on</td></tr></tbody></table></div>
+<p><strong>The API</strong> (6.6.3). Add <code class="cmd">softdepend: [FightBot]</code> to your plugin.yml. It can be called from any thread:</p>
+<pre>import com.example.fightbot.FightBotAPI;
+
+if (Bukkit.getPluginManager().isPluginEnabled("FightBot") &amp;&amp; FightBotAPI.isBot(player)) {
+    return;   // one of FightBot's bots
+}</pre>
+<ul><li><code class="cmd">isBot(Player)</code> is all most plugins need.</li><li><code class="cmd">isBot(UUID)</code> knows every bot that has joined since the server started.</li><li><code class="cmd">isBot(UUID, String name)</code> works it out from the two alone, for a bot on another server.</li></ul>
+<p><strong>Without the API</strong>, the UUID says it for certain:</p>
+<pre>UUID bot = UUID.nameUUIDFromBytes(("FightBot:" + player.getName().toLowerCase(Locale.ROOT))
+        .getBytes(StandardCharsets.UTF_8));
+boolean isBot = player.getUniqueId().equals(bot);</pre>
+<p>Nobody can pass for a bot with this. Mojang accounts have version 4 UUIDs, cracked players get theirs from <code class="cmd">OfflinePlayer:&lt;name&gt;</code>, and Bedrock players get Floodgate's. So an anticheat can skip bots without letting any player through.</p>
+<h2 id="what-a-bot-has-and-hasn-t">What a bot has, and hasn't</h2>
+<ul><li><strong>No client.</strong> Nothing answers packets: no client brand, plugin channels, keep-alive or sign and anvil replies. A check that waits for an answer has to skip bots.</li><li><strong>The address <code class="cmd">127.0.0.1</code></strong> on every bot.</li><li><strong>Real gameplay events.</strong> Hits, projectiles, deaths and drops fire the usual events with the bot as the player.</li><li><strong><code class="cmd">/fb control</code>.</strong> While someone plays as a bot, they're hidden and the bot does what they do. Their hits, arrows, wind charges that hit someone and TNT they light count as the bot's, so <code class="cmd">getKiller()</code> is the bot (wind charges and TNT from 6.6.3). On Paper the driver's own attack is cancelled in <code class="cmd">PrePlayerAttackEntityEvent</code>, before there's a damage event at all.</li></ul>
+<h2 id="making-something-that-controls-bots">Making something that controls bots</h2>
+<p>That's an <a href="wiki-extensions.html" rel="noopener">extension</a>: a small jar FightBot loads itself, with its own API for bots, commands, menus, events and timers. The <a href="make-extension.html" rel="noopener">guide</a> goes through it step by step, with a full example.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous adv-only" href="wiki-reloading.html"><small>Previous</small>Reloading FightBot</a><span></span></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names — Paper Fight Bot wiki</title>
+<meta name="description" content="Pick names yourself, or let FightBot do it.">
+<meta property="og:title" content="Names — Paper Fight Bot wiki">
+<meta property="og:description" content="Pick names yourself, or let FightBot do it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-names.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Names</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html" class="on" aria-current="page">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Bots get names that look like real players' names, like <code class="cmd">SleepyPanda</code> or <code class="cmd">itz_ava</code>.</p>
+<p><strong>Your own names:</strong> put them in <code class="cmd">plugins/FightBot/botnames.yml</code> and set <code class="cmd">identity.name-source</code> to <code class="cmd">file</code> in <code class="cmd">/fb settings</code>.</p>
+<p><strong>One bot:</strong> <code class="cmd">/fb spawn --name Bob</code>, or rename it later in its menu.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Choose how <code class="cmd">--random</code> names are made with <code class="cmd">identity.name-source</code>:</p>
+<div class="tw"><table class="two"><thead><tr><th>Setting</th><th>Names</th></tr></thead><tbody><tr><td><code class="cmd">random</code></td><td>Made-up names that look like real players' names, like <code class="cmd">jake2011</code>, <code class="cmd">SleepyPanda</code>, <code class="cmd">itz_ava</code> or <code class="cmd">NoahPlays</code>. Never a short "rare" name. This is the default.</td></tr><tr><td><code class="cmd">file</code></td><td>Picked from <code class="cmd">botnames.yml</code>.</td></tr><tr><td><code class="cmd">numbers</code></td><td>Numbered names, from <code class="cmd">identity.number-format</code>.</td></tr></tbody></table></div>
+<p>Number patterns use <code class="cmd">%&lt;digits&gt;n</code> for one random character from those digits, and you can chain them. For example, <code class="cmd">Bot%01n%01n</code> gives <code class="cmd">Bot00</code>, <code class="cmd">Bot01</code>, <code class="cmd">Bot10</code> or <code class="cmd">Bot11</code>. Watch how many names a pattern can make: <code class="cmd">%01n</code> only has two, so a third bot gets a made-up name instead, and FightBot tells you why. The older style also works: <code class="cmd">%03d</code> gives a random number padded to three digits, like <code class="cmd">042</code> or <code class="cmd">517</code>.</p>
+<p>With <code class="cmd">file</code>, if <code class="cmd">botnames.yml</code> is empty or every name in it is taken, bots get made-up names, and FightBot says so in chat.</p>
+<p><code class="cmd">identity.protect-real-names</code> (on by default) stops bots taking the name of anyone who has played on your server. Turn it off to let bots use those names too, for example on a scripted server. Online players, AuthMe and nLogin accounts, and banned names are still off-limits.</p>
+<h2 id="names-for-a-group">Names for a group</h2>
+<p>New in 6.6.0. A group can have names of its own: put a <code class="cmd">botnames.txt</code> in its folder, <code class="cmd">plugins/FightBot/skins/groups/&lt;group&gt;/</code>, one name a line (3 to 16 letters, numbers and <code class="cmd">_</code>). <code class="cmd">/fb spawn 5 --group red</code> then names the bots from it, in a random order. When every name in it is taken, the rest get the usual names, and FightBot says so in chat. Names that aren't allowed are skipped, and the console says which.</p>
+<h2 id="returning-players">Returning players</h2>
+<p>Every bot joins as a newcomer at first, so plugins that greet first-time players or send them to a first-join spawn world treat it as one every time. Turn on <code class="cmd">identity.returning-players</code> (6.4.10, off at first) and <strong>a bot whose name has been on your server before joins as a returning player</strong>: ArenaBot spawned again is a player coming back, not a new one. Multiverse's first-spawn, EssentialsSpawn's newbie spawn and "welcome to the server" messages then leave it alone.</p>
+<ul><li>Its gear, position and the rest still start fresh: only "has played before" changes.</li><li>The names that have joined are kept in <code class="cmd">plugins/FightBot/returning.yml</code>. Take one out to have it join as new again. Names from before 6.4.10 are found in the server's own list of who has joined.</li></ul>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-skins.html"><small>Previous</small>Skins</a><a class="next" href="wiki-kicks-and-bans.html"><small>Next</small>Kicking and banning bots</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

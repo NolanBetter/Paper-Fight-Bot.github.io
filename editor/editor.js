@@ -188,7 +188,7 @@ function showEnds() {
 }
 
 // ------------------------------------------------------ the owner's lock
-/* fightmc.xyz can be put behind a curtain from its Edit pages screen while
+/* fightmc.xyz can be put behind a curtain from its Lock the site screen while
    something is being changed — a FightBot release the site has to catch up
    with, say. One GET of a public document says so: no sign in, no Firebase
    SDK on this page, and nothing of the link is sent. The ids below are the
