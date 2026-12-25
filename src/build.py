@@ -19,6 +19,7 @@ Writes
 Nothing is edited on the site itself any more (6.6.3): the pages are what
 these files say. Change a file, run this, push.
 """
+import zipfile
 import json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -137,6 +138,21 @@ def esc_text(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def source_of(path):
+    """Every file in one of the example zips, each folded up under its name: what's
+    on the page is always what the download holds."""
+    files = []
+    with zipfile.ZipFile(SITE / path) as z:
+        for n in z.namelist():
+            if not n.endswith("/"):
+                files.append((n.split("/", 1)[1], z.read(n).decode("utf-8")))
+    main = re.search(r"^main:\s*(\S+)", next(t for n, t in files if n.endswith((".yml"))), re.M).group(1).split(".")[-1]
+    files.sort(key=lambda f: (0 if f[0].endswith("/" + main + ".java") else 1 if f[0].endswith(".yml") else 2 if f[0].endswith(".java") else 3, f[0]))
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return "\n".join('<details class="code-file"%s><summary>%s</summary><pre>%s</pre></details>' % (
+        " open" if k == 0 else "", esc(n.split("/")[-1]), esc(t.rstrip("\n"))) for k, (n, t) in enumerate(files))
+
+
 def md_to_html(md, shift=1, resolve=None):
     """The small Markdown the site uses, matching assets/md.js: headings,
     tables, lists, quotes, code fences, and bold/italic/code/links."""
@@ -174,6 +190,8 @@ def md_to_html(md, shift=1, resolve=None):
             while i < len(lines) and not lines[i].startswith("```"):
                 body.append(esc(lines[i])); i += 1
             html.append("<pre>%s</pre>" % "\n".join(body))
+        elif re.match(r"^\{\{source (\S+)\}\}$", line):
+            html.append(source_of(re.match(r"^\{\{source (\S+)\}\}$", line).group(1)))
         elif re.match(r"^\s*\|.*\|\s*$", line) and i + 1 < len(lines) \
                 and re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[i + 1]):
             head = cells(line); i += 2
@@ -235,6 +253,7 @@ FILES = {
     "emotes-and-player-models": "emotes-and-models", "the-web-editor": "web-editor",
     "networks-velocity-and-bungeecord": "networks", "reloading-fightbot-plugmanx-reload": "reloading",
     "the-config": "config", "problems-and-answers": "problems",
+    "the-plugin-api": "plugin-api", "making-an-extension": "making-an-extension",
 }
 # Topics only the Advanced wiki has, in order: {id: (title, one line about it)}.
 ADVANCED = {
@@ -242,7 +261,9 @@ ADVANCED = {
     "every-setting": ("Every setting", "Every setting in config.yml, with its default and what it does."),
     "networks-velocity-and-bungeecord": ("Networks: Velocity and BungeeCord", "Bots across several servers, and moving them between servers."),
     "reloading-fightbot-plugmanx-reload": ("Reloading FightBot", "PlugManX, /reload, and what bots do meanwhile."),
-    "for-developers": ("For developers", "Telling a bot from a player, the bot API, and what a bot is underneath."),
+    "for-developers": ("For developers", "Plugin or extension, telling a bot from a player, and what a bot is underneath."),
+    "the-plugin-api": ("The plugin API", "Control bots from your own plugin: their items, moving, fighting and events, with a full example."),
+    "making-an-extension": ("Making an extension", "How extensions work, every tool they can use, and the complete example."),
 }
 
 
@@ -335,6 +356,7 @@ def simple_ids(html):
 
 
 def strip_tags(html):
+    html = re.sub(r'<details class="code-file".*?</details>', "", html, flags=re.S)   # (the search needn't know every line of the examples)
     t = re.sub(r"</(?:td|th|p|li|h\d)>", " ", html)
     t = re.sub(r"<[^>]+>", "", t)
     for a, b in (("&lt;", "<"), ("&gt;", ">"), ("&amp;", "&")):
@@ -418,8 +440,8 @@ def write_wiki(sections):
         if t["body"]:
             body += '<div class="lv lv-s">\n%s\n<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>\n</div>\n' % simple_ids(md_to_html(t["body"], resolve=res))
         else:
-            body += '<div class="lv lv-s">\n<p>%s</p>\n<p class="wiki-more">This topic is only in the Advanced version. <button type="button" class="linkish" data-level="advanced">Show it</button></p>\n</div>\n' % esc_text(t["about"])
-        body += '<div class="lv lv-a">\n%s%s\n</div>' % (toc, a)
+            pass      # only in the Advanced wiki: this page shows it whichever version is picked
+        body += '<div class="%s">\n%s%s\n</div>' % ("lv lv-a" if t["body"] else "lv-only", toc, a)
 
         def step(d, word):
             k = n + d
@@ -453,6 +475,8 @@ def write_wiki(sections):
         # two columns stack on a phone, where the second one would be off the screen
         main = re.sub(r'<table>(?=<thead><tr><th>[^\n]*?</th><th>[^\n]*?</th></tr></thead>)(?!<thead><tr>(?:<th>(?:(?!</th>).)*</th>){3})',
                       '<table class="two">', main)
+        if not t["body"]:      # ...and nothing on it is hidden in Simple
+            main = main.replace(' class="adv-only"', "").replace(" adv-only", "").replace("adv-only ", "")
         (SITE / t["page"]).write_text(shell(t["title"], t["about"], t["page"], main))
 
         # for the search box

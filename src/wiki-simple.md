@@ -272,6 +272,8 @@ Extensions give bots new things to do, like dancing.
 
 `/fb extensions` turns them on and off. Only use ones from people you trust.
 
+Want to make one yourself? See [Making an extension](#making-an-extension).
+
 <!-- topic: other-plugins -->
 <!-- about: What works with FightBot, and what to do about anticheats. -->
 ## Using other plugins

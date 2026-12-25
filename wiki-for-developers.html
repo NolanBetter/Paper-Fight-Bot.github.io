@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For developers — Paper Fight Bot wiki</title>
-<meta name="description" content="Telling a bot from a player, the bot API, and what a bot is underneath.">
+<meta name="description" content="Plugin or extension, telling a bot from a player, and what a bot is underneath.">
 <meta property="og:title" content="For developers — Paper Fight Bot wiki">
-<meta property="og:description" content="Telling a bot from a player, the bot API, and what a bot is underneath.">
+<meta property="og:description" content="Plugin or extension, telling a bot from a player, and what a bot is underneath.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fightmc.xyz/wiki-for-developers.html">
 <meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
@@ -97,21 +97,21 @@
           <a href="wiki-other-plugins.html">Using other plugins</a>
           <a href="wiki-updates.html">Updates</a>
           <a href="wiki-problems.html">Something's wrong</a>
-          <span class="wiki-group adv-only">Advanced</span>
-          <a href="wiki-config.html" class="adv-only">The config file</a>
-          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
-          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
-          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
-          <a href="wiki-for-developers.html" class="on adv-only" aria-current="page">For developers</a>
+          <span class="wiki-group">Advanced</span>
+          <a href="wiki-config.html">The config file</a>
+          <a href="wiki-every-setting.html">Every setting</a>
+          <a href="wiki-networks.html">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="on" aria-current="page">For developers</a>
+          <a href="wiki-plugin-api.html">The plugin API</a>
+          <a href="wiki-making-an-extension.html">Making an extension</a>
       </nav>
 
       <div class="wiki-body" id="wikiBody">
-<div class="lv lv-s">
-<p>Telling a bot from a player, the bot API, and what a bot is underneath.</p>
-<p class="wiki-more">This topic is only in the Advanced version. <button type="button" class="linkish" data-level="advanced">Show it</button></p>
-</div>
-<div class="lv lv-a">
-<p>For plugin makers whose plugin meets bots (an anticheat, stats, an economy, a death message plugin), and for anyone who wants to know exactly what a bot is.</p>
+<div class="lv-only">
+<p>There are two ways to build on FightBot. This page has the basics for both, and what a bot is underneath.</p>
+<div class="tw"><table class="two"><thead><tr><th>You want to...</th><th>Use</th></tr></thead><tbody><tr><td>Have your own plugin control bots: move them, fill their packs, start and stop fights</td><td><a href="wiki-plugin-api.html" rel="noopener">The plugin API</a></td></tr><tr><td>Make an add-on for bots that any server can drop in safely</td><td><a href="wiki-making-an-extension.html" rel="noopener">An extension</a></td></tr><tr><td>Only tell bots from players (an anticheat, stats, an economy)</td><td><code class="cmd">FightBotAPI.isBot(player)</code>, below</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th></th><th>Plugin API</th><th>Extension</th></tr></thead><tbody><tr><td><strong>Goes in</strong></td><td><code class="cmd">plugins/</code></td><td><code class="cmd">plugins/FightBot/extensions/</code></td></tr><tr><td><strong>Can use</strong></td><td>Everything a plugin can</td><td>Only FightBot's tools and safe Java</td></tr><tr><td><strong>Bots' items</strong></td><td>Read and change them</td><td>Put on kits</td></tr><tr><td><strong>Internet and files</strong></td><td>Yes</td><td>No</td></tr><tr><td><strong>Checked by FightBot before it runs</strong></td><td>No</td><td>Yes, every class</td></tr><tr><td><strong>Since</strong></td><td>6.6.3</td><td>6.6.0</td></tr></tbody></table></div>
 <h2 id="is-this-player-a-bot">Is this player a bot?</h2>
 <p>A bot is a real server-side player: <code class="cmd">Bukkit.getOnlinePlayers()</code> has it, and it joins, dies and leaves with the normal events. To tell one from a person, any of these work:</p>
 <div class="tw"><table><thead><tr><th>Way</th><th>Needs FightBot's classes?</th><th>Right from</th></tr></thead><tbody><tr><td><code class="cmd">FightBotAPI.isBot(player)</code></td><td>Yes</td><td>Before the join event (6.6.3)</td></tr><tr><td>Its UUID</td><td>No</td><td>Before the join event (every version)</td></tr><tr><td>The <code class="cmd">fightbot</code> scoreboard tag</td><td>No</td><td>Before the join event (6.6.3; just after it in older versions)</td></tr><tr><td>The <code class="cmd">NPC</code> metadata</td><td>No</td><td>Before the join event (6.6.3), when <code class="cmd">anticheat.npc-tag</code> puts it on</td></tr></tbody></table></div>
@@ -129,10 +129,8 @@ boolean isBot = player.getUniqueId().equals(bot);</pre>
 <p>Nobody can pass for a bot with this. Mojang accounts have version 4 UUIDs, cracked players get theirs from <code class="cmd">OfflinePlayer:&lt;name&gt;</code>, and Bedrock players get Floodgate's. So an anticheat can skip bots without letting any player through.</p>
 <h2 id="what-a-bot-has-and-hasn-t">What a bot has, and hasn't</h2>
 <ul><li><strong>No client.</strong> Nothing answers packets: no client brand, plugin channels, keep-alive or sign and anvil replies. A check that waits for an answer has to skip bots.</li><li><strong>The address <code class="cmd">127.0.0.1</code></strong> on every bot.</li><li><strong>Real gameplay events.</strong> Hits, projectiles, deaths and drops fire the usual events with the bot as the player.</li><li><strong><code class="cmd">/fb control</code>.</strong> While someone plays as a bot, they're hidden and the bot does what they do. Their hits, arrows, wind charges that hit someone and TNT they light count as the bot's, so <code class="cmd">getKiller()</code> is the bot (wind charges and TNT from 6.6.3). On Paper the driver's own attack is cancelled in <code class="cmd">PrePlayerAttackEntityEvent</code>, before there's a damage event at all.</li></ul>
-<h2 id="making-something-that-controls-bots">Making something that controls bots</h2>
-<p>That's an <a href="wiki-extensions.html" rel="noopener">extension</a>: a small jar FightBot loads itself, with its own API for bots, commands, menus, events and timers. The <a href="make-extension.html" rel="noopener">guide</a> goes through it step by step, with a full example.</p>
 </div>
-        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous adv-only" href="wiki-reloading.html"><small>Previous</small>Reloading FightBot</a><span></span></nav>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-reloading.html"><small>Previous</small>Reloading FightBot</a><a class="next" href="wiki-plugin-api.html"><small>Next</small>The plugin API</a></nav>
       </div>
     </div>
   </div>

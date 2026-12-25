@@ -19,6 +19,7 @@ modules. Only the wiki, FAQ and troubleshooting pages are built, by `src/build.p
     reports.html    your reports, and the reply threads
     admin.html      owner only, locks the site
     account.html    sign in and register
+    make-extension.html  sends old links to the wiki's Making an extension
     404.html        GitHub Pages 404
     CNAME           custom domain
     .nojekyll       stops Pages ignoring files starting with _
@@ -124,6 +125,8 @@ writes `wiki.html`, a `wiki-<topic>.html` for each topic, the two
   remembers it. A link to a heading only Advanced has shows that version.
 - The `<!-- id: x -->` above each FAQ question is what `faq.html#x` links to, so
   keep ids even when the wording changes.
+- `{{source assets/downloads/x.zip}}` on a line of its own puts every file of an
+  example zip on the page, folded up, so the page always matches the download.
 - `FIXES` at the top of the script holds corrections to the wiki's text. Each must
   still match or the script stops.
 

@@ -97,20 +97,18 @@
           <a href="wiki-other-plugins.html">Using other plugins</a>
           <a href="wiki-updates.html">Updates</a>
           <a href="wiki-problems.html">Something's wrong</a>
-          <span class="wiki-group adv-only">Advanced</span>
-          <a href="wiki-config.html" class="on adv-only" aria-current="page">The config file</a>
-          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
-          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
-          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
-          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <span class="wiki-group">Advanced</span>
+          <a href="wiki-config.html" class="on" aria-current="page">The config file</a>
+          <a href="wiki-every-setting.html">Every setting</a>
+          <a href="wiki-networks.html">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html">Reloading FightBot</a>
+          <a href="wiki-for-developers.html">For developers</a>
+          <a href="wiki-plugin-api.html">The plugin API</a>
+          <a href="wiki-making-an-extension.html">Making an extension</a>
       </nav>
 
       <div class="wiki-body" id="wikiBody">
-<div class="lv lv-s">
-<p>How config.yml works, the settings most servers change, and performance.</p>
-<p class="wiki-more">This topic is only in the Advanced version. <button type="button" class="linkish" data-level="advanced">Show it</button></p>
-</div>
-<div class="lv lv-a">
+<div class="lv-only">
 <nav class="wiki-toc" aria-label="On this page"><b>On this page</b><a href="#updating">Updating</a><a href="#handy-settings">Handy settings</a><a href="#performance">Performance</a><a href="#the-bot-limit">The bot limit</a><a href="#low-fps-in-a-crowd">Low FPS in a crowd</a><a href="#building">Building</a></nav>
 <p>FightBot keeps its files in <code class="cmd">plugins/FightBot/</code>:</p>
 <div class="tw"><table class="two"><thead><tr><th>File or folder</th><th>What's in it</th></tr></thead><tbody><tr><td><code class="cmd">config.yml</code></td><td>Everything you can change: health, speed, damage, combat, building, mining, skins, names, ping and more. Every option is explained inside, in eight groups (see below).</td></tr><tr><td><code class="cmd">botnames.yml</code></td><td>The name list, for <code class="cmd">name-source: file</code>.</td></tr><tr><td><code class="cmd">data.yml</code></td><td>Your saves, kits, groups and routes. Keep it when you update.</td></tr><tr><td><code class="cmd">skins/</code></td><td>Your skin images, and a cache of signed and downloaded skins.</td></tr><tr><td><code class="cmd">voice/</code></td><td>Your own voice lines (<code class="cmd">.mp3</code>, <code class="cmd">.wav</code>), and <code class="cmd">plays.log</code>.</td></tr><tr><td><code class="cmd">debug/</code></td><td>Debug logs, if you turn them on.</td></tr><tr><td><code class="cmd">reload-bots.yml</code></td><td>The bots, written down during a plugin reload. It's gone again once they're all back.</td></tr><tr><td><code class="cmd">old-configs/</code></td><td>Backups made when your config was updated.</td></tr></tbody></table></div>
@@ -148,7 +146,7 @@
 <div class="tw"><table class="two"><thead><tr><th>Value</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">kit</code> (default)</td><td>Once a bot has been given anything (a kit, gear), it only builds with blocks it carries. A bot with an empty inventory builds as it always has.</td></tr><tr><td><code class="cmd">true</code></td><td>Always. A bot carrying nothing builds nothing.</td></tr><tr><td><code class="cmd">false</code></td><td>Never. Bots build without carrying blocks.</td></tr></tbody></table></div>
 <p><code class="cmd">building.blocks</code> lists what they build with (or prefer, carrying several). Each bot picks one when it spawns.</p>
 </div>
-        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-problems.html"><small>Previous</small>Something's wrong</a><a class="next adv-only" href="wiki-every-setting.html"><small>Next</small>Every setting</a></nav>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-problems.html"><small>Previous</small>Something's wrong</a><a class="next" href="wiki-every-setting.html"><small>Next</small>Every setting</a></nav>
       </div>
     </div>
   </div>

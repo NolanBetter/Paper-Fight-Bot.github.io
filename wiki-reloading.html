@@ -97,20 +97,18 @@
           <a href="wiki-other-plugins.html">Using other plugins</a>
           <a href="wiki-updates.html">Updates</a>
           <a href="wiki-problems.html">Something's wrong</a>
-          <span class="wiki-group adv-only">Advanced</span>
-          <a href="wiki-config.html" class="adv-only">The config file</a>
-          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
-          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
-          <a href="wiki-reloading.html" class="on adv-only" aria-current="page">Reloading FightBot</a>
-          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <span class="wiki-group">Advanced</span>
+          <a href="wiki-config.html">The config file</a>
+          <a href="wiki-every-setting.html">Every setting</a>
+          <a href="wiki-networks.html">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="on" aria-current="page">Reloading FightBot</a>
+          <a href="wiki-for-developers.html">For developers</a>
+          <a href="wiki-plugin-api.html">The plugin API</a>
+          <a href="wiki-making-an-extension.html">Making an extension</a>
       </nav>
 
       <div class="wiki-body" id="wikiBody">
-<div class="lv lv-s">
-<p>PlugManX, /reload, and what bots do meanwhile.</p>
-<p class="wiki-more">This topic is only in the Advanced version. <button type="button" class="linkish" data-level="advanced">Show it</button></p>
-</div>
-<div class="lv lv-a">
+<div class="lv-only">
 <p>You can reload FightBot while the server keeps running, with PlugManX (<code class="cmd">/plugman reload FightBot</code>) or <code class="cmd">/reload</code>. Turning it off and on again with <code class="cmd">/plugman disable</code> and <code class="cmd">/plugman enable</code> works too.</p>
 <ul><li>Every bot is written down first and comes straight back afterwards, in the same place, with the same skin, gear, health, settings and group.</li><li>Bots carry on with what they were doing: roaming, patrolling, fighting and group fights.</li><li>Any bot body an older copy of FightBot left behind is removed first, so its name is free again.</li><li><code class="cmd">reload.keep-bots: false</code> removes the bots on a reload instead.</li></ul>
 <h2 id="server-restarts">Server restarts</h2>
@@ -120,7 +118,7 @@
 <p>New in 6.6.1, and off by default. Bots left with nothing to do can log out by themselves after a while, like a player gone AFK, so forgotten bots don't pile up.</p>
 <ul><li><strong>Turn it on in <code class="cmd">config.yml</code>:</strong> <code class="cmd">idle-despawn.enabled: true</code>. Only the file turns it on or off, not a command or the editors.</li><li><strong>How long:</strong> <code class="cmd">idle-despawn.after-ticks</code>, in ticks (20 ticks is a second). The default, <code class="cmd">12000</code>, is 10 minutes. 200 (10 seconds) up to 1728000 (a day).</li><li><strong>A warning first:</strong> staff (anyone with <code class="cmd">fightbot.use</code>) and the console are told before a bot leaves, <code class="cmd">idle-despawn.warning-ticks</code> before (600, 30 seconds), so there's time to give it something to do. <code class="cmd">idle-despawn.warning: false</code> turns the warning off.</li><li><strong>Only bots with nothing at all to do leave.</strong> These are always kept:</li><li>bots in a group, and so in an ally</li><li>bots on a scoreboard team</li><li>bots fighting, roaming, patrolling, walking somewhere, hunting, guarding, marching or surrounding someone, on an errand, doing an emote, being controlled or replaying</li><li>bots riding something, and bots in spectator mode</li><li>A hit starts the count again, and so does anything that gives the bot something to do.</li><li><strong>One bot:</strong> its <strong>Leaves when idle</strong> switch, in its settings menu (<code class="cmd">/fb settings &lt;bot&gt;</code>). Off keeps it however long it's idle. On lets just that one go, even with <code class="cmd">idle-despawn.enabled: false</code>.</li><li>A bot that leaves is removed like <code class="cmd">/fb remove</code>, so it doesn't come back after a restart. The console says who left, and why.</li></ul>
 </div>
-        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous adv-only" href="wiki-networks.html"><small>Previous</small>Networks: Velocity and BungeeCord</a><a class="next adv-only" href="wiki-for-developers.html"><small>Next</small>For developers</a></nav>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-networks.html"><small>Previous</small>Networks: Velocity and BungeeCord</a><a class="next" href="wiki-for-developers.html"><small>Next</small>For developers</a></nav>
       </div>
     </div>
   </div>

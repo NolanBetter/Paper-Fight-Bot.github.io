@@ -103,6 +103,8 @@
           <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
           <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
           <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
       </nav>
 
       <div class="wiki-body" id="wikiBody">
@@ -110,6 +112,7 @@
 <p>Extensions give bots new things to do, like dancing.</p>
 <ol><li>Put the extension's <code class="cmd">.jar</code> in <code class="cmd">plugins/FightBot/extensions/</code>.</li><li>Type <code class="cmd">/fb extensions reload</code>.</li></ol>
 <p><code class="cmd">/fb extensions</code> turns them on and off. Only use ones from people you trust.</p>
+<p>Want to make one yourself? See <a href="wiki-making-an-extension.html" rel="noopener">Making an extension</a>.</p>
 <p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
 </div>
 <div class="lv lv-a">
@@ -118,7 +121,7 @@
 <p><strong>What an extension can do:</strong> control bots, add its own <code class="cmd">/fb</code> commands, show menus, particles, sounds and harmless fireworks, react when players join, chat or hit a bot, run timers, and keep a few values of its own.</p>
 <p><strong>What it can't:</strong> reach the internet, read or write files, change FightBot's config, skins or models, download or install anything, or touch other plugins or the server. FightBot checks every class in a jar before any of it runs and refuses one that tries; the console says what it used. Each extension also runs in a space of its own, can spawn at most <code class="cmd">extensions.max-bots-each</code> bots (50), and is turned off if it has 20 errors in a minute.</p>
 <p><strong>The watchdog (6.6.2).</strong> An extension that holds up the server's main thread for <code class="cmd">extensions.watchdog.hold-ms</code> (<code class="cmd">200</code>) or more in one go is named in the console and to staff, with what it was doing. Doing it <code class="cmd">strikes</code> (<code class="cmd">3</code>) times within <code class="cmd">within-minutes</code> (<code class="cmd">5</code>) turns it off, and it stays off, restarts included, until <code class="cmd">/fb extensions on &lt;id&gt;</code>. <code class="cmd">strikes: 0</code> only ever names it.</p>
-<ul><li>Using an extension's commands needs <code class="cmd">fightbot.extension.&lt;id&gt;</code> (or <code class="cmd">fightbot.extensions</code> for all of them). Turning extensions on and off needs <code class="cmd">fightbot.extensions</code>. Ops have both.</li><li><code class="cmd">extensions.enabled: false</code> turns every extension off.</li><li>The web editor's Extensions tab lists them too, with a switch for each. Nothing is ever downloaded for you: an extension only gets onto your server when you put it in that folder.</li><li><strong>Making one:</strong> see <a href="https://www.fightmc.xyz/make-extension.html" rel="noopener">Making an extension</a> on fightmc.xyz, with every tool an extension can use and two examples: Dance Party, and the Example Extension, which uses every tool (<code class="cmd">/fb example</code>).</li><li><strong>Bots aren't players to an extension</strong> (6.6.1). An extension is told when a real player joins, leaves or dies, never a bot. When a bot dies, it hears about that separately, whoever killed it.</li></ul>
+<ul><li>Using an extension's commands needs <code class="cmd">fightbot.extension.&lt;id&gt;</code> (or <code class="cmd">fightbot.extensions</code> for all of them). Turning extensions on and off needs <code class="cmd">fightbot.extensions</code>. Ops have both.</li><li><code class="cmd">extensions.enabled: false</code> turns every extension off.</li><li>The web editor's Extensions tab lists them too, with a switch for each. Nothing is ever downloaded for you: an extension only gets onto your server when you put it in that folder.</li><li><strong>Making one:</strong> see <a href="wiki-making-an-extension.html" rel="noopener">Making an extension</a>, with every tool an extension can use and two examples: Dance Party, and the Example Extension, which uses every tool (<code class="cmd">/fb example</code>).</li><li><strong>Bots aren't players to an extension</strong> (6.6.1). An extension is told when a real player joins, leaves or dies, never a bot. When a bot dies, it hears about that separately, whoever killed it.</li></ul>
 </div>
         <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-web-editor.html"><small>Previous</small>Changing settings in your browser</a><a class="next" href="wiki-other-plugins.html"><small>Next</small>Using other plugins</a></nav>
       </div>

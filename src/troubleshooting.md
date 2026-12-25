@@ -147,7 +147,7 @@ Bots are real players, so the server lists them like anyone else, each with its 
 
 FightBot checks every class in an extension's jar before any of it runs. It refuses a jar that could reach the internet, read or write files, change FightBot's config, skins or models, or touch other plugins or the server, and the console names each class and what it used. Nothing in a refused jar runs, so your server is safe.
 
-If the extension is one you trust, ask whoever made it for a version that doesn't use those things. If you made it, take that part out and build it again: [Making an extension](make-extension.html#refused) shows what an extension can use. `/fb extensions info <id>` shows the reasons again.
+If the extension is one you trust, ask whoever made it for a version that doesn't use those things. If you made it, take that part out and build it again: [Making an extension](wiki-making-an-extension.html#when-a-jar-is-refused) shows what an extension can use. `/fb extensions info <id>` shows the reasons again.
 
 <!-- id: extension-command -->
 ## An extension's command says "You need fightbot.extension..."

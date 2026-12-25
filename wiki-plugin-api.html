@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The plugin API — Paper Fight Bot wiki</title>
+<meta name="description" content="Control bots from your own plugin: their items, moving, fighting and events, with a full example.">
+<meta property="og:title" content="The plugin API — Paper Fight Bot wiki">
+<meta property="og:description" content="Control bots from your own plugin: their items, moving, fighting and events, with a full example.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-plugin-api.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>The plugin API</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group">Advanced</span>
+          <a href="wiki-config.html">The config file</a>
+          <a href="wiki-every-setting.html">Every setting</a>
+          <a href="wiki-networks.html">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html">Reloading FightBot</a>
+          <a href="wiki-for-developers.html">For developers</a>
+          <a href="wiki-plugin-api.html" class="on" aria-current="page">The plugin API</a>
+          <a href="wiki-making-an-extension.html">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv-only">
+<nav class="wiki-toc" aria-label="On this page"><b>On this page</b><a href="#setting-it-up">Setting it up</a><a href="#finding-and-spawning-bots">Finding and spawning bots</a><a href="#its-items">Its items</a><a href="#moving-it">Moving it</a><a href="#its-hands">Its hands</a><a href="#fighting">Fighting</a><a href="#events">Events</a><a href="#sharing-a-bot-with-fightbot">Sharing a bot with FightBot</a><a href="#a-full-example-plugin">A full example plugin</a></nav>
+<p>New in 6.6.3. A Java API for ordinary Paper and Spigot plugins: read and change what a bot carries, move it, start and stop fights, and get told when something happens. It's local, so there's no key and nothing to sign up for.</p>
+<p>Your plugin decides what a bot does with its day; FightBot does the fighting, with exactly the items the bot has. The <a href="#a-full-example-plugin" rel="noopener">full example</a> further down does just that.</p>
+<h2 id="setting-it-up">Setting it up</h2>
+<p>In your <code class="cmd">build.gradle.kts</code>. FightBot is <code class="cmd">compileOnly</code>, because the server already has it:</p>
+<pre>repositories {
+    maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://api.modrinth.com/maven")
+}
+dependencies {
+    compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    compileOnly("maven.modrinth:paper-fight-bot:6.6.3")
+    // or a jar you downloaded: compileOnly(files("libs/FightBot-6.6.3.jar"))
+}</pre>
+<p>In your <code class="cmd">plugin.yml</code>, one of these:</p>
+<pre>depend: [FightBot]        # yours needs FightBot
+softdepend: [FightBot]    # yours works without it: check isPluginEnabled("FightBot") first</pre>
+<p>Then:</p>
+<pre>import com.example.fightbot.*;
+
+BotHandle bot = FightBotAPI.getBot(player);        // null for a real player
+if (bot != null) {
+    bot.give(new ItemStack(Material.DIAMOND_SWORD));
+    bot.walkTo(home);
+    bot.fight(enemy);
+}</pre>
+<blockquote><strong>Use it on the main thread.</strong> Everything but <code class="cmd">isBot</code> throws an <code class="cmd">IllegalStateException</code> anywhere else. From another thread, wrap it in <code class="cmd">Bukkit.getScheduler().runTask(plugin, () -&gt; ...)</code>.</blockquote>
+<h2 id="finding-and-spawning-bots">Finding and spawning bots</h2>
+<div class="tw"><table class="two"><thead><tr><th><code class="cmd">FightBotAPI.</code></th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">isBot(player)</code>, <code class="cmd">isBot(uuid)</code>, <code class="cmd">isBot(uuid, name)</code></td><td>Is it a bot? From any thread, and right from before the join event</td></tr><tr><td><code class="cmd">getBot(player)</code>, <code class="cmd">getBot(name)</code></td><td>The bot, or null</td></tr><tr><td><code class="cmd">getBots()</code></td><td>Every bot in the game now</td></tr><tr><td><code class="cmd">spawn(name, location)</code></td><td>A new bot. <code class="cmd">null</code> as the name picks one. Gives null if it couldn't: the name's taken, the server's full, or <code class="cmd">performance.max-bots</code> is reached</td></tr><tr><td><code class="cmd">isReady()</code>, <code class="cmd">getVersion()</code>, <code class="cmd">API_VERSION</code></td><td>FightBot is on; its version; a number that goes up when the API gets something new</td></tr></tbody></table></div>
+<p>A <code class="cmd">BotHandle</code> is safe to keep. Once its bot has gone, <code class="cmd">isAlive()</code> is false and the rest do nothing. After <code class="cmd">/fb rename</code>, get a new one.</p>
+<div class="tw"><table class="two"><thead><tr><th>About a bot</th><th>What it gives</th></tr></thead><tbody><tr><td><code class="cmd">getName()</code>, <code class="cmd">getPlayer()</code></td><td>Its name, and the server's own <code class="cmd">Player</code>, for everything Bukkit can do with one</td></tr><tr><td><code class="cmd">isAlive()</code>, <code class="cmd">getGroup()</code>, <code class="cmd">getActivity()</code></td><td>In the game; its group, or null; what it's busy with in words, or null</td></tr><tr><td><code class="cmd">isControlled()</code></td><td>Someone is playing as it (<code class="cmd">/fb control</code>). It takes no orders until they stop</td></tr><tr><td><code class="cmd">remove()</code></td><td>Takes it out of the game</td></tr></tbody></table></div>
+<h2 id="its-items">Its items</h2>
+<p>A bot's things are kept by FightBot. <code class="cmd">player.getInventory()</code> only has what it holds and wears, so use these. Items you get are copies: change them, then put them back.</p>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">getItems()</code></td><td>Everything in its pack</td></tr><tr><td><code class="cmd">getPack()</code>, <code class="cmd">setPack(items)</code></td><td>The pack as 36 squares, null where empty</td></tr><tr><td><code class="cmd">getItem(square)</code>, <code class="cmd">setItem(square, item)</code></td><td>One square, 0 to 35</td></tr><tr><td><code class="cmd">give(items...)</code></td><td>Into the pack, topping up stacks. What didn't fit comes back to you, and nothing is dropped</td></tr><tr><td><code class="cmd">take(material, amount)</code></td><td>Takes up to that many, from its pack and then its hands. Gives how many it took</td></tr><tr><td><code class="cmd">count(material)</code></td><td>How many it has, in its pack and its hands</td></tr><tr><td><code class="cmd">getEquipment(slot)</code>, <code class="cmd">setEquipment(slot, item)</code></td><td>What it wears and holds: <code class="cmd">HEAD</code>, <code class="cmd">CHEST</code>, <code class="cmd">LEGS</code>, <code class="cmd">FEET</code>, <code class="cmd">HAND</code>, <code class="cmd">OFF_HAND</code></td></tr><tr><td><code class="cmd">hold(material)</code></td><td>Takes it out of the pack into its main hand. What it held goes in the pack</td></tr><tr><td><code class="cmd">applyKit(name)</code></td><td>A kit's number, or a ready-made one like <code class="cmd">"mace"</code>. Replaces everything it has</td></tr></tbody></table></div>
+<ul><li><strong>Crafting</strong> is <code class="cmd">take</code> the ingredients and <code class="cmd">give</code> the result.</li><li><strong>It picks up drops by itself</strong> when it walks over them.</li><li><strong>It uses what it finds.</strong> In a fight it takes out its best melee weapon, puts on better armor (<code class="cmd">gear.wear-best-armour</code>), eats golden apples, throws its pearls, and so on.</li><li><code class="cmd">/give</code> and <code class="cmd">player.getInventory().addItem(...)</code> work too: FightBot moves those items into the pack within a second.</li></ul>
+<h2 id="moving-it">Moving it</h2>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">walkTo(location)</code></td><td>Finds its own way there, then stands. <code class="cmd">BotWalkEndEvent</code> says when it's done. False if it's busy or that's another world</td></tr><tr><td><code class="cmd">isWalking()</code></td><td>On its way somewhere</td></tr><tr><td><code class="cmd">move(direction, sprint, ticks)</code></td><td>Holds a movement key down: <code class="cmd">FORWARD</code>, <code class="cmd">BACK</code>, <code class="cmd">LEFT</code>, <code class="cmd">RIGHT</code>. Nothing is avoided for it</td></tr><tr><td><code class="cmd">jump()</code>, <code class="cmd">sneak(on)</code></td><td>As a player does</td></tr><tr><td><code class="cmd">look(yaw, pitch)</code>, <code class="cmd">lookAt(location)</code></td><td>Turns it there at once</td></tr><tr><td><code class="cmd">teleport(location)</code></td><td>Straight there</td></tr></tbody></table></div>
+<p>FightBot runs gravity and collisions for a bot, because it has no client to do it. If you move the body yourself with <code class="cmd">setVelocity</code>, that works too, but <code class="cmd">walkTo</code> and <code class="cmd">move</code> look more like a player.</p>
+<h2 id="its-hands">Its hands</h2>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">mine(block, done)</code></td><td>Mines it like a player: its best tool out, the time the game says, the usual <code class="cmd">BlockBreakEvent</code> and drops, and wear on the tool. <code class="cmd">done</code> is told whether it broke. Stand within about 4.5 blocks</td></tr><tr><td><code class="cmd">isMining()</code></td><td>Busy with a block</td></tr><tr><td><code class="cmd">leftClick()</code>, <code class="cmd">rightClick()</code></td><td>A click at whatever it's looking at: hit, open a door, use what it holds</td></tr></tbody></table></div>
+<p><code class="cmd">mine</code> says false for blocks bots leave alone: chests, furnaces, beds, bedrock, and crops and other things without a solid shape. For those there's Bukkit's <code class="cmd">bot.getPlayer().breakBlock(block)</code>.</p>
+<h2 id="fighting">Fighting</h2>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">fight(player...)</code></td><td>Fights them (players or bots) until they're dead or you stop it. It drops what it was doing. False if they're all in creative or spectator</td></tr><tr><td><code class="cmd">attack(entity)</code></td><td>Fights a mob or an animal within 12 blocks</td></tr><tr><td><code class="cmd">hunt(player)</code></td><td>Hunts a real player down from anywhere in the world, and goes on after each kill. False for a bot</td></tr><tr><td><code class="cmd">stop()</code></td><td>Stops everything: fighting, walking, mining, hunting. It leaves whoever it was fighting alone for a few seconds, even if they keep hitting</td></tr><tr><td><code class="cmd">isFighting()</code>, <code class="cmd">getOpponents()</code>, <code class="cmd">getMobTarget()</code></td><td>Is it fighting, and who</td></tr><tr><td><code class="cmd">getDifficulty()</code>, <code class="cmd">setDifficulty(level)</code></td><td>1 Easy, 2 Medium, 3 Hard; 0 for the server's default</td></tr><tr><td><code class="cmd">getSwitch(key)</code>, <code class="cmd">setSwitch(key, on)</code></td><td>A switch from its settings menu, for this bot only. <code class="cmd">BotHandle.getSwitches()</code> lists the keys: <code class="cmd">pearls</code>, <code class="cmd">shield</code>, <code class="cmd">mace</code>, <code class="cmd">mining</code>, <code class="cmd">fightback-players</code>, <code class="cmd">fightback-mobs</code> and so on</td></tr></tbody></table></div>
+<p>You don't have to start every fight. With the <code class="cmd">fightback-</code> switches on, a bot hits back by itself, and you're told with an event.</p>
+<h2 id="events">Events</h2>
+<p>Ordinary Bukkit events, on the main thread, a tick after it happens. None can be cancelled.</p>
+<div class="tw"><table class="two"><thead><tr><th>Event</th><th>When</th></tr></thead><tbody><tr><td><code class="cmd">BotFightStartEvent</code></td><td>A bot started fighting: told to, or fighting back. <code class="cmd">getOpponents()</code>, or <code class="cmd">getMob()</code></td></tr><tr><td><code class="cmd">BotFightEndEvent</code></td><td>The fight's over and it's free again</td></tr><tr><td><code class="cmd">BotWalkEndEvent</code></td><td>A <code class="cmd">walkTo</code> is over. <code class="cmd">hasArrived()</code> is false if it couldn't get nearer or something else came up</td></tr></tbody></table></div>
+<p>A bot joins, gets hurt, dies and leaves with the game's own events: <code class="cmd">PlayerJoinEvent</code>, <code class="cmd">EntityDamageEvent</code>, <code class="cmd">PlayerDeathEvent</code>, <code class="cmd">PlayerQuitEvent</code>. A dead bot is gone for good, and gets no <code class="cmd">BotFightEndEvent</code>.</p>
+<h2 id="sharing-a-bot-with-fightbot">Sharing a bot with FightBot</h2>
+<p>If your plugin gives a bot its own life (farming, building, trading), this is what works:</p>
+<ul><li><strong>Do your work while it isn't fighting.</strong> On <code class="cmd">BotFightStartEvent</code> stop giving it orders, and carry on at <code class="cmd">BotFightEndEvent</code>.</li><li><strong>Ask before you order.</strong> <code class="cmd">walkTo</code> says false while a bot is busy with a patrol, a formation or a fight. <code class="cmd">getActivity()</code> says with what, and <code class="cmd">stop()</code> frees it.</li><li><strong>Keep its things in the pack.</strong> If you have your own list of what a bot farmed, FightBot can't fight with it.</li><li><strong>Worn armor gets fixed for free</strong> while a bot stands about: 30 seconds after a fight (<code class="cmd">gear.repair-after-fight-seconds</code>, up to 3600). Weapons and tools aren't.</li><li><strong>Idle bots can leave.</strong> If the server uses <code class="cmd">idle-despawn</code>, a bot in a group stays, and so does one with <code class="cmd">setSwitch("idle-leave", false)</code>.</li></ul>
+<h2 id="a-full-example-plugin">A full example plugin</h2>
+<p>A small survival plugin, complete. Its bots find logs, walk to them, mine them, pick up the drops and craft a sword. Hit one, and FightBot fights you with that sword; after the fight it goes back to work.</p>
+<p><a href="assets/downloads/fightbot-plugin-example.zip" rel="noopener">Download it</a></p>
+<details class="code-file" open><summary>SurvivorExample.java</summary><pre>package xyz.fightmc.survivor;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.example.fightbot.BotFightEndEvent;
+import com.example.fightbot.BotFightStartEvent;
+import com.example.fightbot.BotHandle;
+import com.example.fightbot.BotWalkEndEvent;
+import com.example.fightbot.FightBotAPI;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Tag;
+import org.bukkit.block.Block;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
+
+/**
+ * An example of an ordinary plugin that works with FightBot (6.6.3 or newer).
+ *
+ * The bots gather wood by themselves and make a sword out of it. When someone
+ * attacks one, FightBot takes over and fights with exactly what the bot has
+ * gathered. When the fight is over, the bot goes back to work.
+ *
+ * Everything here runs on the server's main thread. FightBotAPI needs that,
+ * apart from FightBotAPI.isBot(...), which works from any thread.
+ */
+public final class SurvivorExample extends JavaPlugin implements Listener {
+
+    /** What each of our bots is doing, by its name. */
+    private enum Work { LOOKING, WALKING, CHOPPING, FIGHTING, DONE }
+
+    private final Map&lt;String, Work&gt; work = new HashMap&lt;&gt;();
+    private final Map&lt;String, Block&gt; log = new HashMap&lt;&gt;();
+
+    @Override
+    public void onEnable() {
+        getServer().getPluginManager().registerEvents(this, this);
+        // Every second, each bot that has nothing to do looks for its next job
+        Bukkit.getScheduler().runTaskTimer(this, this::everySecond, 20L, 20L);
+        getLogger().info("Working with FightBot " + FightBotAPI.getVersion() + ", API " + FightBotAPI.API_VERSION);
+    }
+
+    // ── the work: your own plugin's part ────────────────────────────────
+
+    private void everySecond() {
+        for (String name : List.copyOf(work.keySet())) {
+            BotHandle bot = FightBotAPI.getBot(name);
+            if (bot == null) {                       // it died, or was removed
+                work.remove(name);
+                log.remove(name);
+                continue;
+            }
+            if (work.get(name) == Work.LOOKING) lookForWork(bot);
+        }
+    }
+
+    private void lookForWork(BotHandle bot) {
+        craft(bot);
+        if (bot.count(Material.WOODEN_SWORD) &gt; 0) {
+            bot.hold(Material.WOODEN_SWORD);         // out of its pack, into its hand
+            work.put(bot.getName(), Work.DONE);
+            getLogger().info(bot.getName() + " made itself a sword");
+            return;
+        }
+        Block next = nearestLog(bot.getPlayer().getLocation());
+        if (next == null) return;                    // nothing near: it looks again in a second
+        log.put(bot.getName(), next);
+        if (inReach(bot, next)) {
+            chop(bot, next);
+        } else if (bot.walkTo(next.getLocation().add(0.5, 0, 0.5))) {
+            work.put(bot.getName(), Work.WALKING);   // onWalkEnd carries on from here
+        }
+    }
+
+    private void chop(BotHandle bot, Block block) {
+        work.put(bot.getName(), Work.CHOPPING);
+        // Mines like a player: its best tool out, the time the game says, the
+        // usual BlockBreakEvent. The answer comes when it broke, or gave up.
+        boolean started = bot.mine(block, broke -&gt; {
+            if (work.get(bot.getName()) != Work.CHOPPING) return;   // a fight came up
+            if (broke) bot.walkTo(block.getLocation().add(0.5, 0, 0.5));   // over the drop, to pick it up
+            work.put(bot.getName(), broke ? Work.WALKING : Work.LOOKING);
+        });
+        if (!started) work.put(bot.getName(), Work.LOOKING);
+    }
+
+    /** Crafting is your own plugin's: take the ingredients, give the result. */
+    private void craft(BotHandle bot) {
+        for (Material wood : Tag.LOGS.getValues()) {
+            int logs = bot.count(wood);
+            if (logs &gt; 0) {
+                bot.take(wood, logs);
+                bot.give(new ItemStack(Material.OAK_PLANKS, logs * 4));
+            }
+        }
+        if (bot.count(Material.WOODEN_SWORD) == 0 &amp;&amp; bot.count(Material.OAK_PLANKS) &gt;= 4) {
+            bot.take(Material.OAK_PLANKS, 4);        // 2 for the sticks, 2 for the blade
+            for (ItemStack rest : bot.give(new ItemStack(Material.WOODEN_SWORD))) {
+                // give() hands back what didn't fit in the pack
+                bot.getPlayer().getWorld().dropItem(bot.getPlayer().getLocation(), rest);
+            }
+        }
+    }
+
+    private static boolean inReach(BotHandle bot, Block block) {
+        return bot.getPlayer().getEyeLocation().distance(block.getLocation().add(0.5, 0.5, 0.5)) &lt; 4.5;
+    }
+
+    private static Block nearestLog(Location from) {
+        Block best = null;
+        double nearest = Double.MAX_VALUE;
+        for (int x = -12; x &lt;= 12; x++) for (int y = -2; y &lt;= 3; y++) for (int z = -12; z &lt;= 12; z++) {
+            Block b = from.getWorld().getBlockAt(from.getBlockX() + x, from.getBlockY() + y, from.getBlockZ() + z);
+            if (!Tag.LOGS.isTagged(b.getType())) continue;
+            double d = b.getLocation().distanceSquared(from);
+            if (d &lt; nearest) { nearest = d; best = b; }
+        }
+        return best;
+    }
+
+    // ── what FightBot tells you ─────────────────────────────────────────
+
+    /** Its walk is over: it's there, it couldn't get nearer, or something else came up. */
+    @EventHandler
+    public void onWalkEnd(BotWalkEndEvent e) {
+        String name = e.getBot().getName();
+        if (work.get(name) != Work.WALKING) return;
+        Block block = log.get(name);
+        if (block != null &amp;&amp; Tag.LOGS.isTagged(block.getType()) &amp;&amp; inReach(e.getBot(), block)) chop(e.getBot(), block);
+        else work.put(name, Work.LOOKING);
+    }
+
+    /** Somebody attacked it, or it was told to fight: hands off until it's over. */
+    @EventHandler
+    public void onFightStart(BotFightStartEvent e) {
+        String name = e.getBot().getName();
+        if (!work.containsKey(name)) return;
+        work.put(name, Work.FIGHTING);
+        getLogger().info(name + " is fighting " + (e.getMob() != null ? e.getMob().getName() : names(e.getOpponents())));
+    }
+
+    /** It won, or was stopped: back to work. */
+    @EventHandler
+    public void onFightEnd(BotFightEndEvent e) {
+        String name = e.getBot().getName();
+        if (work.containsKey(name)) work.put(name, Work.LOOKING);
+    }
+
+    /** A bot is a real server-side player, so the game's own events work too. */
+    @EventHandler
+    public void onDeath(PlayerDeathEvent e) {
+        if (FightBotAPI.isBot(e.getEntity())) work.remove(e.getEntity().getName());
+    }
+
+    private static String names(List&lt;Player&gt; players) {
+        StringBuilder out = new StringBuilder();
+        for (Player p : players) out.append(out.length() &gt; 0 ? ", " : "").append(p.getName());
+        return out.toString();
+    }
+
+    // ── /survivor ───────────────────────────────────────────────────────
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 0) return false;
+        if (args[0].equalsIgnoreCase("spawn")) {
+            if (!(sender instanceof Player)) { sender.sendMessage("Players only."); return true; }
+            BotHandle bot = FightBotAPI.spawn(args.length &gt; 1 ? args[1] : null, ((Player) sender).getLocation());
+            if (bot == null) { sender.sendMessage("Couldn't spawn it: is the name taken, or the server full?"); return true; }
+            bot.setPack(new ItemStack[0]);           // starts with nothing, like a new player
+            for (EquipmentSlot slot : EquipmentSlot.values()) bot.setEquipment(slot, null);
+            bot.setDifficulty(2);                    // 1 Easy, 2 Medium, 3 Hard
+            bot.setSwitch("fightback-mobs", true);   // the switches in its settings menu
+            work.put(bot.getName(), Work.LOOKING);
+            sender.sendMessage(bot.getName() + " is off to find some wood.");
+            return true;
+        }
+        BotHandle bot = args.length &gt; 1 ? FightBotAPI.getBot(args[1]) : null;
+        if (bot == null) { sender.sendMessage("Which bot? /survivor " + args[0] + " &lt;bot&gt;"); return true; }
+        switch (args[0].toLowerCase()) {
+            case "start":
+                work.put(bot.getName(), Work.LOOKING);
+                sender.sendMessage(bot.getName() + " started work.");
+                return true;
+            case "fight":
+                if (sender instanceof Player &amp;&amp; bot.fight((Player) sender)) sender.sendMessage(bot.getName() + " is coming for you!");
+                else sender.sendMessage("It can't fight you (are you in creative?).");
+                return true;
+            case "stop":
+                bot.stop();                          // fighting, walking, mining: everything
+                work.remove(bot.getName());
+                sender.sendMessage(bot.getName() + " stopped.");
+                return true;
+            case "items":
+                sender.sendMessage(bot.getName() + " holds " + bot.getEquipment(EquipmentSlot.HAND) + " and carries:");
+                for (ItemStack item : bot.getItems()) sender.sendMessage("  " + item.getAmount() + " " + item.getType());
+                return true;
+            case "info":
+                sender.sendMessage(bot.getName() + ": " + work.getOrDefault(bot.getName(), Work.DONE)
+                        + ", fighting " + bot.isFighting() + ", walking " + bot.isWalking() + ", mining " + bot.isMining()
+                        + ", FightBot says: " + bot.getActivity());
+                return true;
+            case "remove":
+                bot.remove();
+                sender.sendMessage("Gone.");
+                return true;
+            default:
+                return false;
+        }
+    }
+}</pre></details>
+<details class="code-file"><summary>plugin.yml</summary><pre>name: SurvivorExample
+version: 1.0.0
+main: xyz.fightmc.survivor.SurvivorExample
+api-version: "1.20"
+description: Bots that gather wood, make a sword and leave the fighting to FightBot
+author: Funnyfam14
+# "depend" loads FightBot first. If your plugin also works without it, use
+# "softdepend: [FightBot]" and check Bukkit.getPluginManager().isPluginEnabled("FightBot")
+depend: [FightBot]
+commands:
+  survivor:
+    description: The example's commands
+    usage: "/survivor &lt;spawn|start|fight|stop|items|info|remove&gt; [bot]"
+    permission: survivor.use
+permissions:
+  survivor.use:
+    default: op</pre></details>
+<details class="code-file"><summary>README.md</summary><pre># SurvivorExample - a plugin that works with FightBot
+
+An ordinary Paper/Spigot plugin that uses FightBot's Java API (6.6.3 or newer). Its bots gather wood by themselves
+and make a sword out of it. When someone attacks one, FightBot fights with exactly what the bot has gathered, and the
+bot goes back to work after.
+
+- `src/main/java/.../SurvivorExample.java` - the whole plugin, with comments
+- `src/main/resources/plugin.yml` - `depend: [FightBot]`
+- `build.gradle.kts` - gets Paper's API and FightBot for you
+
+Build it with `gradle build`, then put `build/libs/SurvivorExample-1.0.0.jar` in your server's plugins folder, next to
+FightBot. In game: `/survivor spawn`, then hit the bot.
+
+Every method: https://fightmc.xyz/wiki-plugin-api.html</pre></details>
+<details class="code-file"><summary>build.gradle.kts</summary><pre>plugins { java }
+
+version = "1.0.0"
+
+repositories {
+    maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://api.modrinth.com/maven")        // FightBot, from its Modrinth page
+}
+
+dependencies {
+    compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    // compileOnly: the server has FightBot already, so it never goes inside your jar
+    compileOnly("maven.modrinth:paper-fight-bot:6.6.3")
+    // or a jar you downloaded: compileOnly(files("libs/FightBot-6.6.3.jar"))
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.compileJava { options.release = 17 }</pre></details>
+<details class="code-file"><summary>settings.gradle.kts</summary><pre>rootProject.name = "SurvivorExample"</pre></details>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-for-developers.html"><small>Previous</small>For developers</a><a class="next" href="wiki-making-an-extension.html"><small>Next</small>Making an extension</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
