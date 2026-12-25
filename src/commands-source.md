@@ -233,7 +233,7 @@ Bots fight back when a player hits them, or when another bot hits them on purpos
 A bot does one job at a time: fighting, roaming or patrolling. To give a busy bot a new job, or to open its gear, stop it first. FightBot tells you when. With `orders.must-stop-first: false` in the config, a new order takes over instead (opening its gear still needs it stopped).
 
 ### Kits & saves
-- `/fb kits` (or `kit`) — One screen with both: kits on one side, saves on the other. Seven a page, with arrows at the top. A new page opens once the ones before are full, up to 98 of each. Rename gives one a name. Five ready-made loadouts sit underneath: `diamond-sword`, `netherite-sword`, `mace`, `crystal` and `cart`
+- `/fb kits` (or `kit`) — One screen with both: kits on one side, saves on the other. Seven a page, with arrows at the top. A new page opens once the ones before are full, up to 98 of each. Rename gives one a name. Six ready-made loadouts sit underneath: `diamond-sword`, `netherite-sword`, `mace`, `crystal`, `cart` and `trident-mace`
 - `/fb loads` (or `load`) — Straight to the kits. `/fb saves` (or `save`) — straight to the saves. Each has a door (Back) to the screen with both; Esc closes it
 
 ### Kits — re-gear bots you already have

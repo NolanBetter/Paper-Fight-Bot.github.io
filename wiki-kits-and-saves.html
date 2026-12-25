@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kits and saves — Paper Fight Bot wiki</title>
+<meta name="description" content="Ready-made gear sets, and saving your own.">
+<meta property="og:title" content="Kits and saves — Paper Fight Bot wiki">
+<meta property="og:description" content="Ready-made gear sets, and saving your own.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-kits-and-saves.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Kits and saves</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html" class="on" aria-current="page">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<ul><li>A <strong>kit</strong> changes the gear of a bot you already have.</li><li>A <strong>save</strong> makes a brand new bot with that gear.</li></ul>
+<p>Six come ready-made: <code class="cmd">diamond-sword</code>, <code class="cmd">netherite-sword</code>, <code class="cmd">mace</code>, <code class="cmd">crystal</code>, <code class="cmd">cart</code> and <code class="cmd">trident-mace</code>.</p>
+<div class="tw"><table class="two"><thead><tr><th>Type this</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb kits</code></td><td>Opens the screen with all of them</td></tr><tr><td><code class="cmd">/fb kit --all mace</code></td><td>Gives every bot the mace kit</td></tr><tr><td><code class="cmd">/fb save crystal --amount 5</code></td><td>5 new crystal PvP bots</td></tr><tr><td><code class="cmd">/fb saveload BotName</code></td><td>Keeps that bot's gear as your own kit</td></tr><tr><td><code class="cmd">/fb savegear BotName</code></td><td>Keeps its gear and settings as a save</td></tr></tbody></table></div>
+<p>Each page holds 7. Fill a page and the next one opens. <strong>Rename</strong> gives a kit a name.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p><code class="cmd">/fb kits</code> opens one screen, with <strong>Kits</strong> on one side and <strong>Saves</strong> on the other. <code class="cmd">/fb loads</code> goes straight to the kits and <code class="cmd">/fb saves</code> straight to the saves, each with a door (Back) to the screen with both; Esc closes it. Everything in them survives restarts.</p>
+<p><strong>Pages (6.6.2).</strong> Each screen shows 7 at a time, with arrows in its top corners to go between pages. It always opens on page 1, and a new page only turns up once every slot before it is filled, up to 14 pages: 98 kits and 98 saves. The slots are numbered across the pages, 1 to 7 on page 1, 8 to 14 on page 2 and so on, so <code class="cmd">/fb kit Bob 9</code> gives Bob the second kit on page 2. A command can use any slot on the pages there are; a slot further on says it isn't open yet. <code class="cmd">kits-and-saves.max-pages</code> (14) sets the most pages. Lowering it never hides a page that already has something on it.</p>
+<p><strong>Names (6.6.2).</strong> Under each kit and save are <strong>Delete</strong> and, under that, <strong>Rename</strong>. Rename asks for a name of up to 32 characters, in a dialog box on 1.21.7 and newer or on a sign before that. The name goes on its book, and in messages: "Bob is now carrying kit 8 (Mace PvP)". A <code class="cmd">-</code> on its own takes the name away. Commands still use the slot's number. Filling a slot again keeps its name; deleting it drops the name.</p>
+<p>A kit changes the gear on bots you already have; a save spawns new bots with gear and settings together. More in <a href="wiki-which-command.html#gear-a-kit-a-save-or-a-ready-made-loadout" rel="noopener">Which one should I use?</a></p>
+<h2 id="ready-made-loadouts">Ready-made loadouts</h2>
+<p>Six loadouts come with FightBot, on the bottom row of the kits and saves screens, on every page. Click one in <strong>Kits</strong> and pick the bots to give it to; click one in <strong>Saves</strong> and a new bot spawns wearing it. Nothing to fill in first.</p>
+<div class="tw"><table class="two"><thead><tr><th>Name</th><th>Fights with</th></tr></thead><tbody><tr><td><code class="cmd">diamond-sword</code></td><td>Diamond sword and axe, shield, cobwebs, pearls, gapples, strength potions, a diamond pickaxe. Diamond armour with Protection II, Feather Falling II on the boots and Respiration I on the helmet (6.5.0).</td></tr><tr><td><code class="cmd">netherite-sword</code></td><td>Netherite sword, cobwebs, pearls, gapples, lots of strength potions. Netherite armour with Protection IV, leggings too (6.5.3: they had Blast Protection).</td></tr><tr><td><code class="cmd">mace</code></td><td>Mace with Wind Burst, an elytra and firework rockets, wind charges, pearls, cobwebs, totems. Netherite armour with Thorns.</td></tr><tr><td><code class="cmd">crystal</code></td><td>End crystals and obsidian, XP bottles, lots of totems and a shulker box of 27 more for <a href="wiki-fighting.html#shulker-boxes" rel="noopener">restocking</a> (6.5.2). Netherite armour, Blast Protection IV on the leggings.</td></tr><tr><td><code class="cmd">cart</code></td><td>TNT minecarts and rails, a crossbow, flint and steel, totems, and a shulker box of TNT minecarts, a stack of rails and a stack of arrows (6.5.2). Netherite armour, Blast Protection IV on the leggings and (6.5.3) the boots.</td></tr><tr><td><code class="cmd">trident-mace</code></td><td>A Riptide III trident and a Wind Burst mace for <a href="wiki-fighting.html#trident-mace" rel="noopener">trident mace</a>, two water buckets, wind charges, pearls, cobwebs, totems and strength potions. Netherite armour with Thorns (6.6.3).</td></tr></tbody></table></div>
+<p>All the armour has Mending and Unbreaking III, and none of them put potion effects on a bot. The Netherite kits' enchantments are at their normal maximum, and each carries a Netherite pickaxe with Efficiency V. The commands take their names too: <code class="cmd">/fb kit Bob mace</code>, <code class="cmd">/fb save crystal</code>, <code class="cmd">/fb kit --all cart</code>. They can't be changed or deleted. Anything a Minecraft version doesn't have is left out.</p>
+<h2 id="kits-re-gear-bots-you-already-have">Kits: re-gear bots you already have</h2>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb saveload &lt;bot&gt; [slot]</code></td><td>Stores a bot's gear as a kit. Leave out the number to use the first free slot (a new page's first, once the others are full).</td></tr><tr><td><code class="cmd">/fb kit &lt;bot&gt; &lt;slot|ready-made&gt;</code> (or <code class="cmd">load</code>)</td><td>Gives one bot the kit, replacing what it carries.</td></tr><tr><td><code class="cmd">/fb kit --all &lt;slot|ready-made&gt;</code></td><td>Gives every bot the kit. Busy bots are skipped, and FightBot tells you how many.</td></tr><tr><td><code class="cmd">/fb kit --group &lt;group&gt; &lt;slot|ready-made&gt;</code></td><td>Gives a whole group the kit.</td></tr><tr><td><code class="cmd">/fb delload &lt;slot&gt;</code></td><td>Deletes a kit.</td></tr></tbody></table></div>
+<p>In the screen, click a kit, then click as many bots as you like. Each one drops off the list once it has the kit. Close the screen when you're finished.</p>
+<h2 id="saves-spawn-new-bots-already-set-up">Saves: spawn new bots already set up</h2>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb savegear &lt;bot&gt; [slot]</code></td><td>Stores a bot's gear <strong>and settings</strong>. Leave out the number to use the first free slot.</td></tr><tr><td><code class="cmd">/fb save &lt;slot|ready-made&gt; [--amount &lt;count&gt;|--name &lt;name&gt;]</code></td><td>Spawns bots from a save, or wearing a ready-made loadout: <code class="cmd">/fb save mace --amount 10</code>, or <code class="cmd">/fb save mace --name Steve</code> for one with that name. It takes every <code class="cmd">--</code> word <code class="cmd">/fb spawn</code> does (6.5.2): <code class="cmd">/fb save crystal --amount 5 --difficulty 3 --group red --location 0 64 0</code>. A level given here wins over the one in the save.</td></tr><tr><td><code class="cmd">/fb delsave &lt;slot&gt;</code></td><td>Deletes a save.</td></tr></tbody></table></div>
+<p>A save only remembers the settings you changed on that bot, so later config changes still reach everything else. Hover over a save to see which settings its bots spawn with.</p>
+<p><strong>Potion effects:</strong> saves and kits keep the bot's potion effects too, so a bot saved while invisible comes out invisible. Give the effect first, then save: <code class="cmd">/effect give &lt;bot&gt; invisibility infinite 0 true</code> (<code class="cmd">true</code> hides the particles), then <code class="cmd">/fb savegear &lt;bot&gt; 1</code>. Effects keep their level and time left (or last forever, given with <code class="cmd">infinite</code>). Bots also keep their effects over a restart or reload.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-equipment.html"><small>Previous</small>Giving a bot gear</a><a class="next" href="wiki-skins.html"><small>Next</small>Skins</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

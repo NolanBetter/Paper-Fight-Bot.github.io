@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making an extension — Paper Fight Bot wiki</title>
+<meta name="description" content="How extensions work, every tool they can use, and the complete example.">
+<meta property="og:title" content="Making an extension — Paper Fight Bot wiki">
+<meta property="og:description" content="How extensions work, every tool they can use, and the complete example.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-making-an-extension.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Making an extension</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group">Advanced</span>
+          <a href="wiki-config.html">The config file</a>
+          <a href="wiki-every-setting.html">Every setting</a>
+          <a href="wiki-networks.html">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html">Reloading FightBot</a>
+          <a href="wiki-for-developers.html">For developers</a>
+          <a href="wiki-plugin-api.html">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="on" aria-current="page">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv-only">
+<nav class="wiki-toc" aria-label="On this page"><b>On this page</b><a href="#how-it-works">How it works</a><a href="#what-an-extension-can-do">What an extension can do</a><a href="#adding-one-to-a-server">Adding one to a server</a><a href="#your-first-extension">Your first extension</a><a href="#extension-yml">extension.yml</a><a href="#fightbot-s-extension-tools">FightBot's extension tools</a><a href="#the-java-you-can-use">The Java you can use</a><a href="#limits">Limits</a><a href="#building-the-jar">Building the jar</a><a href="#when-a-jar-is-refused">When a jar is refused</a><a href="#the-examples">The examples</a></nav>
+<p>New in 6.6.0. An extension is a small jar that gives bots something new to do. FightBot loads it itself, from <code class="cmd">plugins/FightBot/extensions/</code>, and checks every class in it first, so server owners can try one without having to trust it like a plugin.</p>
+<p>This page has how they work, every tool they can use, and a <a href="#example-extension" rel="noopener">complete example</a> that uses all of them. If you're making an ordinary plugin instead, you want <a href="wiki-plugin-api.html" rel="noopener">the plugin API</a>.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol><li>The server starts, or someone types <code class="cmd">/fb extensions reload</code>.</li><li>FightBot reads each jar's <code class="cmd">extension.yml</code>, then every class in it. If any class uses something that isn't allowed, the jar is refused and nothing in it runs.</li><li>It loads the jar in a space of its own, where it can only see its own classes, FightBot's tools and the safe parts of Java.</li><li>It makes your main class and calls <code class="cmd">onEnable(api)</code>. That <code class="cmd">api</code> is the way to everything: bots, players, commands, menus, effects, timers, events and storage.</li><li>From then on FightBot calls you: when someone types your command, clicks your menu, a timer is due, or something happens on the server.</li><li>When it turns off, FightBot calls <code class="cmd">onDisable()</code>, then removes its commands, timers, menus and the bots it spawned.</li></ol>
+<h2 id="what-an-extension-can-do">What an extension can do</h2>
+<p>An extension can:</p>
+<ul><li>spawn bots and tell them what to do: walk, fight, stop, roam, look, chat, emote, put on a kit, sneak, jump and swing</li><li>add its own commands under <code class="cmd">/fightbot</code>, such as <code class="cmd">/fightbot party</code></li><li>show chest menus, particles, sounds, titles, lightning and fireworks that hurt nobody</li><li>react when players join, leave, chat or die, and when a bot is hit or dies</li><li>run things later or on a timer, and keep a few values of its own between restarts</li></ul>
+<p>Because an extension runs on someone else's server, it can't:</p>
+<ul><li>reach the internet, so no data ever leaves the server</li><li>read or write files, apart from its own small list of values</li><li>change FightBot's config, skins or models</li><li>download or install anything</li><li>touch other plugins, the server itself, or Java's internals</li><li>start threads or run anything off the server's main thread</li></ul>
+<p>FightBot checks every class in a jar before any of it runs, and refuses a jar that uses anything outside the tools on this page. It also runs each extension in a space of its own, where it can see only its own classes, FightBot's extension tools and the safe parts of Java.</p>
+<h2 id="adding-one-to-a-server">Adding one to a server</h2>
+<ul><li>Put the extension's <code class="cmd">.jar</code> in <code class="cmd">plugins/FightBot/extensions/</code>.</li><li>Run <code class="cmd">/fightbot extensions reload</code>, or restart the server.</li><li><code class="cmd">/fightbot extensions</code> lists them, with a switch for each. The web editor has an Extensions tab that does the same.</li><li>The console says what each extension can do when it turns on, or why it was refused.</li></ul>
+<p>Using an extension's commands needs <code class="cmd">fightbot.extension.&lt;id&gt;</code>, or <code class="cmd">fightbot.extensions</code> for all of them. Turning extensions on and off needs <code class="cmd">fightbot.extensions</code>. Both are for ops by default. To turn extensions off altogether, set <code class="cmd">extensions.enabled: false</code> in FightBot's config.</p>
+<p>FightBot never downloads extensions for you. One gets onto a server only when its owner puts the jar in that folder.</p>
+<h2 id="your-first-extension">Your first extension</h2>
+<p>You need Java 17 or newer and the FightBot jar (6.6.0 or later), which has the extension tools in it. An extension is one class that implements <code class="cmd">Extension</code>, plus an <code class="cmd">extension.yml</code>. This one adds <code class="cmd">/fightbot wave</code>, and every bot waves at whoever typed it:</p>
+<pre>package com.yourname.wave;
+
+import com.example.fightbot.api.*;
+
+public final class Wave implements Extension {
+    @Override
+    public void onEnable(FightBotApi api) {
+        api.commands().register("wave", "every bot waves at you", call -&gt; {
+            PlayerRef player = call.player();
+            if (player == null) { call.reply("&amp;7Only players can be waved at."); return; }
+            for (Bot bot : api.bots().all()) {
+                bot.lookAt(player);
+                bot.swing();
+            }
+            call.reply("&amp;a" + api.bots().all().size() + " bots waved.");
+        });
+    }
+}</pre>
+<p><code class="cmd">onEnable</code> runs when the extension turns on. Register your commands, events and timers there. <code class="cmd">onDisable</code> is optional: when an extension turns off, FightBot removes its commands, timers, menus and the bots it spawned by itself.</p>
+<p>Everything FightBot calls in your extension runs on the server's main thread, one thing at a time, so you never need locks. Keep each call quick: a slow extension slows the whole server.</p>
+<h2 id="extension-yml">extension.yml</h2>
+<p>Put this at the top of the jar, next to your package folder:</p>
+<pre>id: wave                         # 2-32 small letters, numbers and -
+name: Wave
+version: 1.0.0
+main: com.yourname.wave.Wave     # the class that implements Extension
+author: YourName
+description: "/fb wave - every bot waves at you"
+fightbot: 6.6.0                  # the oldest FightBot it works with</pre>
+<p>The id names its permission, <code class="cmd">fightbot.extension.wave</code>, and the file its values are kept in. A jar may hold only classes, <code class="cmd">extension.yml</code>, <code class="cmd">META-INF</code> and <code class="cmd">.txt</code> or <code class="cmd">.md</code> files, such as a readme or licence.</p>
+<h2 id="fightbot-s-extension-tools">FightBot's extension tools</h2>
+<p>They're all in <code class="cmd">com.example.fightbot.api</code>, reached from the <code class="cmd">FightBotApi</code> your <code class="cmd">onEnable</code> is given. Text you send players can use <code class="cmd">&amp;</code> colour codes, like <code class="cmd">&amp;a</code> for green.</p>
+<h3 id="fightbotapi">FightBotApi</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">id()</code>, <code class="cmd">version()</code></td><td>Your extension's id and version, from extension.yml</td></tr><tr><td><code class="cmd">fightBotVersion()</code></td><td>The FightBot version it's running on</td></tr><tr><td><code class="cmd">log(text)</code></td><td>A line in the server console, marked with your extension's name</td></tr><tr><td><code class="cmd">bots()</code>, <code class="cmd">players()</code>, <code class="cmd">commands()</code>, <code class="cmd">menus()</code>, <code class="cmd">effects()</code>, <code class="cmd">timers()</code>, <code class="cmd">events()</code>, <code class="cmd">storage()</code></td><td>The tools below</td></tr></tbody></table></div>
+<h3 id="bots-and-bot">Bots and Bot</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">bots().all()</code></td><td>Every bot on the server</td></tr><tr><td><code class="cmd">bots().mine()</code></td><td>The bots your extension spawned</td></tr><tr><td><code class="cmd">bots().get(name)</code></td><td>One bot by name, or null</td></tr><tr><td><code class="cmd">bots().spawn(pos)</code>, <code class="cmd">spawn(name, pos)</code></td><td>A new bot, with a random name or the one you give. It's removed when your extension turns off</td></tr><tr><td><code class="cmd">name()</code>, <code class="cmd">alive()</code>, <code class="cmd">pos()</code>, <code class="cmd">health()</code>, <code class="cmd">maxHealth()</code>, <code class="cmd">group()</code>, <code class="cmd">fighting()</code></td><td>About the bot</td></tr><tr><td><code class="cmd">walkTo(pos)</code>, <code class="cmd">teleport(pos)</code></td><td>Send it somewhere</td></tr><tr><td><code class="cmd">fight(player)</code>, <code class="cmd">fight(bot)</code>, <code class="cmd">stop()</code>, <code class="cmd">roam()</code></td><td>Fight someone, stop what it's doing, or wander</td></tr><tr><td><code class="cmd">lookAt(player)</code>, <code class="cmd">lookAt(pos)</code>, <code class="cmd">stopLooking()</code></td><td>Where it looks</td></tr><tr><td><code class="cmd">say(text)</code></td><td>Says it in chat, as the bot. Up to 200 characters, and never a command</td></tr><tr><td><code class="cmd">emote(name)</code>, <code class="cmd">kit(name)</code></td><td>Play an Emotecraft emote, or put on one of the server's kits. False if there isn't one by that name</td></tr><tr><td><code class="cmd">sneak(on)</code>, <code class="cmd">jump()</code>, <code class="cmd">swing()</code></td><td>Small movements</td></tr><tr><td><code class="cmd">remove()</code></td><td>Takes the bot off the server</td></tr></tbody></table></div>
+<h3 id="players-and-playerref">Players and PlayerRef</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">players().online()</code>, <code class="cmd">players().get(name)</code></td><td>The real players online (never bots)</td></tr><tr><td><code class="cmd">name()</code>, <code class="cmd">id()</code>, <code class="cmd">online()</code>, <code class="cmd">pos()</code>, <code class="cmd">health()</code>, <code class="cmd">gameMode()</code></td><td>About the player</td></tr><tr><td><code class="cmd">hasPermission(name)</code></td><td>Whether they have a permission</td></tr><tr><td><code class="cmd">message(text)</code>, <code class="cmd">actionBar(text)</code>, <code class="cmd">title(title, subtitle, fadeIn, stay, fadeOut)</code></td><td>Show them text</td></tr><tr><td><code class="cmd">sound(name, volume, pitch)</code></td><td>A sound only they hear, like <code class="cmd">entity.player.levelup</code></td></tr></tbody></table></div>
+<p>An extension can't see a player's inventory, address or anything they haven't shown everyone.</p>
+<h3 id="commands">Commands</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">commands().register(name, description, run)</code></td><td>Adds <code class="cmd">/fightbot &lt;name&gt;</code>. False if FightBot or another extension already has that name</td></tr><tr><td><code class="cmd">register(name, description, run, tab)</code></td><td>The same, with Tab suggestions: given the words typed so far, return the choices</td></tr><tr><td><code class="cmd">call.args()</code>, <code class="cmd">call.player()</code>, <code class="cmd">call.senderName()</code>, <code class="cmd">call.reply(text)</code></td><td>Inside your command: what was typed, who typed it (null from the console), and answering them</td></tr></tbody></table></div>
+<h3 id="menus">Menus</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">menus().create(title, rows)</code></td><td>A chest menu of 1 to 6 rows</td></tr><tr><td><code class="cmd">menu.item(slot, item, name, lore, onClick)</code></td><td>Puts an item in a slot, such as <code class="cmd">"DIAMOND_SWORD"</code>. Clicking it calls onClick; nobody can take items out</td></tr><tr><td><code class="cmd">menu.open(player)</code>, <code class="cmd">menu.close()</code></td><td>Show it, or close it for everyone looking</td></tr><tr><td><code class="cmd">click.player()</code>, <code class="cmd">slot()</code>, <code class="cmd">rightClick()</code>, <code class="cmd">shiftClick()</code></td><td>About a click</td></tr></tbody></table></div>
+<h3 id="effects">Effects</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">effects().particle(pos, particle, count, spread)</code></td><td>Particles, like <code class="cmd">"NOTE"</code> or <code class="cmd">"HEART"</code></td></tr><tr><td><code class="cmd">effects().sound(pos, sound, volume, pitch)</code></td><td>A sound everyone nearby hears</td></tr><tr><td><code class="cmd">effects().lightning(pos)</code></td><td>Lightning that only looks like it: no damage, no fire</td></tr><tr><td><code class="cmd">effects().firework(pos, colours...)</code></td><td>A firework burst in colours like <code class="cmd">"#FF55FF"</code>. It hurts nobody</td></tr></tbody></table></div>
+<h3 id="timers">Timers</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">timers().later(ticks, run)</code></td><td>Runs once after that many ticks (20 ticks is a second)</td></tr><tr><td><code class="cmd">timers().every(ticks, run)</code></td><td>Runs again and again, every that many ticks</td></tr><tr><td><code class="cmd">timer.cancel()</code>, <code class="cmd">timer.running()</code></td><td>Stop it, or check it's still going</td></tr></tbody></table></div>
+<h3 id="events">Events</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>Called when</th></tr></thead><tbody><tr><td><code class="cmd">events().onJoin(player -&gt; ...)</code>, <code class="cmd">onQuit(...)</code></td><td>A real player joins or leaves</td></tr><tr><td><code class="cmd">events().onChat((player, text) -&gt; ...)</code></td><td>A real player chats</td></tr><tr><td><code class="cmd">events().onDeath(player -&gt; ...)</code></td><td>A real player dies (a bot dying is <code class="cmd">onBotDeath</code>)</td></tr><tr><td><code class="cmd">events().onBotHit((bot, player) -&gt; ...)</code></td><td>A player hits a bot</td></tr><tr><td><code class="cmd">events().onBotDeath(bot -&gt; ...)</code></td><td>A bot dies</td></tr></tbody></table></div>
+<h3 id="storage">Storage</h3>
+<div class="tw"><table class="two"><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">storage().get(key)</code>, <code class="cmd">get(key, otherwise)</code></td><td>A value you kept, or null (or <code class="cmd">otherwise</code>)</td></tr><tr><td><code class="cmd">storage().set(key, value)</code></td><td>Keeps a value between restarts. <code class="cmd">null</code> forgets it. False if you're over the limit. A key is 1 to 64 letters, numbers, <code class="cmd">_</code> or <code class="cmd">-</code></td></tr><tr><td><code class="cmd">storage().keys()</code></td><td>Every key you've kept</td></tr></tbody></table></div>
+<h3 id="pos">Pos</h3>
+<p>A place: <code class="cmd">new Pos(world, x, y, z)</code>, or with a yaw and pitch to face. It has <code class="cmd">add(dx, dy, dz)</code>, <code class="cmd">facing(yaw, pitch)</code> and <code class="cmd">distance(other)</code>.</p>
+<h2 id="the-java-you-can-use">The Java you can use</h2>
+<p>Write ordinary modern Java: classes, records, enums, lambdas, streams, switch patterns and text blocks all work. What your code can use is:</p>
+<ul><li><strong>java.lang:</strong> strings, numbers, <code class="cmd">Math</code>, the usual exceptions, and from <code class="cmd">System</code> only the clock (<code class="cmd">currentTimeMillis</code>, <code class="cmd">nanoTime</code>) and <code class="cmd">arraycopy</code></li><li><strong>java.util:</strong> lists, maps, sets, <code class="cmd">Random</code>, <code class="cmd">UUID</code>, <code class="cmd">Optional</code> and the rest of the collections</li><li><strong>java.util.function, java.util.stream, java.util.regex, java.util.concurrent.atomic</strong></li><li><strong>java.time, java.text, java.math</strong></li></ul>
+<p>Anything else is refused: files (<code class="cmd">java.io</code>, <code class="cmd">java.nio</code>), the network (<code class="cmd">java.net</code>), reflection, threads, <code class="cmd">System.exit</code>, system properties, Bukkit, Paper and FightBot's own classes. Parallel streams are refused too, because they run on other threads.</p>
+<h2 id="limits">Limits</h2>
+<div class="tw"><table class="two"><thead><tr><th>Each extension can have</th><th>Up to</th></tr></thead><tbody><tr><td>Bots it spawned, at once</td><td>50 (the server owner sets this: <code class="cmd">extensions.max-bots-each</code>)</td></tr><tr><td>Timers at once</td><td>64</td></tr><tr><td>Menus at once</td><td>32</td></tr><tr><td>Fireworks</td><td>20 a second</td></tr><tr><td>Stored values</td><td>500 keys, each up to 1,000 characters</td></tr><tr><td>The jar</td><td>4 MB, 500 classes</td></tr></tbody></table></div>
+<p>An error in your extension doesn't reach the server or other extensions: the console says what went wrong, and FightBot carries on. If one has 20 errors in a minute, FightBot turns it off; <code class="cmd">/fightbot extensions on &lt;id&gt;</code> turns it back on.</p>
+<h2 id="building-the-jar">Building the jar</h2>
+<p>Compile against the FightBot jar, then put your classes and <code class="cmd">extension.yml</code> in a jar:</p>
+<pre>javac --release 17 -cp FightBot-6.6.3.jar -d out $(find src -name '*.java')
+cp extension.yml out/
+jar cf wave.jar -C out .</pre>
+<p>With Gradle, the FightBot jar is a <code class="cmd">compileOnly</code> dependency, because the server already has it:</p>
+<pre>dependencies {
+    compileOnly files('libs/FightBot-6.6.3.jar')
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }</pre>
+<p>Don't put FightBot's classes in your jar. Then copy it to a test server's <code class="cmd">plugins/FightBot/extensions/</code> and run <code class="cmd">/fightbot extensions reload</code>.</p>
+<h2 id="when-a-jar-is-refused">When a jar is refused</h2>
+<p>The console names each class and what it used, for example:</p>
+<pre>Extension wave.jar was refused, and nothing in it runs:
+com.yourname.wave.Wave uses java.net.URL - the internet isn't allowed</pre>
+<p>Take that part out and build it again. A library you added to your jar is checked the same way, so a library that reads files or uses the network is refused too. <code class="cmd">/fightbot extensions info &lt;id&gt;</code> shows what an extension uses, and why it was refused.</p>
+<h2 id="the-examples">The examples</h2>
+<p>Two examples to start from. Each zip has the code, its <code class="cmd">extension.yml</code> and a script that builds it.</p>
+<h3 id="example-extension">Example Extension</h3>
+<p>Like an example mod: it doesn't do anything useful, it just uses every tool on this page, one class for each, with comments saying what every line does. Copy it to start your own. <code class="cmd">/fightbot example</code> opens a menu of demos: spawn a bot, make it fight you, effects, a countdown on a timer, what an extension knows about you, and values kept between restarts. <code class="cmd">/fightbot example help</code> lists the rest.</p>
+<p><a href="assets/downloads/example-extension.zip" rel="noopener">Download it</a>, or read the whole thing here:</p>
+<details class="code-file" open><summary>ExampleExtension.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.Extension;
+import com.example.fightbot.api.FightBotApi;
+
+/**
+ * The Example Extension: a FightBot extension that uses every tool an
+ * extension has, so you can see how each one works and copy what you need.
+ * It doesn't do anything useful on its own. Start here, then read the other
+ * classes, one for each tool:
+ *
+ *   ExampleCommands   /fb example ... - commands, Tab suggestions, replies
+ *   ExampleBots       spawning bots and telling them what to do
+ *   ExamplePlayers    what an extension can know about players, and showing them things
+ *   ExampleMenus      chest menus and clicks
+ *   ExampleEffects    particles, sounds, lightning and fireworks
+ *   ExampleTimers     doing something later, or again and again
+ *   ExampleEvents     reacting when players join, chat, die or hit a bot
+ *   ExampleStorage    keeping values between restarts
+ *
+ * Every tool comes from the FightBotApi that onEnable is given. FightBot
+ * calls everything in an extension on the server's main thread, one thing at
+ * a time, so there's nothing to lock - but keep each call quick.
+ *
+ * Making your own? Copy this folder, change extension.yml (id, name, main),
+ * rename the package, and build it with build.sh. The guide:
+ * https://www.fightmc.xyz/make-extension.html
+ */
+public final class ExampleExtension implements Extension {
+
+    /** Kept so onDisable can say goodbye; everything else gets it passed in. */
+    private FightBotApi api;
+
+    /**
+     * Called once when the extension turns on: when the server starts,
+     * after /fb extensions reload, or /fb extensions on example-extension.
+     * Register commands, events and timers here.
+     */
+    @Override
+    public void onEnable(FightBotApi api) {
+        this.api = api;
+
+        // Each part sets itself up. They share the api, and a few of them share
+        // each other (the menu runs the same demos as the commands, say).
+        ExampleStorage storage = new ExampleStorage(api);
+        ExampleEffects effects = new ExampleEffects(api);
+        ExamplePlayers players = new ExamplePlayers(api);
+        ExampleTimers timers = new ExampleTimers(api, effects);
+        ExampleBots bots = new ExampleBots(api, timers);
+        ExampleMenus menus = new ExampleMenus(api, bots, players, effects, timers, storage);
+        new ExampleEvents(api, storage).register();
+        new ExampleCommands(api, bots, players, menus, effects, timers, storage).register();
+
+        // log() writes one line in the server console, marked with this extension's name.
+        api.log("Example Extension " + api.version() + " is on, running on FightBot " + api.fightBotVersion()
+                + ". Try /fb example.");
+    }
+
+    /**
+     * Called when the extension turns off. Optional: FightBot already removes
+     * this extension's commands, timers, menus and the bots it spawned.
+     * Use it for anything of your own to tidy up.
+     */
+    @Override
+    public void onDisable() {
+        if (this.api != null) this.api.log("Example Extension is off - its bots, timers and menus are gone.");
+    }
+}</pre></details>
+<details class="code-file"><summary>extension.yml</summary><pre># Every extension needs this file at the top of its jar.
+id: example-extension            # 2-32 small letters, numbers and -. Names its permission: fightbot.extension.example-extension
+name: Example Extension          # what /fb extensions shows
+version: 1.0.0
+main: xyz.fightmc.example.ExampleExtension   # the class that implements Extension
+author: FightBot
+description: "Uses every tool an extension has, to learn from - /fb example"
+fightbot: 6.6.0                  # the oldest FightBot it works with</pre></details>
+<details class="code-file"><summary>ExampleBots.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.Bot;
+import com.example.fightbot.api.Bots;
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.PlayerRef;
+import com.example.fightbot.api.Pos;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Bots: spawning them and telling them what to do. A Bot works for any bot
+ * on the server, not just this extension's own; bots().mine() is only the
+ * ones this extension spawned. Up to 50 of its own at once (the server owner
+ * sets that: extensions.max-bots-each), and they're removed when the
+ * extension turns off.
+ *
+ * A Bot is only a handle: if the bot has left, its methods do nothing and
+ * alive() says false. So it's safe to keep one around.
+ */
+final class ExampleBots {
+
+    private final FightBotApi api;
+    private final Bots bots;
+    private final ExampleTimers timers;
+
+    ExampleBots(FightBotApi api, ExampleTimers timers) {
+        this.api = api;
+        this.bots = api.bots();
+        this.timers = timers;
+    }
+
+    /** A spot a few blocks in front of a player, facing back at them. */
+    static Pos inFrontOf(PlayerRef p, double blocks) {
+        Pos at = p.pos();
+        // Minecraft's yaw: 0 faces south (+z), 90 west (-x)
+        double rad = Math.toRadians(at.yaw());
+        double x = at.x() - Math.sin(rad) * blocks;
+        double z = at.z() + Math.cos(rad) * blocks;
+        return new Pos(at.world(), x, at.y(), z).facing(at.yaw() + 180f, 0f);
+    }
+
+    /** Spawns a bot in front of the player. A name, or null for a random one. */
+    Bot spawn(PlayerRef p, String name) {
+        Pos at = inFrontOf(p, 3);
+        // spawn(at) picks a random name; spawn(name, at) uses yours (3-16 letters,
+        // numbers and _). Either gives null if it couldn't: the name's taken,
+        // or this extension already has as many bots as it may.
+        Bot bot = name == null ? this.bots.spawn(at) : this.bots.spawn(name, at);
+        if (bot != null) {
+            bot.lookAt(p);
+            bot.say("Hi " + p.name() + ", an extension made me!");
+        }
+        return bot;
+    }
+
+    /** The bot nearest a player: this extension's own first, then any. */
+    Optional&lt;Bot&gt; nearest(PlayerRef p) {
+        Comparator&lt;Bot&gt; byDistance = Comparator.comparingDouble(b -&gt; b.pos() == null ? Double.MAX_VALUE : b.pos().distance(p.pos()));
+        Optional&lt;Bot&gt; mine = this.bots.mine().stream().filter(Bot::alive).min(byDistance);
+        return mine.isPresent() ? mine : this.bots.all().stream().filter(Bot::alive).min(byDistance);
+    }
+
+    /** Every bot, and what an extension can know about each. */
+    void list(PlayerRef p) {
+        List&lt;Bot&gt; all = this.bots.all();
+        p.message("&amp;6--- " + all.size() + " bot(s), " + this.bots.mine().size() + " of them this extension's ---");
+        for (Bot b : all) {
+            p.message("&amp;f" + b.name()
+                    + " &amp;7health &amp;f" + Math.round(b.health()) + "/" + Math.round(b.maxHealth())
+                    + " &amp;7group &amp;f" + (b.group() == null ? "none" : b.group())
+                    + " &amp;7" + (b.fighting() ? "&amp;cfighting" : "not fighting")
+                    + " &amp;7at &amp;f" + b.pos());
+        }
+    }
+
+    /** Every small movement, one after another, a timer apart. */
+    void moves(Bot bot, PlayerRef p) {
+        bot.lookAt(p);
+        bot.sneak(true);                                     // crouch
+        this.timers.later(15, () -&gt; bot.sneak(false));       // ...stand up again
+        this.timers.later(25, bot::jump);                    // jump
+        this.timers.later(40, bot::swing);                   // swing its arm
+        this.timers.later(50, bot::swing);
+        this.timers.later(60, () -&gt; bot.lookAt(p.pos().add(0, 10, 0)));   // look at a spot: up above you
+        this.timers.later(80, bot::stopLooking);             // and look where it likes again
+    }
+
+    /** Tells the bot to fight the player. Bots don't fight players in creative or spectator. */
+    void fight(Bot bot, PlayerRef p) {
+        bot.fight(p);
+        bot.say("You asked for it!");
+    }
+
+    /** Two of this extension's bots fight each other, if it has two. */
+    boolean fightEachOther() {
+        List&lt;Bot&gt; mine = this.bots.mine();
+        if (mine.size() &lt; 2) return false;
+        mine.get(0).fight(mine.get(1));       // fight(Bot): bot against bot
+        return true;
+    }
+
+    /** Walks to the player (round what's in the way), or teleports there. */
+    void come(Bot bot, PlayerRef p, boolean teleport) {
+        if (teleport) bot.teleport(inFrontOf(p, 2));
+        else bot.walkTo(p.pos());
+    }
+
+    /** An emote (needs Emotecraft) or a kit (one of the server's 1-7, or a ready-made one). */
+    String dressUp(Bot bot, String what) {
+        if (bot.kit(what)) return "&amp;aIt put on the kit " + what + ".";
+        if (bot.emote(what)) return "&amp;aIt's playing the emote " + what + ".";
+        return "&amp;cThere's no kit or emote called " + what + " (kits: 1-7, diamond-sword, netherite-sword, mace, crystal, cart).";
+    }
+
+    /** Stops whatever the bot's doing: fighting, roaming, walking. */
+    void stop(Bot bot) {
+        bot.stop();
+    }
+
+    /** Sets it wandering about near where it is. */
+    void roam(Bot bot) {
+        bot.roam();
+    }
+
+    /** Removes every bot this extension spawned. Other bots stay. */
+    int removeMine() {
+        List&lt;Bot&gt; mine = this.bots.mine();
+        for (Bot b : mine) b.remove();
+        this.api.log("removed " + mine.size() + " of its own bots");
+        return mine.size();
+    }
+}</pre></details>
+<details class="code-file"><summary>ExampleCommands.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.Bot;
+import com.example.fightbot.api.CommandCall;
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.PlayerRef;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Commands: an extension adds its own words to /fightbot (/fb). This one adds
+ * /fb example. Using it needs fightbot.extension.example-extension (or
+ * fightbot.extensions), which ops have.
+ *
+ * A command can't take a word FightBot or another extension already has:
+ * register() says false if so.
+ */
+final class ExampleCommands {
+
+    /** The words after /fb example, for Tab and for help. */
+    private static final List&lt;String&gt; WORDS = List.of(
+            "menu", "spawn", "bots", "fight", "duel", "moves", "come", "tp", "roam", "stop", "say", "wear",
+            "effects", "countdown", "me", "events", "storage", "remove", "help");
+
+    private final FightBotApi api;
+    private final ExampleBots bots;
+    private final ExamplePlayers players;
+    private final ExampleMenus menus;
+    private final ExampleEffects effects;
+    private final ExampleTimers timers;
+    private final ExampleStorage storage;
+
+    ExampleCommands(FightBotApi api, ExampleBots bots, ExamplePlayers players, ExampleMenus menus,
+                    ExampleEffects effects, ExampleTimers timers, ExampleStorage storage) {
+        this.api = api;
+        this.bots = bots;
+        this.players = players;
+        this.menus = menus;
+        this.effects = effects;
+        this.timers = timers;
+        this.storage = storage;
+    }
+
+    void register() {
+        // register(word, description, what it runs, Tab suggestions)
+        boolean ok = this.api.commands().register("example", "every tool an extension has, to learn from",
+                this::run, this::tab);
+        if (!ok) this.api.log("couldn't add /fb example - something else already has that word");
+    }
+
+    /**
+     * Tab suggestions: given the words typed so far (after /fb example; the
+     * last one may be half typed), give back the choices for that last word.
+     */
+    private List&lt;String&gt; tab(List&lt;String&gt; typed) {
+        List&lt;String&gt; choices;
+        if (typed.size() &lt;= 1) {
+            choices = WORDS;
+        } else {
+            choices = switch (typed.get(0).toLowerCase()) {
+                case "events" -&gt; List.of("on", "off");
+                case "wear" -&gt; List.of("1", "2", "diamond-sword", "netherite-sword", "mace", "crystal", "cart");
+                case "spawn" -&gt; List.of("ExampleBot");
+                case "storage" -&gt; List.of("forget");
+                default -&gt; List.of();
+            };
+        }
+        // Only the ones that start with what's been typed so far.
+        String sofar = typed.isEmpty() ? "" : typed.get(typed.size() - 1).toLowerCase();
+        List&lt;String&gt; out = new ArrayList&lt;&gt;();
+        for (String c : choices) if (c.toLowerCase().startsWith(sofar)) out.add(c);
+        return out;
+    }
+
+    private void run(CommandCall call) {
+        // args(): the words after /fb example. player(): who typed it, or null from the console.
+        List&lt;String&gt; args = call.args();
+        String word = args.isEmpty() ? "menu" : args.get(0).toLowerCase();
+        PlayerRef p = call.player();
+
+        // A few work from the console too.
+        switch (word) {
+            case "help" -&gt; { this.help(call); return; }
+            case "bots" -&gt; {
+                if (p != null) this.bots.list(p);
+                else call.reply(this.api.bots().all().size() + " bot(s), " + this.api.bots().mine().size() + " of them this extension's");
+                return;
+            }
+            case "remove" -&gt; { call.reply("&amp;7Removed " + this.bots.removeMine() + " bot(s)."); return; }
+            case "storage" -&gt; { this.storage(call, args); return; }
+            case "duel" -&gt; {
+                call.reply(this.bots.fightEachOther() ? "&amp;aTwo of this extension's bots are fighting each other."
+                        : "&amp;cThis extension needs two bots of its own first: /fb example spawn, twice.");
+                return;
+            }
+            default -&gt; { }
+        }
+
+        if (p == null) {
+            call.reply("Only players can use /fb example " + word + " - it needs somewhere to do it. Try /fb example help.");
+            return;
+        }
+
+        switch (word) {
+            case "menu" -&gt; this.menus.open(p);
+            case "spawn" -&gt; {
+                Bot b = this.bots.spawn(p, args.size() &gt; 1 ? args.get(1) : null);
+                if (b == null) call.reply("&amp;cCouldn't spawn one: the name's taken or not allowed, or this extension has as many bots as it may.");
+                else { this.effects.puff(b.pos()); call.reply("&amp;aSpawned " + b.name() + "."); }
+            }
+            case "fight" -&gt; this.withNearest(call, b -&gt; this.bots.fight(b, p));
+            case "moves" -&gt; this.withNearest(call, b -&gt; this.bots.moves(b, p));
+            case "come" -&gt; this.withNearest(call, b -&gt; this.bots.come(b, p, false));
+            case "tp" -&gt; this.withNearest(call, b -&gt; this.bots.come(b, p, true));
+            case "roam" -&gt; this.withNearest(call, this.bots::roam);
+            case "stop" -&gt; this.withNearest(call, this.bots::stop);
+            case "say" -&gt; {
+                // Everything after "say", joined back up. A bot never runs a command: "/op x" is said as "op x".
+                String text = String.join(" ", args.subList(1, args.size()));
+                this.withNearest(call, b -&gt; b.say(text.isEmpty() ? "Hello!" : text));
+            }
+            case "wear" -&gt; {
+                if (args.size() &lt; 2) { call.reply("&amp;7/fb example wear &lt;kit or emote&gt;"); return; }
+                this.withNearest(call, b -&gt; call.reply(this.bots.dressUp(b, args.get(1))));
+            }
+            case "effects" -&gt; this.effects.showOff(p.pos());
+            case "countdown" -&gt; this.timers.countdown(p);
+            case "me" -&gt; { this.players.describe(p); this.players.showOff(p); }
+            case "events" -&gt; {
+                boolean on = args.size() &gt; 1 ? args.get(1).equalsIgnoreCase("on") : !this.storage.eventsOn(p.id());
+                this.storage.setEvents(p.id(), on);
+                call.reply(on ? "&amp;aEvent messages on: join, chat, die, or hit a bot to see them."
+                        : "&amp;7Event messages off.");
+            }
+            default -&gt; call.reply("&amp;cThere's no /fb example " + word + ". Try /fb example help.");
+        }
+    }
+
+    private void help(CommandCall call) {
+        call.reply("&amp;6--- /fb example ---");
+        call.reply("&amp;f/fb example &amp;7- the menu of demos");
+        call.reply("&amp;f/fb example spawn [name] &amp;7- a bot in front of you");
+        call.reply("&amp;f/fb example bots &amp;7- every bot, and what an extension knows about each");
+        call.reply("&amp;f/fb example fight | moves | come | tp | roam | stop &amp;7- your nearest bot does it");
+        call.reply("&amp;f/fb example say &lt;text&gt; | wear &lt;kit or emote&gt; &amp;7- the same");
+        call.reply("&amp;f/fb example duel &amp;7- two of this extension's bots fight each other");
+        call.reply("&amp;f/fb example effects | countdown | me &amp;7- effects, a timer, and what it knows about you");
+        call.reply("&amp;f/fb example events [on|off] &amp;7- a message whenever an event comes in");
+        call.reply("&amp;f/fb example storage [forget] &amp;7- what it has kept between restarts");
+        call.reply("&amp;f/fb example remove &amp;7- removes this extension's bots");
+    }
+
+    private void storage(CommandCall call, List&lt;String&gt; args) {
+        if (args.size() &gt; 1 &amp;&amp; args.get(1).equalsIgnoreCase("forget")) {
+            call.reply("&amp;7Forgot " + this.storage.forgetAll() + " value(s).");
+            return;
+        }
+        List&lt;String&gt; keys = this.storage.keys();
+        call.reply("&amp;6--- " + keys.size() + " value(s) kept ---");
+        List&lt;String&gt; lines = new ArrayList&lt;&gt;();
+        for (String k : keys) lines.add("&amp;f" + k + " &amp;7= &amp;e" + this.storage.get(k));
+        lines.forEach(call::reply);
+    }
+
+    /** Runs something on the bot nearest the player, or says there isn't one. */
+    private void withNearest(CommandCall call, java.util.function.Consumer&lt;Bot&gt; what) {
+        Optional&lt;Bot&gt; bot = this.bots.nearest(call.player());
+        if (bot.isPresent()) what.accept(bot.get());
+        else call.reply("&amp;cThere are no bots. /fb example spawn first.");
+    }
+}</pre></details>
+<details class="code-file"><summary>ExampleEffects.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.Effects;
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.Pos;
+
+/**
+ * Effects: things everyone nearby sees or hears. None of them can hurt
+ * anyone or break anything: the lightning is only a look, and the fireworks
+ * do no damage. Up to 20 fireworks a second.
+ *
+ * Particle names are the server's own: "NOTE" or "note", "HEART",
+ * "HAPPY_VILLAGER". Sounds can be the game's id, "entity.player.levelup"
+ * (a resource pack's own sounds work this way too), or the server's name,
+ * "ENTITY_PLAYER_LEVELUP". An unknown name just does nothing.
+ */
+final class ExampleEffects {
+
+    private final Effects effects;
+
+    ExampleEffects(FightBotApi api) {
+        this.effects = api.effects();
+    }
+
+    /** Every effect at once, around a spot. */
+    void showOff(Pos at) {
+        Pos head = at.add(0, 2, 0);
+
+        // particle(where, which, how many, how far they spread in blocks)
+        this.effects.particle(head, "HEART", 6, 0.6);
+        this.effects.particle(at.add(0, 1, 0), "HAPPY_VILLAGER", 20, 1.0);
+
+        // sound(where, which, volume 0-1+, pitch 0.5-2)
+        this.effects.sound(at, "entity.player.levelup", 1.0f, 1.2f);
+
+        // a firework burst, in any number of colours ("#RRGGBB")
+        this.effects.firework(head.add(0, 2, 0), "#FF5555", "#FFAA00", "#55FFFF");
+
+        // lightning that only looks like it: no damage, no fire
+        this.effects.lightning(at.add(4, 0, 0));
+    }
+
+    /** A small puff, used by other examples to show where something happened. */
+    void puff(Pos at) {
+        this.effects.particle(at.add(0, 1, 0), "CLOUD", 12, 0.4);
+        this.effects.sound(at, "entity.chicken.egg", 0.8f, 1.0f);
+    }
+
+    /** A firework in one colour, for the countdown in ExampleTimers. */
+    void burst(Pos at, String colour) {
+        this.effects.firework(at, colour);
+    }
+
+    /** A note particle and a note block sound: one beat of the countdown. */
+    void beep(Pos at, float pitch) {
+        this.effects.particle(at.add(0, 2.2, 0), "NOTE", 1, 0.0);
+        this.effects.sound(at, "block.note_block.pling", 1.0f, pitch);
+    }
+}</pre></details>
+<details class="code-file"><summary>ExampleEvents.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.Bot;
+import com.example.fightbot.api.Events;
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.PlayerRef;
+
+/**
+ * Events: FightBot calls you when something happens. Register them once, in
+ * onEnable. They can't cancel anything or change what happened - they're
+ * for reacting.
+ *
+ *   onJoin / onQuit   a real player joins or leaves (never a bot)
+ *   onChat            a player chats (the text they typed)
+ *   onDeath           a player dies
+ *   onBotHit          a player hits a bot
+ *   onBotDeath        a bot dies
+ *
+ * So the example doesn't fill anyone's chat, each player turns these
+ * messages on for themselves: /fb example events on.
+ */
+final class ExampleEvents {
+
+    private final FightBotApi api;
+    private final ExampleStorage storage;
+
+    ExampleEvents(FightBotApi api, ExampleStorage storage) {
+        this.api = api;
+        this.storage = storage;
+    }
+
+    void register() {
+        Events events = this.api.events();
+
+        events.onJoin(p -&gt; {
+            // Counting joins, kept between restarts.
+            int n = this.storage.countUp("joins");
+            this.api.log(p.name() + " joined - join number " + n + " since this extension was added");
+            if (this.storage.eventsOn(p.id())) p.message("&amp;7[onJoin] &amp;fWelcome back. That's join " + n + " on this server.");
+        });
+
+        events.onQuit(p -&gt; this.api.log(p.name() + " left"));
+
+        events.onChat((p, text) -&gt; {
+            if (this.storage.eventsOn(p.id())) p.message("&amp;7[onChat] &amp;fYou said: " + text);
+            // Say "hello bots" and this extension's bots near you say hello back.
+            if (text.equalsIgnoreCase("hello bots")) {
+                for (Bot b : this.api.bots().mine()) {
+                    if (b.pos() != null &amp;&amp; b.pos().distance(p.pos()) &lt; 16) {
+                        b.lookAt(p);
+                        b.say("Hello " + p.name() + "!");
+                    }
+                }
+            }
+        });
+
+        events.onDeath(p -&gt; {
+            if (this.storage.eventsOn(p.id())) p.message("&amp;7[onDeath] &amp;fYou died at " + p.pos());
+        });
+
+        events.onBotHit((bot, p) -&gt; {
+            if (this.storage.eventsOn(p.id())) {
+                p.actionBar("&amp;7[onBotHit] &amp;fYou hit &amp;e" + bot.name() + "&amp;f: " + Math.round(bot.health()) + " health left");
+            }
+        });
+
+        events.onBotDeath(bot -&gt; {
+            this.api.log(bot.name() + " died");
+            for (PlayerRef p : this.api.players().online()) {
+                if (this.storage.eventsOn(p.id())) p.message("&amp;7[onBotDeath] &amp;f" + bot.name() + " died");
+            }
+        });
+    }
+}</pre></details>
+<details class="code-file"><summary>ExampleMenus.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.Bot;
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.Menu;
+import com.example.fightbot.api.MenuClick;
+import com.example.fightbot.api.Menus;
+import com.example.fightbot.api.PlayerRef;
+
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Menus: chest screens with items to click. Nobody can take the items out.
+ * A menu can be opened for any number of players, and up to 32 at once per
+ * extension. Items are named by the game's material: "DIAMOND_SWORD",
+ * "PLAYER_HEAD", "LIME_DYE".
+ *
+ * This one is the front door of the example: /fb example opens it, and each
+ * item runs one of the demos the commands run too.
+ */
+final class ExampleMenus {
+
+    private final Menus menus;
+    private final ExampleBots bots;
+    private final ExamplePlayers players;
+    private final ExampleEffects effects;
+    private final ExampleTimers timers;
+    private final ExampleStorage storage;
+
+    ExampleMenus(FightBotApi api, ExampleBots bots, ExamplePlayers players, ExampleEffects effects,
+                 ExampleTimers timers, ExampleStorage storage) {
+        this.menus = api.menus();
+        this.bots = bots;
+        this.players = players;
+        this.effects = effects;
+        this.timers = timers;
+        this.storage = storage;
+    }
+
+    void open(PlayerRef p) {
+        // create(title, rows): 1 to 6 rows of 9. Titles can use &amp; colours.
+        Menu menu = this.menus.create("&amp;8Example Extension", 3);
+
+        // item(slot, item, name, lore lines, what a click does)
+        // slots count from 0, left to right, top to bottom: row 2 starts at 9.
+        menu.item(10, "VILLAGER_SPAWN_EGG", "&amp;aSpawn a bot", List.of("&amp;7bots().spawn(...) in front of you"),
+                click -&gt; this.spawn(click));
+        menu.item(11, "IRON_SWORD", "&amp;cFight me", List.of("&amp;7Your nearest bot: bot.fight(player)",
+                "&amp;7(not in creative or spectator)"), click -&gt; {
+            this.withNearest(click, b -&gt; this.bots.fight(b, click.player()));
+            menu.close();   // close() shuts it for everyone looking
+        });
+        menu.item(12, "FEATHER", "&amp;eMoves", List.of("&amp;7sneak, jump, swing, lookAt - on timers"),
+                click -&gt; this.withNearest(click, b -&gt; this.bots.moves(b, click.player())));
+        menu.item(13, "FIREWORK_ROCKET", "&amp;dEffects", List.of("&amp;7particles, sounds, lightning, fireworks"),
+                click -&gt; this.effects.showOff(click.player().pos()));
+        menu.item(14, "CLOCK", "&amp;6Countdown", List.of("&amp;7timers().every(...), cancelling itself"),
+                click -&gt; {
+                    menu.close();
+                    this.timers.countdown(click.player());
+                });
+        menu.item(15, "PLAYER_HEAD", "&amp;bAbout you", List.of("&amp;7What an extension knows about a player,",
+                "&amp;7and every way to show them something"), click -&gt; {
+            menu.close();
+            this.players.describe(click.player());
+            this.players.showOff(click.player());
+        });
+        menu.item(16, "CHEST", "&amp;fStorage", List.of("&amp;7Clicks on this item, counted",
+                "&amp;7and kept between restarts"), click -&gt; {
+            int n = this.storage.countUp("menu-clicks");
+            click.player().actionBar("&amp;fThis item has been clicked &amp;e" + n + "&amp;f time(s), ever.");
+        });
+
+        // Clicks can tell left from right, and shift.
+        menu.item(22, "BARRIER", "&amp;cRemove my bots", List.of("&amp;7Left-click: this extension's bots",
+                "&amp;7Shift-click: just the nearest one"), click -&gt; {
+            if (click.shiftClick()) {
+                this.withNearest(click, Bot::remove);
+            } else {
+                int n = this.bots.removeMine();
+                click.player().message("&amp;7Removed " + n + " bot(s).");
+            }
+            menu.close();
+        });
+
+        menu.open(p);
+    }
+
+    private void spawn(MenuClick click) {
+        // A right-click spawns one called "ExampleBot", a left-click a random name.
+        Bot bot = this.bots.spawn(click.player(), click.rightClick() ? "ExampleBot" : null);
+        if (bot == null) click.player().message("&amp;cCouldn't spawn one: that name's taken, or this extension has as many bots as it may.");
+        else this.effects.puff(bot.pos());
+    }
+
+    /** Runs something on the bot nearest whoever clicked, or says there isn't one. */
+    private void withNearest(MenuClick click, java.util.function.Consumer&lt;Bot&gt; what) {
+        Optional&lt;Bot&gt; bot = this.bots.nearest(click.player());
+        if (bot.isPresent()) what.accept(bot.get());
+        else click.player().message("&amp;cThere are no bots. Spawn one first.");
+    }
+}</pre></details>
+<details class="code-file"><summary>ExamplePlayers.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.PlayerRef;
+import com.example.fightbot.api.Players;
+
+/**
+ * Players: the real players online - never bots. An extension can know a
+ * player's name, id, where they are, their health and game mode, and whether
+ * they have a permission. It can't see their inventory, address or anything
+ * they haven't shown everyone.
+ *
+ * It can show them things: a chat message, the action bar (above the
+ * hotbar), a title, and a sound only they hear.
+ *
+ * Text can use &amp; colour codes: &amp;a green, &amp;c red, &amp;e yellow, &amp;7 grey, &amp;l bold.
+ */
+final class ExamplePlayers {
+
+    private final Players players;
+
+    ExamplePlayers(FightBotApi api) {
+        this.players = api.players();
+    }
+
+    /** Everything an extension may know about one player, told to them. */
+    void describe(PlayerRef p) {
+        p.message("&amp;6--- What an extension knows about you ---");
+        p.message("&amp;7Name: &amp;f" + p.name());
+        p.message("&amp;7Id: &amp;f" + p.id());                       // their UUID, as text
+        p.message("&amp;7Online: &amp;f" + p.online());               // false once they've left
+        p.message("&amp;7Where: &amp;f" + p.pos());                   // world x y z (also yaw and pitch: pos().yaw())
+        p.message("&amp;7Health: &amp;f" + Math.round(p.health() * 10) / 10.0);
+        p.message("&amp;7Game mode: &amp;f" + p.gameMode());          // SURVIVAL, CREATIVE, ADVENTURE or SPECTATOR
+        p.message("&amp;7Has fightbot.extensions: &amp;f" + p.hasPermission("fightbot.extensions"));
+        p.message("&amp;7Players online: &amp;f" + this.players.online().size());
+    }
+
+    /** Every way to show a player something. */
+    void showOff(PlayerRef p) {
+        p.message("&amp;aA chat message.");
+        p.actionBar("&amp;eThe action bar, above your hotbar");
+        // title(title, subtitle, fade in, stay, fade out) - the times are in ticks
+        p.title("&amp;dA title", "&amp;7and a subtitle", 10, 50, 10);
+        // a sound only this player hears
+        p.sound("entity.experience_orb.pickup", 1.0f, 1.0f);
+    }
+
+    /** Finds a player by name, or null if they aren't online. */
+    PlayerRef find(String name) {
+        return this.players.get(name);
+    }
+
+    /** Tells every op-like player something (whoever has fightbot.extensions). */
+    void tellStaff(String text) {
+        for (PlayerRef p : this.players.online()) {
+            if (p.hasPermission("fightbot.extensions")) p.message(text);
+        }
+    }
+}</pre></details>
+<details class="code-file"><summary>ExampleStorage.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.Storage;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Storage: a few values of the extension's own that are kept between
+ * restarts (in plugins/FightBot/extensions/data/example-extension.yml).
+ * Keys and values are text - turn numbers into text and back yourself.
+ * A key is 1 to 64 letters, numbers, _ or - (no dots or spaces; any other
+ * key is an error). Up to 500 keys, each value up to 1,000 characters.
+ * set() says false when you're over that.
+ */
+final class ExampleStorage {
+
+    private final Storage storage;
+
+    ExampleStorage(FightBotApi api) {
+        this.storage = api.storage();
+    }
+
+    /** Adds one to a counter and gives back the new count. */
+    int countUp(String key) {
+        // get(key, otherwise): the value, or "0" if there isn't one yet
+        int n;
+        try {
+            n = Integer.parseInt(this.storage.get(key, "0"));
+        } catch (NumberFormatException e) {
+            n = 0;   // someone edited the file by hand - start again
+        }
+        n++;
+        this.storage.set(key, String.valueOf(n));
+        return n;
+    }
+
+    /** Whether a player has turned event messages on (see ExampleEvents). */
+    boolean eventsOn(String playerId) {
+        // get(key) alone gives null when there's nothing kept
+        return "on".equals(this.storage.get("events-" + playerId));
+    }
+
+    void setEvents(String playerId, boolean on) {
+        // set(key, null) forgets the key altogether
+        this.storage.set("events-" + playerId, on ? "on" : null);
+    }
+
+    /** Every key kept so far, sorted, for /fb example storage. */
+    List&lt;String&gt; keys() {
+        List&lt;String&gt; keys = new ArrayList&lt;&gt;(this.storage.keys());
+        Collections.sort(keys);
+        return keys;
+    }
+
+    String get(String key) {
+        return this.storage.get(key);
+    }
+
+    /** Forgets everything this extension has kept. */
+    int forgetAll() {
+        List&lt;String&gt; keys = this.keys();
+        for (String k : keys) this.storage.set(k, null);
+        return keys.size();
+    }
+}</pre></details>
+<details class="code-file"><summary>ExampleTimers.java</summary><pre>package xyz.fightmc.example;
+
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.PlayerRef;
+import com.example.fightbot.api.Timer;
+import com.example.fightbot.api.Timers;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Timers: doing something later, or again and again. Times are in ticks:
+ * 20 ticks is a second. Up to 64 timers at once per extension; FightBot
+ * stops them all when the extension turns off.
+ *
+ * Never wait inside your own code (there's no sleep for extensions): use a
+ * timer, so the server keeps running in between.
+ */
+final class ExampleTimers {
+
+    private final Timers timers;
+    private final ExampleEffects effects;
+
+    /** One countdown per player, so starting another cancels the first. */
+    private final Map&lt;String, Timer&gt; countdowns = new HashMap&lt;&gt;();
+
+    ExampleTimers(FightBotApi api, ExampleEffects effects) {
+        this.timers = api.timers();
+        this.effects = effects;
+    }
+
+    /** Runs something once, after a number of ticks. */
+    Timer later(int ticks, Runnable run) {
+        return this.timers.later(ticks, run);
+    }
+
+    /**
+     * A 3-2-1 countdown on the player's screen, using every(): it runs every
+     * 20 ticks until it cancels itself.
+     */
+    void countdown(PlayerRef p) {
+        Timer old = this.countdowns.remove(p.id());
+        if (old != null) old.cancel();               // cancel() stops a timer; running() says if it still is
+
+        int[] left = {3};                            // an array so the lambda below can change it
+        Timer[] self = new Timer[1];
+        self[0] = this.timers.every(20, () -&gt; {
+            if (!p.online()) {                       // they left - stop
+                self[0].cancel();
+                return;
+            }
+            if (left[0] &gt; 0) {
+                p.title("&amp;e" + left[0], "&amp;7every(20, ...) runs once a second", 0, 25, 0);
+                this.effects.beep(p.pos(), 0.6f + 0.2f * (3 - left[0]));
+                left[0]--;
+            } else {
+                p.title("&amp;aGo!", "&amp;7and the timer cancels itself", 0, 30, 10);
+                this.effects.burst(p.pos().add(0, 3, 0), "#55FF55");
+                self[0].cancel();
+                this.countdowns.remove(p.id());
+            }
+        });
+        this.countdowns.put(p.id(), self[0]);
+    }
+}</pre></details>
+<details class="code-file"><summary>README.md</summary><pre># Example Extension - every FightBot extension tool, to learn from
+
+Like an example mod: it doesn't do anything useful. It uses every tool a FightBot extension has, one class for each,
+with comments saying what every line does. Copy it to start your own: change `extension.yml` (id, name, main),
+rename the package, and build.
+
+| Class | What it shows |
+|---|---|
+| `ExampleExtension` | Where it starts: `onEnable` and `onDisable` |
+| `ExampleCommands` | `/fb example ...`, Tab suggestions, replies |
+| `ExampleBots` | Spawning bots and telling them what to do |
+| `ExamplePlayers` | What an extension knows about a player, and showing them things |
+| `ExampleMenus` | Chest menus and clicks |
+| `ExampleEffects` | Particles, sounds, lightning and fireworks |
+| `ExampleTimers` | Doing something later, or again and again |
+| `ExampleEvents` | Joins, chat, deaths, and bots being hit or dying |
+| `ExampleStorage` | Values kept between restarts |
+
+Build it against the FightBot jar (6.6.0 or newer) with Java 17 or newer:
+
+    ./build.sh path/to/FightBot-6.6.0.jar
+
+Then put `example-extension.jar` in `plugins/FightBot/extensions/` and run `/fightbot extensions reload`.
+In game, `/fightbot example` opens the menu of demos; `/fightbot example help` lists the commands.
+
+Every tool, the Java you can use and the limits: https://www.fightmc.xyz/make-extension.html</pre></details>
+<details class="code-file"><summary>build.sh</summary><pre>#!/bin/bash
+# Builds example-extension.jar. Usage: ./build.sh path/to/FightBot-6.6.0.jar
+# Needs Java 17 or newer (javac and jar).
+set -e
+cd "$(dirname "$0")"
+FB=${1:?give the path to your FightBot jar, e.g. ./build.sh ../FightBot-6.6.0.jar}
+rm -rf out &amp;&amp; mkdir -p out
+javac --release 17 -encoding UTF-8 -cp "$FB" -d out $(find src/main/java -name '*.java')
+cp src/main/resources/extension.yml out/
+jar cf example-extension.jar -C out .
+echo "built example-extension.jar - put it in plugins/FightBot/extensions/ and run /fightbot extensions reload"</pre></details>
+<h3 id="dance-party">Dance Party</h3>
+<p><code class="cmd">/fightbot party</code> sets the bots near you dancing, with note block music, notes over their heads and fireworks. <code class="cmd">/fightbot party music</code> opens a menu to choose the instrument, which it remembers. A small, finished extension, to see how the pieces fit together.</p>
+<p><a href="assets/downloads/dance-party-example.zip" rel="noopener">Download it</a>, or read it here:</p>
+<details class="code-file" open><summary>DanceParty.java</summary><pre>package xyz.fightmc.dance;
+
+import com.example.fightbot.api.Bot;
+import com.example.fightbot.api.CommandCall;
+import com.example.fightbot.api.Extension;
+import com.example.fightbot.api.FightBotApi;
+import com.example.fightbot.api.Menu;
+import com.example.fightbot.api.PlayerRef;
+import com.example.fightbot.api.Pos;
+import com.example.fightbot.api.Timer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * Dance Party: an example FightBot extension.
+ *
+ *   /fb party            start a party: the bots near you dance
+ *   /fb party 30         ...the bots within 30 blocks
+ *   /fb party stop       end it
+ *   /fb party music      pick the music, in a menu
+ *
+ * It shows each of FightBot's extension tools: a command (with Tab), bots,
+ * effects, a timer, a menu, events and storage. Everything happens in calls
+ * FightBot makes to it, on the server's main thread.
+ */
+public final class DanceParty implements Extension {
+
+    /** The instruments to choose from: a note block sound each, and an item to show it in the menu. */
+    private static final String[][] MUSIC = {
+            {"Harp", "block.note_block.harp", "NOTE_BLOCK"},
+            {"Bells", "block.note_block.bell", "GOLD_BLOCK"},
+            {"Flute", "block.note_block.flute", "CLAY"},
+            {"Banjo", "block.note_block.banjo", "HAY_BLOCK"},
+            {"Bass", "block.note_block.bass", "OAK_PLANKS"}};
+
+    /** A happy little tune: note block pitches, one every half second. */
+    private static final float[] TUNE = {1.0f, 1.26f, 1.5f, 1.26f, 1.0f, 0.84f, 1.0f, 1.26f, 1.5f, 1.68f, 1.5f, 1.26f};
+
+    private final Random random = new Random();
+    private FightBotApi api;
+    private Timer timer;
+    private final List&lt;Bot&gt; dancers = new ArrayList&lt;&gt;();
+    private int beat;
+
+    @Override
+    public void onEnable(FightBotApi api) {
+        this.api = api;
+        api.commands().register("party", "bots near you dance", this::command,
+                typed -&gt; typed.size() &lt;= 1 ? Arrays.asList("stop", "music", "16", "32") : new ArrayList&lt;&gt;());
+        // Hit a dancer and you get told off (in the action bar, above your hotbar)
+        api.events().onBotHit((bot, player) -&gt; {
+            if (this.dancers.contains(bot)) player.actionBar("&amp;dNo fighting at the party!");
+        });
+        api.log("ready - /fb party");
+    }
+
+    @Override
+    public void onDisable() {
+        this.stopParty();
+    }
+
+    private void command(CommandCall call) {
+        List&lt;String&gt; args = call.args();
+        String first = args.isEmpty() ? "" : args.get(0).toLowerCase();
+        if (first.equals("stop")) {
+            call.reply(this.dancers.isEmpty() ? "&amp;7There's no party on." : "&amp;dThe party's over.");
+            this.stopParty();
+            return;
+        }
+        if (first.equals("music")) {
+            if (call.player() == null) {
+                call.reply("&amp;7The music menu is for players. Now playing: " + this.music()[0]);
+            } else {
+                this.musicMenu(call.player());
+            }
+            return;
+        }
+        double radius = 16;
+        if (!first.isEmpty()) {
+            try {
+                radius = Math.max(2, Math.min(100, Double.parseDouble(first)));
+            } catch (NumberFormatException e) {
+                call.reply("&amp;cUsage: /fb party [blocks|stop|music]");
+                return;
+            }
+        }
+        // Who dances: the bots near whoever asked - or every bot, from the console
+        Pos centre = call.player() == null ? null : call.player().pos();
+        this.stopParty();
+        for (Bot bot : this.api.bots().all()) {
+            Pos at = bot.pos();
+            if (at == null) continue;
+            if (centre == null || at.distance(centre) &lt;= radius) {
+                bot.stop();
+                this.dancers.add(bot);
+            }
+        }
+        if (this.dancers.isEmpty()) {
+            call.reply("&amp;7No bots within " + (int) radius + " blocks to dance.");
+            return;
+        }
+        call.reply("&amp;dParty time! &amp;7" + this.dancers.size() + " bot" + (this.dancers.size() == 1 ? "" : "s")
+                + " dancing to " + this.music()[0] + ". &amp;f/fb party stop &amp;7ends it.");
+        this.beat = 0;
+        this.timer = this.api.timers().every(10, this::step);   // twice a second
+    }
+
+    /** One beat of the party. */
+    private void step() {
+        this.dancers.removeIf(b -&gt; !b.alive());
+        if (this.dancers.isEmpty()) {
+            this.stopParty();
+            return;
+        }
+        String sound = this.music()[1];
+        float pitch = TUNE[this.beat % TUNE.length];
+        for (Bot bot : this.dancers) {
+            Pos at = bot.pos();
+            if (at == null) continue;
+            // Bob up and down, spin round, jump now and then, wave
+            bot.sneak(this.beat % 2 == 0);
+            bot.lookAt(at.add(Math.cos(this.beat * 0.8) * 3, 1, Math.sin(this.beat * 0.8) * 3));
+            if (this.random.nextInt(4) == 0) bot.jump();
+            if (this.random.nextInt(3) == 0) bot.swing();
+            this.api.effects().particle(at.add(0, 2.3, 0), "NOTE", 2, 0.4);
+            this.api.effects().sound(at, sound, 0.6f, pitch);
+        }
+        // A firework over the party every four seconds
+        if (this.beat % 8 == 0) {
+            Bot lead = this.dancers.get(this.random.nextInt(this.dancers.size()));
+            Pos at = lead.pos();
+            if (at != null) this.api.effects().firework(at.add(0, 3, 0), randomColour(), randomColour());
+        }
+        this.beat++;
+    }
+
+    private void stopParty() {
+        if (this.timer != null) this.timer.cancel();
+        this.timer = null;
+        for (Bot bot : this.dancers) {
+            if (!bot.alive()) continue;
+            bot.sneak(false);
+            bot.stopLooking();
+        }
+        this.dancers.clear();
+    }
+
+    /** A menu to pick the music. The choice is kept between restarts. */
+    private void musicMenu(PlayerRef player) {
+        Menu menu = this.api.menus().create("&amp;5Party music", 1);
+        for (int i = 0; i &lt; MUSIC.length; i++) {
+            final String[] choice = MUSIC[i];
+            boolean now = choice[0].equals(this.music()[0]);
+            menu.item(2 + i, choice[2], (now ? "&amp;a" : "&amp;e") + choice[0],
+                    Arrays.asList(now ? "&amp;7Playing now" : "&amp;7Click to play this"),
+                    click -&gt; {
+                        this.api.storage().set("music", choice[0]);
+                        click.player().message("&amp;dThe party plays " + choice[0] + " now.");
+                        click.player().sound(choice[1], 1f, 1f);
+                        this.musicMenu(click.player());   // shown again, with the new choice
+                    });
+        }
+        menu.open(player);
+    }
+
+    private String[] music() {
+        String chosen = this.api.storage().get("music", "Harp");
+        for (String[] m : MUSIC) if (m[0].equals(chosen)) return m;
+        return MUSIC[0];
+    }
+
+    private String randomColour() {
+        String[] colours = {"#FF55FF", "#55FFFF", "#FFFF55", "#55FF55", "#FF5555", "#5555FF"};
+        return colours[this.random.nextInt(colours.length)];
+    }
+}</pre></details>
+<details class="code-file"><summary>extension.yml</summary><pre># Every extension has an extension.yml like this at the top of its jar.
+id: dance-party                       # 2-32 small letters, numbers and -
+name: Dance Party
+version: 1.0.0
+main: xyz.fightmc.dance.DanceParty     # the class that implements Extension
+author: FightBot
+description: "/fb party - nearby bots dance, with music, notes and fireworks. An example of how to make a FightBot extension."
+fightbot: 6.6.0                        # the oldest FightBot it works with</pre></details>
+<details class="code-file"><summary>README.md</summary><pre># Dance Party - an example FightBot extension
+
+`/fightbot party` sets the bots near you dancing, with note block music, notes and fireworks.
+`/fightbot party music` picks the instrument. `/fightbot party stop` ends it.
+
+Build it against the FightBot jar (6.6.0 or newer) with Java 17 or newer:
+
+    ./build.sh path/to/FightBot-6.6.0.jar
+
+Then put `dance-party.jar` in `plugins/FightBot/extensions/` and run `/fightbot extensions reload`.
+
+How extensions work, and every tool they can use: https://www.fightmc.xyz/make-extension.html</pre></details>
+<details class="code-file"><summary>build.sh</summary><pre>#!/bin/bash
+# Builds dance-party.jar. Usage: ./build.sh path/to/FightBot-6.6.0.jar
+set -e
+cd "$(dirname "$0")"
+FB=${1:?give the path to your FightBot jar, e.g. ./build.sh ../FightBot-6.6.0.jar}
+rm -rf out &amp;&amp; mkdir -p out
+javac --release 17 -encoding UTF-8 -cp "$FB" -d out $(find src/main/java -name '*.java')
+cp src/main/resources/extension.yml out/
+jar cf dance-party.jar -C out .
+echo "built dance-party.jar - put it in plugins/FightBot/extensions/ and run /fightbot extensions reload"</pre></details>
+<p>Sharing extensions on this site, the way skin packs are shared, is on the way. Every one will be checked before anyone can download it.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-plugin-api.html"><small>Previous</small>The plugin API</a><span></span></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

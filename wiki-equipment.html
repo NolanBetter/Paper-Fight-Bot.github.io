@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving a bot gear — Paper Fight Bot wiki</title>
+<meta name="description" content="Armor, weapons and items, by command or by hand.">
+<meta property="og:title" content="Giving a bot gear — Paper Fight Bot wiki">
+<meta property="og:description" content="Armor, weapons and items, by command or by hand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-equipment.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Giving a bot gear</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html" class="on" aria-current="page">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p><strong>The quick way:</strong> <code class="cmd">/fb kit BotName mace</code> gives it a full set.</p>
+<p><strong>By hand:</strong> in Creative mode, right-click the bot and put things in its inventory. Shift-click works.</p>
+<ul><li>The top row is armour, offhand and weapon.</li><li>Everything else goes below. The bot finds and uses it by itself: food, pearls, cobwebs, potions, bows and more.</li></ul>
+<p>If it won't open, the bot is busy. Type <code class="cmd">/fb stop</code> first.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Right-click a bot <strong>in creative mode</strong>, or use <strong>Open gear</strong> in its menu.</p>
+<p>It's laid out like your own inventory:</p>
+<div class="tw"><table class="two"><thead><tr><th>Where</th><th>What</th></tr></thead><tbody><tr><td>Top row, slots 1 to 4</td><td>Helmet, chestplate, leggings, boots</td></tr><tr><td>Top row, slot 6</td><td>Offhand: a totem or shield</td></tr><tr><td>Top row, slot 8</td><td>Main hand: its weapon</td></tr><tr><td>Second row</td><td>Panes, between its armour and what it carries</td></tr><tr><td>Rows 3 to 6</td><td>Anything else (row 3 is where a player's hotbar would be)</td></tr></tbody></table></div>
+<p><strong>Shift-click</strong> things from your own inventory and they go where they belong: armour on, a shield or totem in the offhand, a weapon in its hand, the rest below. Armour slots only take the armour worn there. Saves and kits made before 5.17.3 are moved into this layout by themselves.</p>
+<p>Only armour, the offhand and the weapon have fixed slots. Everything else can go <strong>anywhere</strong>, and the bot finds and uses what it carries:</p>
+<ul><li>an axe</li><li>food: eaten like a player eats it. Food fills its hunger, and the health comes back from that (fast while it's full up), so a hurt bot that isn't hungry heals by itself. In a fight it eats a golden apple first, for its effects; standing about, it saves them and eats ordinary food when it's hungry.</li><li>cobwebs</li><li>ender pearls</li><li>a water bucket</li><li>a mace and wind charges</li><li>an elytra, and firework rockets</li><li>a pickaxe</li><li>bottles o' enchanting, to mend Mending gear</li><li>a bow or crossbow, and arrows</li><li>a spear (it can be the weapon too)</li><li>TNT minecarts, rails and flint and steel, for <a href="wiki-fighting.html#cart-pvp" rel="noopener">cart PvP</a></li><li>end crystals and obsidian, for <a href="wiki-fighting.html#crystal-pvp" rel="noopener">crystal PvP</a></li></ul>
+<h2 id="wear-and-mending">Wear and mending</h2>
+<p>Bot gear wears out and breaks like yours: the game wears it down the same way, a point for each hit taken on armour and each hit with a weapon. Before 6.4.9 FightBot wore it down a second time on top, so it broke sooner than yours would. <code class="cmd">gear.durability: false</code> stops a bot's gear wearing at all. When something breaks, the bot puts on the best spare in its pack (<code class="cmd">gear.replace-broken</code>). A bot wearing <strong>Mending</strong> gear, with <strong>bottles o' enchanting</strong> anywhere in its inventory, mends like a player: it throws the bottles down in front of itself and picks up the XP. The repair is the game's own, so a worn-out netherite set takes over a hundred bottles.</p>
+<ul><li><code class="cmd">gear.mending-throw-speed</code> (<code class="cmd">0.5</code>): how hard it throws each bottle.</li><li><code class="cmd">gear.mending-throw-angle</code> (<code class="cmd">45</code>): how far down it throws. <code class="cmd">0</code> is straight ahead, <code class="cmd">90</code> is at its feet.</li><li><code class="cmd">gear.repair-after-fight-seconds</code> (<code class="cmd">30</code>): a bot standing about gets its gear back to full this long after its last fight. A bot that never fought, like a practice dummy, always has full gear.</li></ul>
+<p>A bot mends until its Mending gear is back above 60%, or it runs out of bottles (20 seconds at most), backing off from you while it does. Hurt, it eats a gapple first, then goes back to the bottles. Bottles come in bursts with a short pause (<code class="cmd">gear.mending-burst</code>).</p>
+<h2 id="keeping-its-gear-like-a-player">Keeping its gear like a player</h2>
+<p>Since 6.5.2 a bot looks after its gear in a fight, one piece at a time and about a second apart, the way a person right-clicks a piece on from their hotbar:</p>
+<ul><li><strong>The best armour it carries goes on</strong> (<code class="cmd">gear.wear-best-armour</code>). Protection counts as well as what the armour's made of, so a Protection IV diamond chestplate beats a plain netherite one. An empty armour slot is filled from its pack too.</li><li><strong>Nearly broken gear is saved</strong> (<code class="cmd">gear.save-durability</code>, 20). A piece of armour or a weapon without Mending that's this close to breaking is swapped for a spare of the same kind it carries, and kept for later. Gear with Mending stays on: the bot mends it with XP bottles. <code class="cmd">0</code> lets each piece wear out.</li><li><strong>Totems and shields</strong> (<code class="cmd">gear.totem-swap</code>). With a shield in its offhand and a totem in its pack: <code class="cmd">auto</code> (the default) has Easy bots always hold the totem, while Medium and Hard keep blocking with the shield, swap to the totem when their health drops to <code class="cmd">gear.totem-swap-health</code> (50%) and swap back once it's well up again. <code class="cmd">always</code> has every bot hold the totem, <code class="cmd">low-health</code> has every bot swap like Medium and Hard, and <code class="cmd">off</code> never swaps by itself.</li></ul>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-bot-menu.html"><small>Previous</small>A bot's own menu</a><a class="next" href="wiki-kits-and-saves.html"><small>Next</small>Kits and saves</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

@@ -101,7 +101,9 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------- content
-    // The FAQ and wiki. Public to read, owner only to change.
+    // content/lock, the switch that locks the site. Public to read, owner only
+    // to change. (content/faq and content/wiki are left over from when those
+    // pages could be edited on the site. Nothing reads them any more.)
     match /content/{page} {
       allow read: if true;
       allow write: if isOwner();

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groups (teams) — Paper Fight Bot wiki</title>
+<meta name="description" content="Put bots on teams and give the whole team orders.">
+<meta property="og:title" content="Groups (teams) — Paper Fight Bot wiki">
+<meta property="og:description" content="Put bots on teams and give the whole team orders.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-groups.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Groups (teams)</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html" class="on" aria-current="page">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>A group is a team. Its members don't hurt each other.</p>
+<ol><li><code class="cmd">/fb groupcreate red</code></li><li><code class="cmd">/fb groupadd red --free</code> puts in every bot that has no team yet.</li><li>Do the same with another team, like <code class="cmd">blue</code>.</li><li><code class="cmd">/fb groupfight red blue</code></li></ol>
+<p>Players can be in a group too: <code class="cmd">/fb groupadd red --player Steve</code>. <code class="cmd">/fb groups</code> has it all as a screen you can click.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Bots <strong>and players</strong> can be in a group, one group at a time; adding one that's in another group moves it.</p>
+<p><strong>Teams.</strong> Players in a group are on the team with its bots. In a group fight, the other side goes after them too, so 3 against 300 works: all 300 go after the 3. With <code class="cmd">groups.friendly-fire: false</code> (the default), a bot never fights back against someone in its own group, player or bot, and won't use a crystal or a TNT cart that would blow up a teammate. <code class="cmd">true</code> lets teammates fight back.</p>
+<p><strong>When a bot dies</strong> it leaves its group. With <code class="cmd">groups.keep-after-death: true</code> (off by default) it keeps its place: spawn a bot of that name again (<code class="cmd">/fb spawn --name &lt;name&gt;</code>, or <code class="cmd">/fb scene load</code>) and it's straight back in the group. With <a href="wiki-fighting.html#hardcore-dead-bots-stay-as-spectators" rel="noopener">hardcore</a> on, a dead bot spectating stays listed in its group. <code class="cmd">/fb grouplist &lt;group&gt;</code> marks members who are dead or not in the game. <code class="cmd">/fb remove</code> and <code class="cmd">/fb groupremove</code> still take a bot out.</p>
+<p><strong>Adding a bot to a group that's busy:</strong> a free bot joins in with whatever the group is doing together: roaming, patrolling or a fight. A busy bot keeps at its own job and goes with the group's next order once it's free. With <code class="cmd">orders.must-stop-first: false</code> it drops its job and joins in straight away. A bot can't join a group that the route it patrols is hunting.</p>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb groups</code></td><td>Opens the groups screen.</td></tr><tr><td><code class="cmd">/fb groupcreate &lt;name&gt;</code></td><td>Makes a group.</td></tr><tr><td><code class="cmd">/fb groupadd &lt;group&gt; &lt;bot|--player &lt;player&gt;&gt;</code></td><td>Puts a bot, or an online player, in it. A plain name is a bot; a player goes after <code class="cmd">--player</code> (6.4.4).</td></tr><tr><td><code class="cmd">/fb groupadd &lt;group&gt; --all</code></td><td>Puts in every bot that isn't in a group yet. Bots already in a group stay where they are.</td></tr><tr><td><code class="cmd">/fb groupadd &lt;group&gt; --group &lt;other&gt;</code></td><td>Moves everyone in another group, bots and players, into this one. The other group stays, empty.</td></tr><tr><td><code class="cmd">/fb groupremove &lt;group&gt; &lt;bot|--player &lt;player&gt;&gt;</code></td><td>Takes a bot or a player out.</td></tr><tr><td><code class="cmd">/fb groupdel &lt;group&gt;</code></td><td>Deletes a group. Its bots are freed.</td></tr><tr><td><code class="cmd">/fb grouplist [group]</code></td><td>Lists groups, or one group's members, marking any that are dead or not in the game. In game, this opens the screen.</td></tr><tr><td><code class="cmd">/fb groupcheck &lt;bot&gt;</code></td><td>Which group a bot is in.</td></tr><tr><td><code class="cmd">/fb groupchange &lt;group&gt; &lt;new name&gt;</code></td><td>Renames a group. Its skins folder is renamed with it.</td></tr><tr><td><code class="cmd">/fb spawn [count] --group &lt;group&gt;</code></td><td>Spawns bots straight into the group, wearing its skins (6.4.14).</td></tr><tr><td><code class="cmd">/fb updateskin &lt;bots&gt;</code></td><td>Puts on one of the group's skins now, or a bot's own skin back if it's out of a group (6.4.14).</td></tr></tbody></table></div>
+<p>Groups keep their names across restarts. Bots that come back after a restart are back in their group, and players stay in theirs until they're taken out.</p>
+<p><strong>In the groups screen,</strong> click a group, then <strong>Add a bot</strong>. Click bots one by one, or add lots at once:</p>
+<ul><li><strong>Add every free bot:</strong> every bot that isn't in a group yet (the same as <code class="cmd">groupadd &lt;group&gt; --all</code>).</li><li><strong>Add every bot:</strong> every bot that isn't in this group, taken out of any other group.</li><li><strong>Move another group in:</strong> pick a group, and everyone in it, bots and players, moves to this one (the same as <code class="cmd">groupadd &lt;group&gt; --group &lt;other&gt;</code>).</li></ul>
+<p>Each one joins in with whatever the group is doing together, as if added by itself.</p>
+<h2 id="group-skins">Group skins</h2>
+<p>New in 6.4.14. Every group has a skins folder of its own, <code class="cmd">plugins/FightBot/skins/groups/&lt;group&gt;/</code>, made when the group is. Put either or both in it, then run <code class="cmd">/fb reload</code>:</p>
+<ul><li><strong>Skin images:</strong> 64×64 <code class="cmd">.png</code> files. They're signed in the background, a few seconds each, whatever <code class="cmd">identity.skin-source</code> is set to.</li><li><strong><code class="cmd">names.txt</code>:</strong> Minecraft account names, one a line. The bots wear those players' skins.</li></ul>
+<p>A bot wears one of its group's skins when it <strong>spawns in the group</strong>: <code class="cmd">/fb spawn 5 --group red</code>, a name kept in its group, or a bot coming back in the group after a restart, a reload or a scene. Bots already in the game change when you update their skin:</p>
+<div class="tw"><table class="two"><thead><tr><th>Way</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Update skin</strong>, in a bot's menu</td><td>A bot in a group with skins puts on another of them, a different one each click. A bot out of a group goes back to the skin it had before.</td></tr><tr><td><strong>Update every bot's skin</strong>, in every bot's switches</td><td>The same for every bot.</td></tr><tr><td><code class="cmd">/fb updateskin &lt;bots&gt;</code></td><td>The same, from a command.</td></tr></tbody></table></div>
+<p>The bot doesn't leave the game for this: it changes where it stands, carrying on with whatever it was doing.</p>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">groups.skins.change-on-join</code></td><td><code class="cmd">false</code></td><td>A bot added to a group with skins puts one on straight away, rather than at its next spawn.</td></tr><tr><td><code class="cmd">groups.skins.restore-on-leave</code></td><td><code class="cmd">false</code></td><td>A bot taken out of its group (or whose group is deleted) goes back to the skin it had before, rather than keeping the group's.</td></tr></tbody></table></div>
+<p>A group with an empty folder uses <code class="cmd">identity.skin-source</code> like any other bot, and the skins folder itself works just as before. <code class="cmd">/fb skins</code> shows how many of each group's skins are ready.</p>
+<h2 id="group-fights">Group fights</h2>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb groupfight &lt;group&gt; &lt;group&gt;</code></td><td>Two groups fight as one-on-one duels. Each bot takes one opponent until one falls, then picks the next.</td></tr><tr><td><code class="cmd">/fb groupstop &lt;group&gt; [group]</code></td><td>Stops one group, or both sides of a fight.</td></tr></tbody></table></div>
+<p>A group going after a player or a bot is <code class="cmd">/fb fight --group &lt;group&gt; &lt;player&gt;</code> or <code class="cmd">/fb fight --group &lt;group&gt; --bot &lt;bot&gt;</code>. (<code class="cmd">/fb groupfight &lt;group&gt; &lt;player&gt;</code> still works, for older scripts.)</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-fighting.html"><small>Previous</small>Fighting</a><a class="next" href="wiki-allies.html"><small>Next</small>Allies</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

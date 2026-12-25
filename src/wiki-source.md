@@ -745,6 +745,7 @@ Mace combat is **on by default** from 6.0.0 (`mace.enabled`). A config from befo
 - **Pearl launch** (mace + ender pearls + wind charges): from further off than a wind jump (about 7 to 22 blocks), it throws a pearl that lands right next to you, then wind-jumps from there and smashes down. Nothing but the game's own moves: the pearl takes it where it lands, like yours does. Turn it off with `mace.pearl-launch: false`.
 - **Wind hops (6.5.4)** (mace + wind charges, no elytra or no rockets left): too far off for a wind jump (up to about 34 blocks), it hops toward you on wind charges, a charge behind its feet each time, about 6 blocks a hop, then wind-jumps and smashes. Coming down from a hop right on top of you, it smashes then and there. It only starts with a charge for every hop and one kept for the smash, and checks again every time it lands: if you've run off and it can't afford the rest, it runs in and keeps its charges. `mace.wind-hops: false` turns it off.
 - **No wasted wind jumps (6.5.4):** if you've got out of reach by the time it would throw the wind charge for a wind jump, it doesn't throw it.
+- **Trident mace (6.6.3)** (mace + a trident with **Riptide**): it holds the trident back for half a second, launches itself steeply up and over you, swaps to the mace on the way up and smashes on the way down. Riptide III takes it about 38 blocks up. See [Trident mace](#trident-mace).
 - **After a miss** with no rockets left, it saves itself the way you would: a wind charge just before it lands, a water bucket, or the elytra again.
 - **Against you** (`combat.mace-defence`, on by default): when you come down on a bot with a mace (a wind jump, a dive, a pearl in), it does something about it, but not every time, like a person. It gets its shield up in time, gets out from under you and stays clear until you land (then comes for you), or pearls away. Getting out of the way, it either turns and runs, or, with time to spare, steps aside watching you - one way, kept to (6.4.7). Now and then it doesn't react at all. It sees a mace on your hotbar too, so swapping to it at the last moment doesn't hide it.
 - **How hard they try** (`combat.mace-dodge`, `100`): above 100 a bot sees a dive coming from further off to the side, reacts sooner, all but never just stands there, and runs further clear; below 100, the other way (0 to 400). The shield is left as it is: `combat.shield-use` is still how often it blocks. Each dive is decided on its own, so a string of smashes gets a reaction every time, and a bot that's in the air when it sees one decides the moment it lands. Getting out of the way works best against a wind-charge jump, which can hardly steer once it's in the air. FightBot's own elytra divers aim where you're going to be, so against them the shield (or `combat.mace-shield-swap`) is what really stops the hit.
@@ -752,6 +753,23 @@ Mace combat is **on by default** from 6.0.0 (`mace.enabled`). A config from befo
 - **While you're in the air:** bots near you watch you all the way down. Bots further off (more than 8 blocks) look across at you and glance up now and then, each in its own time, instead of a whole army tipping its heads back at once. A jump, wind charge or mace leap doesn't count as "out of reach" either: bots wait for you to come down instead of pearling and building up after you.
 
 `mace.wind-jump`, `mace.elytra`, `mace.elytra-combo` and `mace.pearl-launch` turn each move off, and `mace.cooldown-seconds` is the least time between mace attacks. `mace.how-often` sets how keen bots are on these moves: `100` is normal, `50` half as often, `200` twice as often (10 to 400). Normal pearl throws go by `combat.pearl-cooldown-seconds` instead.
+
+### Trident mace
+
+New in 6.6.3. A bot with a mace and a Riptide trident does what players call trident macing. All of it is the game's own: the hold, the launch, the spin, the trident's wear and the mace's fall damage.
+
+- **It has to be wet.** Riptide only works in rain, in water, or while standing in water. When it's dry, a bot with a water bucket pours water at its feet, launches out of it, and goes back for the water afterwards (`trident.use-water-bucket`). It can't in the Nether, where water boils off.
+- **When it launches.** From about 3 to 26 blocks away, with open sky above both of you, and only with something to land safely with: a wind charge, a water bucket (a second one, if the first was poured to launch from) or an elytra. `mace.how-often` and `mace.cooldown-seconds` count for it too.
+- **The spin.** For a second after a launch the game counts every hit as the trident's, not the mace's. The bot waits that out before it smashes.
+- **Launching again.** In the rain, if you get out from under it, it launches again in mid-air and comes down on where you went, up to 4 launches. The fall so far still counts, so the smash gets harder.
+- **Landing.** After a miss it breaks its fall with a wind charge at the ground, or water where it's about to come down.
+- A trident without Riptide is never used for this. `/fb save trident-mace` spawns a bot with everything it needs.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `trident.mace` | `true` | Trident mace at all. A bot's own **Mace** switch turns it off as well. |
+| `trident.use-water-bucket` | `true` | Launching from its own water when it's dry. `false`: rain or water only. |
+| `trident.chase-flyers` | `true` | Chasing flyers on the trident in the rain. See [Elytra: chasing and air fights](#elytra-chasing-and-air-fights). |
 
 ### Cart PvP
 
@@ -790,8 +808,8 @@ Since 6.5.2 bots use shulker boxes the way PvP players do.
 
 1. It gets clear: an ender pearl away if it has one and isn't too low for the pearl's damage, then running until whoever it's fighting is well back. Hemmed in, it fights instead.
 2. It puts the box down beside it, looks at it and opens it. The lid opens as it does for a player.
-3. It takes what it's low on, a stack at a time, as fast as a person shift-clicks. When its pack is full it puts a stack of junk (dirt, cobblestone, gravel, netherrack, rotten flesh...) in the box to make room, then puts the rest of its junk away too. One stack of blocks stays, for building up and across.
-4. It closes the box, breaks it with its best pickaxe and picks it back up.
+3. It takes what it's short of, a stack at a time, as fast as a person shift-clicks. It counts what it still has and only fills up to the most it has carried since it got its gear, and leaves the rest in the box (6.6.3; before, it took every stack that fitted). A bot that never had much fills up to a sensible amount instead: a stack of XP bottles, crystals, obsidian or arrows, 16 pearls, golden apples, rails or cobwebs, 32 wind charges or rockets, 6 totems or TNT minecarts. When its pack is full it puts a stack of junk (dirt, cobblestone, gravel, netherrack, rotten flesh...) in the box to make room, then puts the rest of its junk away too. One stack of blocks stays, for building up and across.
+4. It closes the box, breaks it with its best pickaxe and picks it back up. If it's attacked and has no time to break it, it leaves the box and comes back for it: when they're off it, or once the fight is over (6.6.3).
 
 Out of a fight it does it where it stands. **6.5.3:** a few seconds after a fight it tops up whatever the fight used up, not just what's nearly gone (a quarter or more of the most it's carried), if there's room beside it. Packed in among other bots, it leaves it. It holds the box in its hand while its head turns down onto the spot, puts it down only once it's looking right at it, has a look over what's in it, then takes things out at a person's pace, one stack at a time, quicker the better the bot and slower out of a fight. It doesn't start with a pack too full for anything in the box (TNT minecarts don't stack, so each needs a square), and never leaves its own box on the ground over a full pack: the box waits on it till there's room. Hit while it's in the box, or with someone close enough to hit it, it closes up and breaks the box if that's quick, or leaves it and fights. A whole restock takes a couple of seconds. It does it at most once every `shulkers.restock-every-seconds` (45). The ready-made **Crystal** loadout carries a shulker box of totems, and **Cart** one of TNT minecarts, rails and arrows. Give your own kits and saves a box of what they use.
 
@@ -829,7 +847,8 @@ Rather have new orders just take over? Set `orders.must-stop-first: false`. Then
 A fight is over when there's nobody left in it, and the bot is free again straight away:
 
 - In a group fight, a bot moves on to the next opponent until the other side is beaten.
-- A target who dies, leaves the server or is removed is dropped.
+- **A target who dies is out of the fight (6.6.3).** Once everyone the bot was told to fight has died, the fight's over and it goes back to what it was doing. Before 6.6.3 it went after players again as they respawned: `combat.stop-after-kill: false` brings that back. `/fb hunt` keeps hunting either way, since that's what it's for.
+- A target who leaves the server or is removed is dropped.
 - A target who goes to another world, through a portal say, gets 30 seconds to come back. After that the bot gives up on them.
 
 ### Hardcore: dead bots stay as spectators
@@ -933,7 +952,9 @@ New in 6.6.2, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Fre
 
 - **Someone gets far away** (more than 24 blocks): it puts the elytra on, takes off, crosses to them on rockets, and glides down to land beside them. Its chestplate goes back on, and it fights on foot.
 - **Someone flies off on an elytra:** it goes after them in the air, out to 256 blocks, leading where they're going, and hits them mid-flight with its weapon. A bot with a spear charges them with it. See [Spears](#spears). Mid-jump when they took off, it goes the moment it lands (6.6.2).
-- **Bots without an elytra** run along underneath someone flying off, at a sprint, the whole way.
+- **Bots without an elytra** run along underneath someone flying off, at a sprint, the whole way. From 6.6.3 they can also get up there:
+- **On a trident, in the rain** (a Riptide trident, and something to land with): launch after launch, faster than you fly, hitting you as it goes by, until you land, it stops raining, or you're 200 blocks away (`trident.chase-flyers`).
+- **On a wind charge:** when you fly over it 3 to 8 blocks up, it jumps up at you on a wind charge and hits you on the way past (`elytra.wind-leaps`).
 - It levels off before the ground, so it lands without fall damage.
 - **Won the fight in the air** (or told to stop)? It glides back down to where the fight was, circling down round the spot, and lands there with its chestplate back on, instead of drifting off. Stuck against a tree or a wall, it drops out of the glide and lands.
 - A **mace** bot dives on you from the elytra instead. See [Mace](#mace). A **spear** bot makes spear runs at you. See [Spears](#spears).
@@ -945,6 +966,7 @@ New in 6.6.2, for Minecraft 26.4 and up (Deep Freeze). Potions and Arrows of Fre
 | `elytra.chase-distance` | `24` | How far off someone has to be before it flies (12 to 200). |
 | `elytra.air-fights` | `true` | Chasing and hitting players who are flying. |
 | `elytra.max-rockets` | `8` | Rockets it may use on one flight. |
+| `elytra.wind-leaps` | `true` | With no elytra: up at someone flying low over it, on a wind charge (6.6.3). |
 
 ### Bows and crossbows
 
@@ -1171,7 +1193,7 @@ A kit changes the gear on bots you already have; a save spawns new bots with gea
 
 ### Ready-made loadouts
 
-Five loadouts come with FightBot, on the bottom row of the kits and saves screens, on every page. Click one in **Kits** and pick the bots to give it to; click one in **Saves** and a new bot spawns wearing it. Nothing to fill in first.
+Six loadouts come with FightBot, on the bottom row of the kits and saves screens, on every page. Click one in **Kits** and pick the bots to give it to; click one in **Saves** and a new bot spawns wearing it. Nothing to fill in first.
 
 | Name | Fights with |
 |---|---|
@@ -1180,6 +1202,7 @@ Five loadouts come with FightBot, on the bottom row of the kits and saves screen
 | `mace` | Mace with Wind Burst, an elytra and firework rockets, wind charges, pearls, cobwebs, totems. Netherite armour with Thorns. |
 | `crystal` | End crystals and obsidian, XP bottles, lots of totems and a shulker box of 27 more for [restocking](#shulker-boxes) (6.5.2). Netherite armour, Blast Protection IV on the leggings. |
 | `cart` | TNT minecarts and rails, a crossbow, flint and steel, totems, and a shulker box of TNT minecarts, a stack of rails and a stack of arrows (6.5.2). Netherite armour, Blast Protection IV on the leggings and (6.5.3) the boots. |
+| `trident-mace` | A Riptide III trident and a Wind Burst mace for [trident mace](#trident-mace), two water buckets, wind charges, pearls, cobwebs, totems and strength potions. Netherite armour with Thorns (6.6.3). |
 
 All the armour has Mending and Unbreaking III, and none of them put potion effects on a bot. The Netherite kits' enchantments are at their normal maximum, and each carries a Netherite pickaxe with Efficiency V. The commands take their names too: `/fb kit Bob mace`, `/fb save crystal`, `/fb kit --all cart`. They can't be changed or deleted. Anything a Minecraft version doesn't have is left out.
 
@@ -1506,6 +1529,7 @@ FightBot checks what's installed at startup and says, in the console, anything t
 - **ViaVersion:** its "Could not find UserConnection" warning when a bot joins is harmless.
 - **ProtocolLib** and other plugins that hook every player's connection (StaffPlusPlus, MTVehicles, FastLoginPlus): from 6.5.4, a bot's connection looks like a player's to them, with the same named parts and the address `127.0.0.1`, so they work with bots instead of throwing errors as each bot joins. Tested with bots joining and fighting alongside ProtocolLib, MTVehicles, FastLoginPlus, LuckPerms, Vault, WorldGuard, FastAsyncWorldEdit, PacketEvents, GrimAC, EssentialsX, TAB, PlaceholderAPI, Geyser and Floodgate. See [Troubleshooting](troubleshooting.html) if one still does.
 - **Anticheats:** they judge players by what their game sends, and bots have no game. Some flag a bot for packets "out of order" or missing whenever it fights. So when an anticheat is installed, bots carry the **NPC tag**, the one Citizens and other NPC plugins use, which tells anticheats and other plugins that follow it to leave that player alone (`anticheat.npc-tag`: `auto`, `true` or `false`). If one still kicks a bot, FightBot says why.
+- **Plugins that test a player's game as they join** (xAntiFreecam's JoinGuard, FreecamGuard, ClientGuard and the like): they ask the game a question and kick whoever doesn't answer, and a bot has no game to answer with. From 6.6.3 FightBot knows these and gives bots the NPC tag there too, already on when the bot joins. If yours still kicks bots, set `anticheat.npc-tag: true`, give bots its bypass permission through [LuckPerms](#luckperms), or ask its author to use [the bot API](#for-developers).
 - **PvP turned off** in a world: FightBot warns at startup and when a bot's hits don't land.
 - **WorldGuard** and **PvPManager** (`combat.avoid-no-pvp`, off by default): with it on, a bot in a fight doesn't follow anyone into a WorldGuard region with PvP denied. It waits at the edge until they come out, and doesn't pearl in. A bot in a fight (or in one in the last 15 seconds) can't get into such a region at all, the way PvPManager walls in a player in combat: not walking, running away, knocked back, or by a pearl (the pearl lands, the bot stays where it was). It also leaves alone a player PvPManager protects (PvP switched off, a newbie, just respawned). Off, bots go after their target wherever it is, as before, and their hits there come to nothing.
 - **Vanish plugins** (EssentialsX, SuperVanish, PremiumVanish and others): bots are players to them. If a player can't see a bot that's right next to them, and FightBot didn't hide it, FightBot says so in the console (and to staff), naming the bot and whether a vanish plugin marked it vanished. Tested with EssentialsX and SuperVanish, which leave bots alone.
@@ -1725,7 +1749,7 @@ New in 6.6.0. Extensions are small add-ons that give bots new things to do. To a
 - Using an extension's commands needs `fightbot.extension.<id>` (or `fightbot.extensions` for all of them). Turning extensions on and off needs `fightbot.extensions`. Ops have both.
 - `extensions.enabled: false` turns every extension off.
 - The web editor's Extensions tab lists them too, with a switch for each. Nothing is ever downloaded for you: an extension only gets onto your server when you put it in that folder.
-- **Making one:** see [Making an extension](https://www.fightmc.xyz/make-extension.html) on fightmc.xyz, with every tool an extension can use and two examples: Dance Party, and the Example Extension, which uses every tool (`/fb example`).
+- **Making one:** see [Making an extension](#making-an-extension), with every tool an extension can use and two examples: Dance Party, and the Example Extension, which uses every tool (`/fb example`).
 - **Bots aren't players to an extension** (6.6.1). An extension is told when a real player joins, leaves or dies, never a bot. When a bot dies, it hears about that separately, whoever killed it.
 
 ## Networks: Velocity and BungeeCord
@@ -1894,6 +1918,7 @@ Don't delete your config when you update. FightBot notices it came from an older
 | `max-move-speed` | `0.28` | Top speed. |
 | `crit-chance` | `0.30` | Chance of a critical hit. |
 | `combat.fight-back.players` / `.bots` / `.mobs` | `true` | Fighting back, as above. |
+| `combat.stop-after-kill` | `true` | A fight you start ends once everyone in it has died (6.6.3). `false`: bots go after players again as they respawn. See [When a fight ends](#when-a-fight-ends). |
 | `combat.shield-use` | `75` | How often a bot puts its shield up between its own swings, in % (0 to 100). See [Shields](#shields). |
 | `combat.mace-shield-swap` | `false` | A totem in its offhand and a shield in its pack: the shield comes out for a mace dive. See [Mace](#mace). |
 | `combat.mace-dodge` | `100` | How hard bots try to get out from under a mace dive, in % (0 to 400). The shield is left as it is. See [Mace](#mace). |
@@ -2067,6 +2092,486 @@ Building is always a last resort. A bot looks for stairs, slopes and ways round 
 | `false` | Never. Bots build without carrying blocks. |
 
 `building.blocks` lists what they build with (or prefer, carrying several). Each bot picks one when it spawns.
+
+## For developers
+
+There are two ways to build on FightBot. This page has the basics for both, and what a bot is underneath.
+
+| You want to... | Use |
+|---|---|
+| Have your own plugin control bots: move them, fill their packs, start and stop fights | [The plugin API](#the-plugin-api) |
+| Make an add-on for bots that any server can drop in safely | [An extension](#making-an-extension) |
+| Only tell bots from players (an anticheat, stats, an economy) | `FightBotAPI.isBot(player)`, below |
+
+| | Plugin API | Extension |
+|---|---|---|
+| **Goes in** | `plugins/` | `plugins/FightBot/extensions/` |
+| **Can use** | Everything a plugin can | Only FightBot's tools and safe Java |
+| **Bots' items** | Read and change them | Put on kits |
+| **Internet and files** | Yes | No |
+| **Checked by FightBot before it runs** | No | Yes, every class |
+| **Since** | 6.6.3 | 6.6.0 |
+
+### Is this player a bot?
+
+A bot is a real server-side player: `Bukkit.getOnlinePlayers()` has it, and it joins, dies and leaves with the normal events. To tell one from a person, any of these work:
+
+| Way | Needs FightBot's classes? | Right from |
+|---|---|---|
+| `FightBotAPI.isBot(player)` | Yes | Before the join event (6.6.3) |
+| Its UUID | No | Before the join event (every version) |
+| The `fightbot` scoreboard tag | No | Before the join event (6.6.3; just after it in older versions) |
+| The `NPC` metadata | No | Before the join event (6.6.3), when `anticheat.npc-tag` puts it on |
+
+**The API** (6.6.3). Add `softdepend: [FightBot]` to your plugin.yml. It can be called from any thread:
+
+```
+import com.example.fightbot.FightBotAPI;
+
+if (Bukkit.getPluginManager().isPluginEnabled("FightBot") && FightBotAPI.isBot(player)) {
+    return;   // one of FightBot's bots
+}
+```
+
+- `isBot(Player)` is all most plugins need.
+- `isBot(UUID)` knows every bot that has joined since the server started.
+- `isBot(UUID, String name)` works it out from the two alone, for a bot on another server.
+
+**Without the API**, the UUID says it for certain:
+
+```
+UUID bot = UUID.nameUUIDFromBytes(("FightBot:" + player.getName().toLowerCase(Locale.ROOT))
+        .getBytes(StandardCharsets.UTF_8));
+boolean isBot = player.getUniqueId().equals(bot);
+```
+
+Nobody can pass for a bot with this. Mojang accounts have version 4 UUIDs, cracked players get theirs from `OfflinePlayer:<name>`, and Bedrock players get Floodgate's. So an anticheat can skip bots without letting any player through.
+
+### What a bot has, and hasn't
+
+- **No client.** Nothing answers packets: no client brand, plugin channels, keep-alive or sign and anvil replies. A check that waits for an answer has to skip bots.
+- **The address `127.0.0.1`** on every bot.
+- **Real gameplay events.** Hits, projectiles, deaths and drops fire the usual events with the bot as the player.
+- **`/fb control`.** While someone plays as a bot, they're hidden and the bot does what they do. Their hits, arrows, wind charges that hit someone and TNT they light count as the bot's, so `getKiller()` is the bot (wind charges and TNT from 6.6.3). On Paper the driver's own attack is cancelled in `PrePlayerAttackEntityEvent`, before there's a damage event at all.
+
+## The plugin API
+
+New in 6.6.3. A Java API for ordinary Paper and Spigot plugins: read and change what a bot carries, move it, start and stop fights, and get told when something happens. It's local, so there's no key and nothing to sign up for.
+
+Your plugin decides what a bot does with its day; FightBot does the fighting, with exactly the items the bot has. The [full example](#a-full-example-plugin) further down does just that.
+
+### Setting it up
+
+In your `build.gradle.kts`. FightBot is `compileOnly`, because the server already has it:
+
+```
+repositories {
+    maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://api.modrinth.com/maven")
+}
+dependencies {
+    compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    compileOnly("maven.modrinth:paper-fight-bot:6.6.3")
+    // or a jar you downloaded: compileOnly(files("libs/FightBot-6.6.3.jar"))
+}
+```
+
+In your `plugin.yml`, one of these:
+
+```
+depend: [FightBot]        # yours needs FightBot
+softdepend: [FightBot]    # yours works without it: check isPluginEnabled("FightBot") first
+```
+
+Then:
+
+```
+import com.example.fightbot.*;
+
+BotHandle bot = FightBotAPI.getBot(player);        // null for a real player
+if (bot != null) {
+    bot.give(new ItemStack(Material.DIAMOND_SWORD));
+    bot.walkTo(home);
+    bot.fight(enemy);
+}
+```
+
+> **Use it on the main thread.** Everything but `isBot` throws an `IllegalStateException` anywhere else. From another thread, wrap it in `Bukkit.getScheduler().runTask(plugin, () -> ...)`.
+
+### Finding and spawning bots
+
+| `FightBotAPI.` | What it does |
+|---|---|
+| `isBot(player)`, `isBot(uuid)`, `isBot(uuid, name)` | Is it a bot? From any thread, and right from before the join event |
+| `getBot(player)`, `getBot(name)` | The bot, or null |
+| `getBots()` | Every bot in the game now |
+| `spawn(name, location)` | A new bot. `null` as the name picks one. Gives null if it couldn't: the name's taken, the server's full, or `performance.max-bots` is reached |
+| `isReady()`, `getVersion()`, `API_VERSION` | FightBot is on; its version; a number that goes up when the API gets something new |
+
+A `BotHandle` is safe to keep. Once its bot has gone, `isAlive()` is false and the rest do nothing. After `/fb rename`, get a new one.
+
+| About a bot | What it gives |
+|---|---|
+| `getName()`, `getPlayer()` | Its name, and the server's own `Player`, for everything Bukkit can do with one |
+| `isAlive()`, `getGroup()`, `getActivity()` | In the game; its group, or null; what it's busy with in words, or null |
+| `isControlled()` | Someone is playing as it (`/fb control`). It takes no orders until they stop |
+| `remove()` | Takes it out of the game |
+
+### Its items
+
+A bot's things are kept by FightBot. `player.getInventory()` only has what it holds and wears, so use these. Items you get are copies: change them, then put them back.
+
+| Method | What it does |
+|---|---|
+| `getItems()` | Everything in its pack |
+| `getPack()`, `setPack(items)` | The pack as 36 squares, null where empty |
+| `getItem(square)`, `setItem(square, item)` | One square, 0 to 35 |
+| `give(items...)` | Into the pack, topping up stacks. What didn't fit comes back to you, and nothing is dropped |
+| `take(material, amount)` | Takes up to that many, from its pack and then its hands. Gives how many it took |
+| `count(material)` | How many it has, in its pack and its hands |
+| `getEquipment(slot)`, `setEquipment(slot, item)` | What it wears and holds: `HEAD`, `CHEST`, `LEGS`, `FEET`, `HAND`, `OFF_HAND` |
+| `hold(material)` | Takes it out of the pack into its main hand. What it held goes in the pack |
+| `applyKit(name)` | A kit's number, or a ready-made one like `"mace"`. Replaces everything it has |
+
+- **Crafting** is `take` the ingredients and `give` the result.
+- **It picks up drops by itself** when it walks over them.
+- **It uses what it finds.** In a fight it takes out its best melee weapon, puts on better armor (`gear.wear-best-armour`), eats golden apples, throws its pearls, and so on.
+- `/give` and `player.getInventory().addItem(...)` work too: FightBot moves those items into the pack within a second.
+
+### Moving it
+
+| Method | What it does |
+|---|---|
+| `walkTo(location)` | Finds its own way there, then stands. `BotWalkEndEvent` says when it's done. False if it's busy or that's another world |
+| `isWalking()` | On its way somewhere |
+| `move(direction, sprint, ticks)` | Holds a movement key down: `FORWARD`, `BACK`, `LEFT`, `RIGHT`. Nothing is avoided for it |
+| `jump()`, `sneak(on)` | As a player does |
+| `look(yaw, pitch)`, `lookAt(location)` | Turns it there at once |
+| `teleport(location)` | Straight there |
+
+FightBot runs gravity and collisions for a bot, because it has no client to do it. If you move the body yourself with `setVelocity`, that works too, but `walkTo` and `move` look more like a player.
+
+### Its hands
+
+| Method | What it does |
+|---|---|
+| `mine(block, done)` | Mines it like a player: its best tool out, the time the game says, the usual `BlockBreakEvent` and drops, and wear on the tool. `done` is told whether it broke. Stand within about 4.5 blocks |
+| `isMining()` | Busy with a block |
+| `leftClick()`, `rightClick()` | A click at whatever it's looking at: hit, open a door, use what it holds |
+
+`mine` says false for blocks bots leave alone: chests, furnaces, beds, bedrock, and crops and other things without a solid shape. For those there's Bukkit's `bot.getPlayer().breakBlock(block)`.
+
+### Fighting
+
+| Method | What it does |
+|---|---|
+| `fight(player...)` | Fights them (players or bots) until they're dead or you stop it. It drops what it was doing. False if they're all in creative or spectator |
+| `attack(entity)` | Fights a mob or an animal within 12 blocks |
+| `hunt(player)` | Hunts a real player down from anywhere in the world, and goes on after each kill. False for a bot |
+| `stop()` | Stops everything: fighting, walking, mining, hunting. It leaves whoever it was fighting alone for a few seconds, even if they keep hitting |
+| `isFighting()`, `getOpponents()`, `getMobTarget()` | Is it fighting, and who |
+| `getDifficulty()`, `setDifficulty(level)` | 1 Easy, 2 Medium, 3 Hard; 0 for the server's default |
+| `getSwitch(key)`, `setSwitch(key, on)` | A switch from its settings menu, for this bot only. `BotHandle.getSwitches()` lists the keys: `pearls`, `shield`, `mace`, `mining`, `fightback-players`, `fightback-mobs` and so on |
+
+You don't have to start every fight. With the `fightback-` switches on, a bot hits back by itself, and you're told with an event.
+
+### Events
+
+Ordinary Bukkit events, on the main thread, a tick after it happens. None can be cancelled.
+
+| Event | When |
+|---|---|
+| `BotFightStartEvent` | A bot started fighting: told to, or fighting back. `getOpponents()`, or `getMob()` |
+| `BotFightEndEvent` | The fight's over and it's free again |
+| `BotWalkEndEvent` | A `walkTo` is over. `hasArrived()` is false if it couldn't get nearer or something else came up |
+
+A bot joins, gets hurt, dies and leaves with the game's own events: `PlayerJoinEvent`, `EntityDamageEvent`, `PlayerDeathEvent`, `PlayerQuitEvent`. A dead bot is gone for good, and gets no `BotFightEndEvent`.
+
+### Sharing a bot with FightBot
+
+If your plugin gives a bot its own life (farming, building, trading), this is what works:
+
+- **Do your work while it isn't fighting.** On `BotFightStartEvent` stop giving it orders, and carry on at `BotFightEndEvent`.
+- **Ask before you order.** `walkTo` says false while a bot is busy with a patrol, a formation or a fight. `getActivity()` says with what, and `stop()` frees it.
+- **Keep its things in the pack.** If you have your own list of what a bot farmed, FightBot can't fight with it.
+- **Worn armor gets fixed for free** while a bot stands about: 30 seconds after a fight (`gear.repair-after-fight-seconds`, up to 3600). Weapons and tools aren't.
+- **Idle bots can leave.** If the server uses `idle-despawn`, a bot in a group stays, and so does one with `setSwitch("idle-leave", false)`.
+
+### A full example plugin
+
+A small survival plugin, complete. Its bots find logs, walk to them, mine them, pick up the drops and craft a sword. Hit one, and FightBot fights you with that sword; after the fight it goes back to work.
+
+[Download it](assets/downloads/fightbot-plugin-example.zip)
+
+{{source assets/downloads/fightbot-plugin-example.zip}}
+
+## Making an extension
+
+New in 6.6.0. An extension is a small jar that gives bots something new to do. FightBot loads it itself, from `plugins/FightBot/extensions/`, and checks every class in it first, so server owners can try one without having to trust it like a plugin.
+
+This page has how they work, every tool they can use, and a [complete example](#example-extension) that uses all of them. If you're making an ordinary plugin instead, you want [the plugin API](#the-plugin-api).
+
+### How it works
+
+1. The server starts, or someone types `/fb extensions reload`.
+2. FightBot reads each jar's `extension.yml`, then every class in it. If any class uses something that isn't allowed, the jar is refused and nothing in it runs.
+3. It loads the jar in a space of its own, where it can only see its own classes, FightBot's tools and the safe parts of Java.
+4. It makes your main class and calls `onEnable(api)`. That `api` is the way to everything: bots, players, commands, menus, effects, timers, events and storage.
+5. From then on FightBot calls you: when someone types your command, clicks your menu, a timer is due, or something happens on the server.
+6. When it turns off, FightBot calls `onDisable()`, then removes its commands, timers, menus and the bots it spawned.
+
+### What an extension can do
+
+An extension can:
+
+- spawn bots and tell them what to do: walk, fight, stop, roam, look, chat, emote, put on a kit, sneak, jump and swing
+- add its own commands under `/fightbot`, such as `/fightbot party`
+- show chest menus, particles, sounds, titles, lightning and fireworks that hurt nobody
+- react when players join, leave, chat or die, and when a bot is hit or dies
+- run things later or on a timer, and keep a few values of its own between restarts
+
+Because an extension runs on someone else's server, it can't:
+
+- reach the internet, so no data ever leaves the server
+- read or write files, apart from its own small list of values
+- change FightBot's config, skins or models
+- download or install anything
+- touch other plugins, the server itself, or Java's internals
+- start threads or run anything off the server's main thread
+
+FightBot checks every class in a jar before any of it runs, and refuses a jar that uses anything outside the tools on this page. It also runs each extension in a space of its own, where it can see only its own classes, FightBot's extension tools and the safe parts of Java.
+
+### Adding one to a server
+
+- Put the extension's `.jar` in `plugins/FightBot/extensions/`.
+- Run `/fightbot extensions reload`, or restart the server.
+- `/fightbot extensions` lists them, with a switch for each. The web editor has an Extensions tab that does the same.
+- The console says what each extension can do when it turns on, or why it was refused.
+
+Using an extension's commands needs `fightbot.extension.<id>`, or `fightbot.extensions` for all of them. Turning extensions on and off needs `fightbot.extensions`. Both are for ops by default. To turn extensions off altogether, set `extensions.enabled: false` in FightBot's config.
+
+FightBot never downloads extensions for you. One gets onto a server only when its owner puts the jar in that folder.
+
+### Your first extension
+
+You need Java 17 or newer and the FightBot jar (6.6.0 or later), which has the extension tools in it. An extension is one class that implements `Extension`, plus an `extension.yml`. This one adds `/fightbot wave`, and every bot waves at whoever typed it:
+
+```
+package com.yourname.wave;
+
+import com.example.fightbot.api.*;
+
+public final class Wave implements Extension {
+    @Override
+    public void onEnable(FightBotApi api) {
+        api.commands().register("wave", "every bot waves at you", call -> {
+            PlayerRef player = call.player();
+            if (player == null) { call.reply("&7Only players can be waved at."); return; }
+            for (Bot bot : api.bots().all()) {
+                bot.lookAt(player);
+                bot.swing();
+            }
+            call.reply("&a" + api.bots().all().size() + " bots waved.");
+        });
+    }
+}
+```
+
+`onEnable` runs when the extension turns on. Register your commands, events and timers there. `onDisable` is optional: when an extension turns off, FightBot removes its commands, timers, menus and the bots it spawned by itself.
+
+Everything FightBot calls in your extension runs on the server's main thread, one thing at a time, so you never need locks. Keep each call quick: a slow extension slows the whole server.
+
+### extension.yml
+
+Put this at the top of the jar, next to your package folder:
+
+```
+id: wave                         # 2-32 small letters, numbers and -
+name: Wave
+version: 1.0.0
+main: com.yourname.wave.Wave     # the class that implements Extension
+author: YourName
+description: "/fb wave - every bot waves at you"
+fightbot: 6.6.0                  # the oldest FightBot it works with
+```
+
+The id names its permission, `fightbot.extension.wave`, and the file its values are kept in. A jar may hold only classes, `extension.yml`, `META-INF` and `.txt` or `.md` files, such as a readme or licence.
+
+### FightBot's extension tools
+
+They're all in `com.example.fightbot.api`, reached from the `FightBotApi` your `onEnable` is given. Text you send players can use `&` colour codes, like `&a` for green.
+
+#### FightBotApi
+
+| Method | What it does |
+|---|---|
+| `id()`, `version()` | Your extension's id and version, from extension.yml |
+| `fightBotVersion()` | The FightBot version it's running on |
+| `log(text)` | A line in the server console, marked with your extension's name |
+| `bots()`, `players()`, `commands()`, `menus()`, `effects()`, `timers()`, `events()`, `storage()` | The tools below |
+
+#### Bots and Bot
+
+| Method | What it does |
+|---|---|
+| `bots().all()` | Every bot on the server |
+| `bots().mine()` | The bots your extension spawned |
+| `bots().get(name)` | One bot by name, or null |
+| `bots().spawn(pos)`, `spawn(name, pos)` | A new bot, with a random name or the one you give. It's removed when your extension turns off |
+| `name()`, `alive()`, `pos()`, `health()`, `maxHealth()`, `group()`, `fighting()` | About the bot |
+| `walkTo(pos)`, `teleport(pos)` | Send it somewhere |
+| `fight(player)`, `fight(bot)`, `stop()`, `roam()` | Fight someone, stop what it's doing, or wander |
+| `lookAt(player)`, `lookAt(pos)`, `stopLooking()` | Where it looks |
+| `say(text)` | Says it in chat, as the bot. Up to 200 characters, and never a command |
+| `emote(name)`, `kit(name)` | Play an Emotecraft emote, or put on one of the server's kits. False if there isn't one by that name |
+| `sneak(on)`, `jump()`, `swing()` | Small movements |
+| `remove()` | Takes the bot off the server |
+
+#### Players and PlayerRef
+
+| Method | What it does |
+|---|---|
+| `players().online()`, `players().get(name)` | The real players online (never bots) |
+| `name()`, `id()`, `online()`, `pos()`, `health()`, `gameMode()` | About the player |
+| `hasPermission(name)` | Whether they have a permission |
+| `message(text)`, `actionBar(text)`, `title(title, subtitle, fadeIn, stay, fadeOut)` | Show them text |
+| `sound(name, volume, pitch)` | A sound only they hear, like `entity.player.levelup` |
+
+An extension can't see a player's inventory, address or anything they haven't shown everyone.
+
+#### Commands
+
+| Method | What it does |
+|---|---|
+| `commands().register(name, description, run)` | Adds `/fightbot <name>`. False if FightBot or another extension already has that name |
+| `register(name, description, run, tab)` | The same, with Tab suggestions: given the words typed so far, return the choices |
+| `call.args()`, `call.player()`, `call.senderName()`, `call.reply(text)` | Inside your command: what was typed, who typed it (null from the console), and answering them |
+
+#### Menus
+
+| Method | What it does |
+|---|---|
+| `menus().create(title, rows)` | A chest menu of 1 to 6 rows |
+| `menu.item(slot, item, name, lore, onClick)` | Puts an item in a slot, such as `"DIAMOND_SWORD"`. Clicking it calls onClick; nobody can take items out |
+| `menu.open(player)`, `menu.close()` | Show it, or close it for everyone looking |
+| `click.player()`, `slot()`, `rightClick()`, `shiftClick()` | About a click |
+
+#### Effects
+
+| Method | What it does |
+|---|---|
+| `effects().particle(pos, particle, count, spread)` | Particles, like `"NOTE"` or `"HEART"` |
+| `effects().sound(pos, sound, volume, pitch)` | A sound everyone nearby hears |
+| `effects().lightning(pos)` | Lightning that only looks like it: no damage, no fire |
+| `effects().firework(pos, colours...)` | A firework burst in colours like `"#FF55FF"`. It hurts nobody |
+
+#### Timers
+
+| Method | What it does |
+|---|---|
+| `timers().later(ticks, run)` | Runs once after that many ticks (20 ticks is a second) |
+| `timers().every(ticks, run)` | Runs again and again, every that many ticks |
+| `timer.cancel()`, `timer.running()` | Stop it, or check it's still going |
+
+#### Events
+
+| Method | Called when |
+|---|---|
+| `events().onJoin(player -> ...)`, `onQuit(...)` | A real player joins or leaves |
+| `events().onChat((player, text) -> ...)` | A real player chats |
+| `events().onDeath(player -> ...)` | A real player dies (a bot dying is `onBotDeath`) |
+| `events().onBotHit((bot, player) -> ...)` | A player hits a bot |
+| `events().onBotDeath(bot -> ...)` | A bot dies |
+
+#### Storage
+
+| Method | What it does |
+|---|---|
+| `storage().get(key)`, `get(key, otherwise)` | A value you kept, or null (or `otherwise`) |
+| `storage().set(key, value)` | Keeps a value between restarts. `null` forgets it. False if you're over the limit. A key is 1 to 64 letters, numbers, `_` or `-` |
+| `storage().keys()` | Every key you've kept |
+
+#### Pos
+
+A place: `new Pos(world, x, y, z)`, or with a yaw and pitch to face. It has `add(dx, dy, dz)`, `facing(yaw, pitch)` and `distance(other)`.
+
+### The Java you can use
+
+Write ordinary modern Java: classes, records, enums, lambdas, streams, switch patterns and text blocks all work. What your code can use is:
+
+- **java.lang:** strings, numbers, `Math`, the usual exceptions, and from `System` only the clock (`currentTimeMillis`, `nanoTime`) and `arraycopy`
+- **java.util:** lists, maps, sets, `Random`, `UUID`, `Optional` and the rest of the collections
+- **java.util.function, java.util.stream, java.util.regex, java.util.concurrent.atomic**
+- **java.time, java.text, java.math**
+
+Anything else is refused: files (`java.io`, `java.nio`), the network (`java.net`), reflection, threads, `System.exit`, system properties, Bukkit, Paper and FightBot's own classes. Parallel streams are refused too, because they run on other threads.
+
+### Limits
+
+| Each extension can have | Up to |
+|---|---|
+| Bots it spawned, at once | 50 (the server owner sets this: `extensions.max-bots-each`) |
+| Timers at once | 64 |
+| Menus at once | 32 |
+| Fireworks | 20 a second |
+| Stored values | 500 keys, each up to 1,000 characters |
+| The jar | 4 MB, 500 classes |
+
+An error in your extension doesn't reach the server or other extensions: the console says what went wrong, and FightBot carries on. If one has 20 errors in a minute, FightBot turns it off; `/fightbot extensions on <id>` turns it back on.
+
+### Building the jar
+
+Compile against the FightBot jar, then put your classes and `extension.yml` in a jar:
+
+```
+javac --release 17 -cp FightBot-6.6.3.jar -d out $(find src -name '*.java')
+cp extension.yml out/
+jar cf wave.jar -C out .
+```
+
+With Gradle, the FightBot jar is a `compileOnly` dependency, because the server already has it:
+
+```
+dependencies {
+    compileOnly files('libs/FightBot-6.6.3.jar')
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
+```
+
+Don't put FightBot's classes in your jar. Then copy it to a test server's `plugins/FightBot/extensions/` and run `/fightbot extensions reload`.
+
+### When a jar is refused
+
+The console names each class and what it used, for example:
+
+```
+Extension wave.jar was refused, and nothing in it runs:
+com.yourname.wave.Wave uses java.net.URL - the internet isn't allowed
+```
+
+Take that part out and build it again. A library you added to your jar is checked the same way, so a library that reads files or uses the network is refused too. `/fightbot extensions info <id>` shows what an extension uses, and why it was refused.
+
+### The examples
+
+Two examples to start from. Each zip has the code, its `extension.yml` and a script that builds it.
+
+#### Example Extension
+
+Like an example mod: it doesn't do anything useful, it just uses every tool on this page, one class for each, with comments saying what every line does. Copy it to start your own. `/fightbot example` opens a menu of demos: spawn a bot, make it fight you, effects, a countdown on a timer, what an extension knows about you, and values kept between restarts. `/fightbot example help` lists the rest.
+
+[Download it](assets/downloads/example-extension.zip), or read the whole thing here:
+
+{{source assets/downloads/example-extension.zip}}
+
+#### Dance Party
+
+`/fightbot party` sets the bots near you dancing, with note block music, notes over their heads and fireworks. `/fightbot party music` opens a menu to choose the instrument, which it remembers. A small, finished extension, to see how the pieces fit together.
+
+[Download it](assets/downloads/dance-party-example.zip), or read it here:
+
+{{source assets/downloads/dance-party-example.zip}}
+
+Sharing extensions on this site, the way skin packs are shared, is on the way. Every one will be checked before anyone can download it.
 
 ## Problems and answers
 

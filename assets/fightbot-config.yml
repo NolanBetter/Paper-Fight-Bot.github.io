@@ -120,6 +120,11 @@ combat:
     players: true   # a player hits it: it hits back (never at creative or spectator players)
     bots: true      # another bot hits it on purpose: it hits back (a stray sweep doesn't count)
     mobs: true      # a mob attacks it while it isn't fighting anyone: it hits back until the mob's dead or gone
+  # 6.6.3: a fight you start (/fb fight, a group or ally fight, a charge) is
+  # over once everyone the bot was told to fight has died: it goes back to what
+  # it was doing. false: it goes after players again as they respawn, as before
+  # 6.6.3. /fb hunt keeps hunting either way.
+  stop-after-kill: true
   use-shield: true        # raise a shield (held in the offhand) to block hits
   shield-use: 75          # how often it puts the shield up between its own swings, 0 to 100 (%). A hit it
                           #   sees coming, it blocks a little more often still. 55 is how it was before 6.1.0
@@ -344,8 +349,10 @@ shulkers:
   # golden apples, crystals, obsidian, carts, rails, arrows, pearls, XP
   # bottles, wind charges, rockets - with a shulker box of it in its pack
   # gets clear of the fight (an ender pearl away, if it has one), puts the box
-  # down, opens it, takes what it needs, swaps its junk (dirt, cobblestone)
-  # into the box, breaks it and picks it back up. Out of a fight it does it
+  # down, opens it, takes what it's short of (up to as many as it has carried
+  # since it got its gear, and leaves the rest), swaps its junk (dirt,
+  # cobblestone) into the box, breaks it and picks it back up. If it's attacked
+  # and has to leave the box, it comes back for it. Out of a fight it restocks
   # where it stands. The Crystal and Cart loadouts carry one.
   restock: true
   restock-every-seconds: 45   # at most once this often
@@ -384,6 +391,20 @@ mace:
                         #   (cooldown-seconds above still applies; normal pearls use
                         #   combat.pearl-cooldown-seconds)
 
+# ── Riptide tridents (6.6.3) ────────────────────────────────────────
+# Trident mace, the way players do it: a bot with a mace and a Riptide
+# trident launches itself up and over its target, swaps to the mace on the
+# way up and smashes on the way down. Riptide only works wet: in the rain,
+# standing in water, or - when it's dry - in water from the bot's own
+# bucket, which it goes back for. It only launches with something to land
+# safely with (a wind charge, another water bucket or an elytra). In the
+# rain it can launch again in mid-air after a miss. A trident without
+# Riptide isn't used. Each bot's Mace switch turns trident mace off too.
+trident:
+  mace: true              # launch up on the trident, smash with the mace
+  use-water-bucket: true  # when it's dry: pour water at its feet to launch from. false: rain or water only
+  chase-flyers: true      # in the rain, a bot with no elytra goes after someone flying on one, launch after launch
+
 # ── Elytra ──────────────────────────────────────────────────────────
 # A bot with an elytra and firework rockets anywhere in its inventory flies
 # after a player who gets far away - up, across on rockets, and a glide down
@@ -397,6 +418,7 @@ elytra:
   chase: true           # fly after a target that runs far off
   chase-distance: 24    # further off than this, it flies after them (12 to 200)
   air-fights: true      # chase players flying on an elytra and hit them in the air
+  wind-leaps: true      # no elytra of its own: up at someone flying low over it, on a wind charge (6.6.3)
   max-rockets: 8        # rockets it may use on one flight (1 to 64)
 
 # ── Spears (1.21.11 and up) ─────────────────────────────────────────

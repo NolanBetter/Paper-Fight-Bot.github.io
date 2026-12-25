@@ -29,6 +29,8 @@ That's expected and nothing is wrong. PacketEvents, on its own or inside a plugi
 
 Anticheats judge players by what their game sends, and bots have no game. FightBot tags bots as NPCs when an anticheat is installed (`anticheat.npc-tag: auto`), which tells most anticheats to leave them alone, and it cancels kicks that are about what a player's game sends, for bots only. `/kick`, bans and ban plugins still remove bots, as they would a player.
 
+Still flagged or kicked? Set `anticheat.npc-tag: true` in `config.yml` and spawn the bots again. The tag is on them before the join event since 6.6.3, so plugins that check players as they join see it. If that plugin doesn't look for the tag, send its author [this page](wiki-for-developers.html): it shows how to tell a bot from a player in one line.
+
 <!-- id: login-plugin -->
 ## A login plugin like AuthMe holds bots or kicks them
 
@@ -145,7 +147,7 @@ Bots are real players, so the server lists them like anyone else, each with its 
 
 FightBot checks every class in an extension's jar before any of it runs. It refuses a jar that could reach the internet, read or write files, change FightBot's config, skins or models, or touch other plugins or the server, and the console names each class and what it used. Nothing in a refused jar runs, so your server is safe.
 
-If the extension is one you trust, ask whoever made it for a version that doesn't use those things. If you made it, take that part out and build it again: [Making an extension](make-extension.html#refused) shows what an extension can use. `/fb extensions info <id>` shows the reasons again.
+If the extension is one you trust, ask whoever made it for a version that doesn't use those things. If you made it, take that part out and build it again: [Making an extension](wiki-making-an-extension.html#when-a-jar-is-refused) shows what an extension can use. `/fb extensions info <id>` shows the reasons again.
 
 <!-- id: extension-command -->
 ## An extension's command says "You need fightbot.extension..."

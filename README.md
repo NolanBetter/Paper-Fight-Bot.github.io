@@ -1,13 +1,14 @@
 # fightmc.xyz
 
-Static site for Paper Fight Bot. No build step, no framework — plain HTML, one
-stylesheet, ES modules.
+Static site for Paper Fight Bot. No framework — plain HTML, one stylesheet, ES
+modules. Only the wiki, FAQ and troubleshooting pages are built, by `src/build.py`.
 
     index.html      home
     install.html    installation and first fight
     compare.html    FightBot beside FakePlayer and VexBot
     ai.html         setting up AI voice chat with Groq
-    wiki.html       the FightBot wiki, 6.4.11
+    wiki.html       the wiki's list of topics
+    wiki-*.html     a page per topic, each with a Simple and an Advanced version
     faq.html        common questions
     updates.html    every release and its changelog, read live from Modrinth
     download.html   the download page: the right jar for your server, and every version (Modrinth's API)
@@ -16,8 +17,9 @@ stylesheet, ES modules.
     approvals.html  owner only: uploads that were taken down, fixed and sent back
     report.html     bug report form
     reports.html    your reports, and the reply threads
-    admin.html      owner only, edits the FAQ and wiki in Markdown
+    admin.html      owner only, locks the site
     account.html    sign in and register
+    make-extension.html  sends old links to the wiki's Making an extension
     404.html        GitHub Pages 404
     CNAME           custom domain
     .nojekyll       stops Pages ignoring files starting with _
@@ -33,7 +35,9 @@ stylesheet, ES modules.
       style.css          all shared styling
       site.js            CONFIG + shared page wiring
       firebase.js        project config and the auth/firestore handles
-      defaults.js        the FAQ and wiki the site ships with, as data
+      wiki.js            the wiki's Simple/Advanced switch, search, and old links
+      wiki-index.json    what the wiki's search looks through
+      wiki-where.json    where links to the old one-page wiki go now
       md.js              the Markdown renderer
       updates.js         the Updates page: Modrinth's version list, grouped and searchable
       download.js        the download page
@@ -46,14 +50,14 @@ stylesheet, ES modules.
       fbconfig.js        reads FightBot's config.yml: what a shared config changes, and blanking secrets
       fightbot-config.yml  FightBot's own config.yml, for comparing shared configs against
       zip.js             a .zip made in the browser, for Download all
-      app.js             accounts, nav, reports, threads, content editing
+      app.js             accounts, nav, reports, threads, the site lock
       fightbot-web.js    talks to a Minecraft server for editor/ — leave as is
       logo.png           the square mark
       wordmark.png       the wide Paper Fight Bot lockup
       banner.png         1200x630, used for Discord and social embeds
       favicon.png
 
-    FIREBASE-SETUP.md           turning sign in, reports, editing and the editor on
+    FIREBASE-SETUP.md           turning sign in, reports and the editor on
     firestore.rules             paste into Firebase console -> Firestore -> Rules
     realtime-database.rules.json  paste into Realtime Database -> Rules
 
@@ -61,7 +65,7 @@ stylesheet, ES modules.
 
 Everything that goes stale lives in `CONFIG` at the top of `assets/site.js`:
 
-    version    shown on the home page and the wiki banner
+    version    shown on the home page and the wiki
     downloads  the number in the stat strip
     minecraft  the Minecraft versions it runs on
     modrinth   project link
@@ -70,12 +74,7 @@ Everything that goes stale lives in `CONFIG` at the top of `assets/site.js`:
 
 Every page reads from it, so you edit one file and the whole site follows.
 
-The FAQ and wiki live in `assets/defaults.js`. Editing them on the **Edit** page
-copies them into Firestore, and Firestore wins from then on — so after changing
-`defaults.js` you either start fresh or press **Restore built in text** on the
-Edit page to pull the new copy in. The static text inside `faq.html` and
-`wiki.html` is generated from that same file, so the two cannot drift; it is
-what people see if Firebase is blocked or slow.
+The wiki, FAQ and troubleshooting pages are built from `src/`, see below.
 
 ## The editor at /editor/
 
@@ -103,36 +102,37 @@ the one-time database setup.
 
 ## The wiki and the FAQ
 
-Both pages' text is built, not hand-written:
+Nothing is edited on the site. The pages say what these files say:
 
-    src/wiki-source.md     the wiki, exactly as the plugin chat sends it
-    src/faq.md             the FAQ, one question per "## " heading
-    src/commands-source.md the commands page, kept for reference
-    src/build.py           turns those into the three files below
+    src/wiki-simple.md      the Simple wiki: every topic, in order, in groups
+    src/wiki-source.md      the Advanced wiki: one "## " section per topic
+    assets/fightbot-config.yml  the plugin's config.yml, for the "Every setting" page
+    src/wiki-shell.html     the head, menu and footer round every wiki page
+    src/faq.md              the FAQ, one question per "## " heading
+    src/troubleshooting.md  the troubleshooting page
 
     python3 src/build.py
 
-writes `assets/defaults.js` (what the pages show before Firebase answers, and
-what the owner's "Restore built in text" button puts back) and the blocks
-between the marker comments in `wiki.html` and `faq.html` (so both pages read
-fine with JavaScript off).
+writes `wiki.html`, a `wiki-<topic>.html` for each topic, the two
+`assets/wiki-*.json` files, `faq.html` and `troubleshooting.html`. Commit all of it.
 
-- A new wiki from the plugin chat: drop it on `src/wiki-source.md`, run the
-  script, read the diff.
-- An answer to change: edit `src/faq.md`, run the script. The `<!-- id: x -->`
-  comment above each question is what `faq.html#x` links to, so keep ids even
-  when the wording changes.
-- `FIXES` at the top of the script holds the handful of corrections this site
-  makes to the plugin chat's wiki. Each one must still match or the script
-  stops, which is how we notice when a correction has been fixed upstream and
-  should be deleted.
-
-Every heading gets an id, sub-headings included, so links into the middle of a
-section work.
+- `<!-- topic: x -->` in the Simple file (with an `about` line under it, for the
+  topic list) is the id of the matching section in the
+  Advanced one. The script stops if they don't pair up, or if a link goes nowhere.
+- Topics only the Advanced wiki has are listed in `ADVANCED` at the top of the
+  wiki part of the script, with a line about each.
+- Both versions are in every page. `assets/wiki.js` picks which one shows and
+  remembers it. A link to a heading only Advanced has shows that version.
+- The `<!-- id: x -->` above each FAQ question is what `faq.html#x` links to, so
+  keep ids even when the wording changes.
+- `{{source assets/downloads/x.zip}}` on a line of its own puts every file of an
+  example zip on the page, folded up, so the page always matches the download.
+- `FIXES` at the top of the script holds corrections to the wiki's text. Each must
+  still match or the script stops.
 
 ## Locking the site
 
-**Edit pages -> Lock the site** puts a curtain over the whole site while
+**Admin -> Lock the site** puts a curtain over the whole site while
 something is being changed — a FightBot release the pages have to catch up
 with, say. It is one document, `content/lock`:
 

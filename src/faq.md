@@ -242,7 +242,7 @@ point, or both.
 `/fightbot join <number>` sends up to 20 in right now. When one is done it wanders about, logs off like a
 player, or goes hunting again, and if someone hits it on the way it fights back, ignores them or runs,
 whichever you set. The whole thing is the `joining.*` part of the config, and
-[the wiki](wiki.html#bots-that-join-by-themselves) walks through it.
+[the wiki](wiki-spawning.html#bots-that-join-by-themselves) walks through it.
 
 Joined bots do not come back after a restart — new ones join instead, which is what a player would do.
 
@@ -267,17 +267,24 @@ Hurt the player they are guarding and **every one of them goes after whoever did
 hit, an arrow or a crystal. Falling damage and fire set nothing off, since there is nobody to go after,
 and they leave anyone in that player's own group alone. Once the attacker is down, gone, or has left
 them alone for ten seconds, they fall back into place.
-[The wiki](wiki.html#protecting-a-player) has the settings.
+[The wiki](wiki-spawning.html#protecting-a-player) has the settings.
 
 Marching, surrounding and guarding bots also never fight back against the player they follow, so you can
 turn round and hit your own column without starting a brawl. Set `formation.ignore-leader: false` if you
 would rather they hit back.
 
+<!-- id: afterkill -->
+## Do bots keep going after they win?
+
+No. From 6.6.3, once everyone they were told to fight is dead, they stop and go back to what they were
+doing. `/fb hunt` is the one that keeps hunting the same player. To have every fight carry on after a
+respawn, set `combat.stop-after-kill: false`.
+
 <!-- id: readymade -->
 ## Do I have to gear up every bot myself?
 
-Not any more. Five loadouts come with FightBot from 6.0.17 — `diamond-sword`, `netherite-sword`, `mace`,
-`crystal` and `cart` — on the bottom row of the kits and saves screens. Click one in Kits and pick the
+Not any more. Six loadouts come with FightBot — `diamond-sword`, `netherite-sword`, `mace`,
+`crystal`, `cart` and `trident-mace` — on the bottom row of the kits and saves screens. Click one in Kits and pick the
 bots to give it to, or click one in Saves and a new bot spawns wearing it. `/fightbot kit Bob mace` and
 `/fightbot save crystal` work too.
 
@@ -285,7 +292,7 @@ All the armour has Mending and Unbreaking III, every enchantment is at its norma
 them put potion effects on a bot. They cannot be changed or deleted, so the ones you build yourself go
 in your own slots: **seven kits and seven saves a page**, and since 6.6.2 a new page opens once one is full,
 up to 98 of each, with names.
-[The wiki](wiki.html#ready-made-loadouts) lists what is in each one.
+[The wiki](wiki-kits-and-saves.html#ready-made-loadouts) lists what is in each one.
 
 <!-- id: proxy -->
 ## Does it work on a network with a proxy?
@@ -315,7 +322,7 @@ From 6.4.3 FightBot notices, and says in the console and to staff which plugin i
 
 That's your game drawing them, not the server. Set `performance.max-visible-bots: 150` and `/fightbot reload`:
 each player is only sent the bots nearest them. In your own game, turn Entity Distance down and Entity
-Shadows off. [The wiki](wiki.html#performance) has the rest.
+Shadows off. [The wiki](wiki-config.html#performance) has the rest.
 
 <!-- id: arena -->
 ## How do I keep bots inside my arena?

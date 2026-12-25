@@ -12,8 +12,6 @@
    --------------------------------------------------------------------------- */
 
 import { auth, db } from "./firebase.js";
-import { renderMarkdown } from "./md.js";
-import { DEFAULT_FAQ, DEFAULT_WIKI } from "./defaults.js";
 import {
   createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut,
   onAuthStateChanged, sendPasswordResetEmail,
@@ -239,7 +237,7 @@ const touch = () => ({
 
 // --------------------------------------------------------------- the nav
 // Two drop-downs at the end of the bar (site.js opens and closes them):
-//   Admin - only for the owner: Reports, Approvals, Edit pages
+//   Admin - only for the owner: Reports, Approvals, Lock the site
 //   you   - "Sign in" (create an account, log in, or Google, right there in the
 //           drop-down), or once you are in, your head and name: your account,
 //           your reports, your uploads, sign out.
@@ -248,7 +246,7 @@ const ICON = {
   shield: '<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/>',
   flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/>',
-  pencil: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   inbox: '<path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h4.5l1 2.5h5l1-2.5H20"/>',
   upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
@@ -292,7 +290,7 @@ function mountNav() {
   adminPanel.append(el("p", { className: "dd-title", textContent: "Admin" }),
     item("reports.html", "flag", "Reports", repN),
     item("approvals.html", "check", "Approvals", appN),
-    item("admin.html", "pencil", "Edit pages"));
+    item("admin.html", "lock", "Lock the site"));
   admin.append(adminBtn, adminPanel);
 
   // ---- you
@@ -1003,325 +1001,10 @@ function mountReports() {
   });
 }
 
-// -------------------------------------------------- owner content editing
-
-const uid = () => Math.random().toString(36).slice(2, 9);
-
-/** Reads a content doc, coping with the old single blob format. */
-async function readContent(key) {
-  try {
-    const snap = await getDoc(doc(db, "content", key));
-    if (!snap.exists()) return null;
-    return snap.data();
-  } catch (e) {
-    return null;
-  }
-}
-
-// ---- the public FAQ page
-async function renderFaq() {
-  const host = $("#faqBody");
-  if (!host) return;
-  const data = await readContent("faq");
-
-  // an older single blob, from before entries existed
-  if (data && !Array.isArray(data.items) && data.markdown && data.markdown.trim()) {
-    host.innerHTML = renderMarkdown(data.markdown);
-    flagEdited();
-    return;
-  }
-
-  const items = data && Array.isArray(data.items) && data.items.length
-    ? data.items : DEFAULT_FAQ;
-  if (data && Array.isArray(data.items) && data.items.length) flagEdited();
-
-  host.innerHTML = '<div class="qa">' + items.map(it => `
-      <details>
-        <summary>${escapeText(it.q)}</summary>
-        ${renderMarkdown(it.a, { headings: false })}
-      </details>`).join("") + "</div>";
-}
-
-// ---- the public wiki page
-async function renderWiki() {
-  const body = $("#wikiBody");
-  if (!body) return;
-  const data = await readContent("wiki");
-  const nav = $(".wiki-nav");
-
-  if (data && !Array.isArray(data.sections) && data.markdown && data.markdown.trim()) {
-    body.innerHTML = renderMarkdown(data.markdown);
-    if (nav) nav.hidden = true;
-    flagEdited();
-    return;
-  }
-
-  const sections = data && Array.isArray(data.sections) && data.sections.length
-    ? data.sections : DEFAULT_WIKI;
-  if (data && Array.isArray(data.sections) && data.sections.length) flagEdited();
-
-  body.innerHTML = sections.map(sec => `
-      <h2 id="${escapeText(sec.id)}">${escapeText(sec.title)}</h2>
-      ${renderMarkdown(sec.body)}`).join("");
-  if (nav) {
-    nav.innerHTML = sections
-      .map(sec => `<a href="#${escapeText(sec.id)}">${escapeText(sec.title)}</a>`).join("");
-  }
-}
-
-function escapeText(s) {
-  // quotes too (6.6.0): ids from the pages' content go inside attributes
-  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-
-function flagEdited() {
-  // the "maintained by the owner" banner was removed, nothing to do
-}
-
-// ---- the owner's editor
+// -------------------------------------------------- the owner's lock switch
+/* The wiki and the FAQ used to be editable here. Since 6.6.3 both pages are
+   built from src/ (see README.md), so this screen only holds the lock. */
 function mountAdmin() {
-  const note = $("#adminNote");
-  let key = "faq";
-  let items = [];          // faq: {id,q,a}   wiki: {id,title,body}
-
-  const isFaq = () => key === "faq";
-  const host = () => $("#itemList");
-
-  async function load() {
-    const data = await readContent(key);
-    items = [];
-    if (data) {
-      if (isFaq() && Array.isArray(data.items)) items = data.items.slice();
-      if (!isFaq() && Array.isArray(data.sections)) items = data.sections.slice();
-
-      // an older single blob becomes one starter entry rather than vanishing
-      if (!items.length && data.markdown && data.markdown.trim()) {
-        items = isFaq()
-          ? [{ id: uid(), q: "Imported", a: data.markdown }]
-          : [{ id: uid(), title: "Imported", body: data.markdown }];
-        when(note, "Your earlier text was brought in as one entry. Split it up as you like.");
-      }
-    }
-    // nothing saved yet, so start from what the site already shows. Adding an
-    // entry then adds to that list instead of replacing the whole page.
-    if (!items.length) items = (isFaq() ? DEFAULT_FAQ : DEFAULT_WIKI).map(x => Object.assign({}, x));
-    draw();
-  }
-
-  function draw(openId) {
-    const wrap = host();
-    if (!wrap) return;
-    if (!items.length) {
-      wrap.innerHTML = '<p class="lede">Nothing here yet. The page shows its built in text until you add something.</p>';
-      return;
-    }
-    wrap.innerHTML = items.map((it, idx) => {
-      const title = isFaq() ? it.q : it.title;
-      const open = it.id === openId;
-      return `
-      <div class="ed-item" data-id="${escapeText(it.id)}">
-        <div class="ed-head">
-          <span class="ed-title">${escapeText(title) || "<em>untitled</em>"}</span>
-          <span class="ed-tools">
-            <button class="ed-btn" data-up="${escapeText(it.id)}" title="Move up" ${idx === 0 ? "disabled" : ""}>&uarr;</button>
-            <button class="ed-btn" data-down="${escapeText(it.id)}" title="Move down" ${idx === items.length - 1 ? "disabled" : ""}>&darr;</button>
-            <button class="ed-btn" data-edit="${escapeText(it.id)}">Edit</button>
-            <button class="ed-btn danger" data-del="${escapeText(it.id)}">Delete</button>
-          </span>
-        </div>
-        <div class="ed-body" ${open ? "" : "hidden"}>
-          <label>${isFaq() ? "Question" : "Section title"}</label>
-          <input class="ed-input" data-field="title" value="${escapeAttr(title)}">
-          <label>${isFaq() ? "Answer" : "Section text"}</label>
-          <textarea class="ed-input mono" data-field="body" rows="10">${escapeText(isFaq() ? it.a : it.body)}</textarea>
-          <p class="hint">${isFaq()
-            ? "Markdown works. Headings are off here, the question is already the heading."
-            : "Markdown works, headings included. Use # for sub headings inside the section."}</p>
-          <div class="cta-row" style="margin-top:6px">
-            <button class="btn" data-save="${escapeText(it.id)}" type="button">Save</button>
-            <button class="btn ghost" data-close="${escapeText(it.id)}" type="button">Close</button>
-          </div>
-          <div class="preview" data-preview style="margin-top:16px"></div>
-        </div>
-      </div>`;
-    }).join("");
-    wire();
-  }
-
-  function escapeAttr(s) {
-    return escapeText(s).replace(/"/g, "&quot;");
-  }
-
-  function find(id) { return items.find(x => x.id === id); }
-
-  function wire() {
-    const wrap = host();
-    wrap.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => {
-      draw(b.getAttribute("data-edit"));
-      livePreview(b.getAttribute("data-edit"));
-    }));
-    wrap.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => draw()));
-
-    wrap.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
-      const it = find(b.getAttribute("data-del"));
-      const label = isFaq() ? it.q : it.title;
-      if (!confirm("Delete \"" + (label || "this entry") + "\"?")) return;
-      items = items.filter(x => x.id !== it.id);
-      await persist();
-      draw();
-    }));
-
-    wrap.querySelectorAll("[data-up],[data-down]").forEach(b => b.addEventListener("click", async () => {
-      const up = b.hasAttribute("data-up");
-      const id = b.getAttribute(up ? "data-up" : "data-down");
-      const i = items.findIndex(x => x.id === id);
-      const j = up ? i - 1 : i + 1;
-      if (j < 0 || j >= items.length) return;
-      const tmp = items[i]; items[i] = items[j]; items[j] = tmp;
-      await persist();
-      draw();
-    }));
-
-    wrap.querySelectorAll("[data-save]").forEach(b => b.addEventListener("click", async () => {
-      const id = b.getAttribute("data-save");
-      const box = wrap.querySelector('.ed-item[data-id="' + id + '"]');
-      const title = box.querySelector('[data-field="title"]').value.trim();
-      const body = box.querySelector('[data-field="body"]').value;
-      if (!title) return when(note, isFaq() ? "The question cannot be empty." : "The section needs a title.", true);
-      const it = find(id);
-      if (isFaq()) { it.q = title; it.a = body; }
-      else { it.title = title; it.body = body; it.id = it.id || uid(); }
-      await persist();
-      draw();
-    }));
-
-    wrap.querySelectorAll('[data-field="body"]').forEach(area => {
-      area.addEventListener("input", () => {
-        const box = area.closest(".ed-item");
-        const prev = box.querySelector("[data-preview]");
-        if (prev) prev.innerHTML = renderMarkdown(area.value, { headings: !isFaq() });
-      });
-    });
-  }
-
-  function livePreview(id) {
-    const box = host().querySelector('.ed-item[data-id="' + id + '"]');
-    if (!box) return;
-    const area = box.querySelector('[data-field="body"]');
-    const prev = box.querySelector("[data-preview]");
-    if (area && prev) prev.innerHTML = renderMarkdown(area.value, { headings: !isFaq() });
-  }
-
-  async function persist() {
-    try {
-      const payload = {
-        updatedAt: serverTimestamp(),
-        updatedBy: displayName() || state.user.uid,
-        markdown: ""            // clear the old format so it cannot come back
-      };
-      if (isFaq()) payload.items = items;
-      else payload.sections = items;
-      await setDoc(doc(db, "content", key), payload);
-      when(note, "Saved. The " + key + " page is live.");
-    } catch (e) {
-      when(note, friendly(e), true);
-    }
-  }
-
-  /**
-   * Accepts either JSON from the export button, or plain Markdown where every
-   * "## heading" starts a new entry. Returns entries, or throws.
-   */
-  function parseImport(text) {
-    const t = (text || "").trim();
-    if (!t) throw new Error("Nothing to import.");
-
-    if (t.startsWith("[") || t.startsWith("{")) {
-      const data = JSON.parse(t);
-      const arr = Array.isArray(data) ? data : (data.items || data.sections);
-      if (!Array.isArray(arr) || !arr.length) throw new Error("No entries in that JSON.");
-      return arr.map(raw => {
-        const title = raw.q || raw.title || raw.question || raw.name || "";
-        const body = raw.a || raw.body || raw.answer || raw.text || "";
-        if (!title) throw new Error("An entry has no question or title.");
-        return isFaq()
-          ? { id: raw.id || uid(), q: String(title), a: String(body) }
-          : { id: raw.id || uid(), title: String(title), body: String(body) };
-      });
-    }
-
-    // markdown: each heading starts an entry, everything under it is the body
-    const lines = t.replace(/\r\n?/g, "\n").split("\n");
-    const out = [];
-    let cur = null;
-    for (const line of lines) {
-      const h = line.match(/^#{1,3}\s+(.*)$/);
-      if (h) {
-        if (cur) out.push(cur);
-        cur = { title: h[1].trim(), body: [] };
-      } else if (cur) {
-        cur.body.push(line);
-      }
-    }
-    if (cur) out.push(cur);
-    if (!out.length) throw new Error("No headings found. Start each entry with ## followed by its title.");
-
-    return out.map(e => {
-      const body = e.body.join("\n").trim();
-      return isFaq()
-        ? { id: uid(), q: e.title, a: body }
-        : { id: uid(), title: e.title, body: body };
-    });
-  }
-
-  $("#doImport") && $("#doImport").addEventListener("click", async () => {
-    const box = $("#importText");
-    const add = $("#importAppend") && $("#importAppend").checked;
-    try {
-      const parsed = parseImport(box.value);
-      items = add ? items.concat(parsed) : parsed;
-      await persist();
-      draw();
-      box.value = "";
-      when(note, (add ? "Added " : "Imported ") + parsed.length + " entr"
-        + (parsed.length === 1 ? "y" : "ies") + ".");
-    } catch (e) {
-      when(note, e.message || "Could not read that.", true);
-    }
-  });
-
-  $("#doExport") && $("#doExport").addEventListener("click", () => {
-    const payload = isFaq() ? { items } : { sections: items };
-    const text = JSON.stringify(payload, null, 2);
-    const blob = new Blob([text], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = key + "-backup.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-    when(note, "Downloaded, and copied to your clipboard.");
-  });
-
-  $("#restoreDefaults") && $("#restoreDefaults").addEventListener("click", async () => {
-    if (!confirm("Put the built in " + key + " back? Anything you have written here is replaced.")) return;
-    items = (isFaq() ? DEFAULT_FAQ : DEFAULT_WIKI).map(x => Object.assign({}, x));
-    await persist();
-    draw();
-    when(note, "Built in " + key + " restored.");
-  });
-
-  $("#addItem") && $("#addItem").addEventListener("click", async () => {
-    const entry = isFaq()
-      ? { id: uid(), q: "New question", a: "" }
-      : { id: uid(), title: "New section", body: "" };
-    items.push(entry);
-    await persist();
-    draw(entry.id);
-  });
-
-  // ---- the lock switch
   const lockNote = $("#lockNote");
 
   function drawLock() {
@@ -1370,15 +1053,6 @@ function mountAdmin() {
   refresh.push(() => { if (isOwner()) drawLock(); });
   lockWatchers.push(() => { if (isOwner()) drawLock(); });
 
-  $$("[data-doc]").forEach(btn => btn.addEventListener("click", () => {
-    key = btn.getAttribute("data-doc");
-    $$("[data-doc]").forEach(b => b.classList.toggle("on", b === btn));
-    const label = $("#addLabel");
-    if (label) label.textContent = isFaq() ? "Add a question" : "Add a section";
-    when(note, "");
-    load();
-  }));
-
   refresh.push(() => {
     if (!state.ready) return;
     if (!state.user) { location.replace("account.html?next=admin.html"); return; }
@@ -1389,16 +1063,12 @@ function mountAdmin() {
       return;
     }
     if (gate) gate.hidden = true;
-    if (tool && tool.hidden) {
-      tool.hidden = false;
-      const first = $('[data-doc="faq"]');
-      if (first) first.click();
-    }
+    if (tool) tool.hidden = false;
   });
 }
 
 // ------------------------------------------------------------- site lock
-/* One switch on the Edit pages screen puts the whole site behind a curtain
+/* One switch on the Lock the site screen (admin.html) puts the whole site behind a curtain
    while something is being changed — a new plugin release that needs the site
    changed too, say. It lives in content/lock, which the rules already make
    public to read and owner only to write, so there is nothing to add in the
@@ -1422,7 +1092,7 @@ const store = {
 
 let lockDoc = null;        // what the database says, once we know
 let curtain = null;
-const lockWatchers = [];   // the Edit pages screen keeps its switch in step
+const lockWatchers = [];   // the Lock the site screen keeps its switch in step
 
 /** Nothing is hidden on the sign in page: that is the way back in. */
 const curtainable = () => page() !== "account.html";
@@ -1464,7 +1134,7 @@ function lockBand(on) {
   band.id = "lockBand";
   band.className = "lockband";
   band.innerHTML = '<b>The site is locked.</b> Only you can see it. ' +
-    '<a href="admin.html">Unlock it on Edit pages</a>.';
+    '<a href="admin.html">Unlock it</a>.';
   document.body.prepend(band);
 }
 
@@ -1512,8 +1182,6 @@ function route() {
   if (p === "report.html") mountReportForm();
   if (p === "reports.html") mountReports();
   if (p === "admin.html") mountAdmin();
-  if (p === "faq.html") renderFaq();
-  if (p === "wiki.html") renderWiki();
 }
 
 onAuthStateChanged(auth, async user => {

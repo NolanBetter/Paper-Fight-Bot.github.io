@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing settings — Paper Fight Bot wiki</title>
+<meta name="description" content="Change FightBot's settings in game, with menus.">
+<meta property="og:title" content="Changing settings — Paper Fight Bot wiki">
+<meta property="og:description" content="Change FightBot's settings in game, with menus.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-settings.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Changing settings</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html" class="on" aria-current="page">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Type <code class="cmd">/fb settings</code>. Every setting is there, with what it does.</p>
+<ul><li><strong>Popular settings</strong> has the ones most people change.</li><li>Click to change one. Right-click puts it back.</li><li>It's saved right away.</li></ul>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p><code class="cmd">/fb settings</code> (or <code class="cmd">/fb edit</code>) on its own opens <strong>every setting in <code class="cmd">config.yml</code> as screens</strong>. Since 6.4.4 the first screen is laid out so a new server owner isn't faced with everything at once:</p>
+<ul><li><strong>Popular settings</strong> comes first: the 23 settings most people change, on one screen. Difficulty (6.5.0), personality (6.5.1), health, damage, pearls, shields, maces, crystals, carts, drops, hardcore, skins, names, march width, bridging, whether a busy bot has to be stopped first, how many bots players see, staff notices, what a bot does after a replay, keeping bots over a restart, and (6.4.8) idle glancing about, where marchers look, and mining.</li><li><strong>Every bot's switches</strong> and <strong>One bot's settings</strong> sit beside it (below).</li><li><strong>The twelve groups</strong> the config is in are underneath, for everything else: Fighting; Weapons and PvP styles; Orders and groups; Marching and formations; Walking, building and mining; Roaming and patrolling; Who the bots are; Bots that join, and the Player Cannon; Filming; Voice and AI; Performance; The server (6.4.8: there were eight, and building was hidden under marching). Each one opens its sections, and each section its settings, with what each one does, what it is now and its default. A setting you've changed is yellow.</li><li><strong>Quick actions</strong> and the <strong>Web editor</strong> are along the bottom.</li><li><strong>Every setting says what it does (6.4.5).</strong> A choice lists each option with what it means, the one it's on marked in yellow: <code class="cmd">building.only-own-blocks</code> shows what kit, true and false each do. Settings whose key says little have a plain name, like "Build only with blocks it carries" or "Bridge across gaps". The web editor shows the same.</li><li><strong>Click a setting to change it.</strong> A switch flips, a choice moves on to the next (shift-click: the one before), and anything else you type: a number, a name, a list (commas between), a key. <strong>Right-click</strong> puts it back to its default. A secret such as <code class="cmd">identity.skin-api-key</code> is never shown; shift-right-click clears it. (The AI key is only ever set in <code class="cmd">config.yml</code>, from 6.6.0.)</li><li><strong>Typing it:</strong> on 1.21.7 and newer a <strong>dialog box</strong> opens, with what the setting does, a box to type in, and Save and Cancel. On older versions a <strong>sign</strong> goes up over your head (nobody else sees it, and the block goes back afterwards): a number goes on the first line, and longer text, like a list or a command, can run across all four. Something too long for a sign, like a key, says to use <code class="cmd">/fb web</code> or <code class="cmd">config.yml</code> instead. Nothing is typed in chat any more.</li><li><strong>It's saved at once:</strong> written into <code class="cmd">config.yml</code> with its comments kept, and the config is read again, as <code class="cmd">/fb reload</code> would. Health, speed and damage only apply to bots spawned after. Staff are told what was changed, and by whom.</li><li><strong>Every bot's switches:</strong> the same switches as in a bot's own menu (pearls, shield, mace, hardcore...), for every bot at once. <code class="cmd">/fb settings global</code> goes straight there. A bot whose switch you changed in its own menu keeps its own, and the screen says how many have. <strong>Every bot's difficulty</strong> (6.5.0) is there too: it changes the server's level, and shift-click puts every bot on it.</li><li><strong>One bot's settings:</strong> pick a bot, for its own menu (below).</li><li>Changing anything needs the <code class="cmd">fightbot.settings</code> permission (ops have it). Without it, <code class="cmd">/fb settings</code> opens the bots to pick from, as before.</li><li><strong>Turning the screens off (6.6.0).</strong> In <code class="cmd">config.yml</code>, <code class="cmd">in-game-editor.enabled: false</code> turns these screens off, <code class="cmd">in-game-editor.bot-settings: false</code> turns off every bot's own settings menu and switches, and <code class="cmd">in-game-editor.settings.&lt;group&gt;: false</code> locks one of the twelve groups, so it can be looked at but not changed. Who can use which command is still up to permissions (LuckPerms).</li><li><strong>Settings only <code class="cmd">config.yml</code> can change (6.6.0):</strong> who may use the screens and the web editor (<code class="cmd">in-game-editor.<em></code>, <code class="cmd">web.</em></code>), extensions (<code class="cmd">extensions.<em></code>), the AI key and where AI requests go (<code class="cmd">ai.api-key</code>, <code class="cmd">ai.base-url</code>), and the network link (<code class="cmd">network.</em></code>). Neither the screens nor the web editor can change these, so whoever has the server's files decides.</li></ul>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-emotes-and-models.html"><small>Previous</small>Emotes and player models</a><a class="next" href="wiki-web-editor.html"><small>Next</small>Changing settings in your browser</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

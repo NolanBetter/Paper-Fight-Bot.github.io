@@ -38,9 +38,9 @@ offers on Identity Platform, and that is the paid tier.
 
 Read `firestore.rules` if you want to know exactly what it allows. The summary:
 
-- The FAQ and wiki are readable by anyone, writable only by the owner.
+- The site lock is readable by anyone, and only the owner can change it.
 - Signed in people can file reports and reply on their own.
-- Only the owner can read every report, change a status, or edit pages.
+- Only the owner can read every report, change a status, or lock the site.
 - **Nobody can make themselves the owner.** The rules require your role to stay
   exactly as it was on every update, so the only way in is step 3.
 
@@ -57,12 +57,13 @@ This is the one manual step, and it is deliberately manual.
    id. Open it.
 5. Find the **role** field. It says `user`. Click it, change it to `owner`,
    and save.
-6. Reload the site. The bar now shows **Admin**, with Reports, Approvals and Edit pages.
+6. Reload the site. The bar now shows **Admin**, with Reports, Approvals and Lock the site.
 
 From then on:
 
 - **Reports** shows every report from everyone, not just yours.
-- **Edit** lets you rewrite the FAQ and wiki.
+- **Approvals** shows what people changed and sent back.
+- **Lock the site** hides the site from everyone but you while it's being changed.
 
 To make someone else staff, change their role the same way. To take it away,
 set it back to `user`.
@@ -193,29 +194,6 @@ those things on their own copy. When they send it back the report goes to
 The rules let a reporter change only the fields you might ask them for. They
 cannot rewrite what they originally said went wrong, or move a report to
 somebody else.
-
-### Editing the FAQ and wiki
-
-**Edit** gives you a list of entries with Edit, Delete and up/down arrows on
-each, and an Add button underneath. Every change saves as you make it.
-
-**FAQ** entries are a question and an answer. Headings are switched off inside
-an answer, because the question is already the heading.
-
-**Wiki** entries are a section title and its text. Headings are on, so `#`
-gives you sub headings inside a section, and each section title becomes its own
-button in the sidebar. The order you put them in is the order they appear.
-
-Markdown in both: `**bold**`, `*italic*`, `` `code` ``, fenced code blocks,
-links, images, bullet and numbered lists, tables, `> quotes` and `---` rules.
-
-**Delete everything on a page and the built in text comes back**, so you can
-experiment without losing anything.
-
-Stored in **content/faq** as an `items` array, and **content/wiki** as a
-`sections` array. If you had already saved a page with the older single box,
-it is brought in as one entry the first time you open the editor, so nothing
-you wrote is lost.
 
 ### Minecraft names
 

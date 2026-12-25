@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking to bots (AI) — Paper Fight Bot wiki</title>
+<meta name="description" content="Talk to a bot with your voice and it answers.">
+<meta property="og:title" content="Talking to bots (AI) — Paper Fight Bot wiki">
+<meta property="og:description" content="Talk to a bot with your voice and it answers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-ai.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Talking to bots (AI)</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html" class="on" aria-current="page">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>Bots can listen to you and answer out loud. You need Simple Voice Chat and an AI key.</p>
+<ol><li>Make a key at <strong>console.groq.com</strong>.</li><li>In <code class="cmd">config.yml</code>, set <code class="cmd">ai.enabled</code> to <code class="cmd">true</code> and paste your key in <code class="cmd">ai.api-key</code>. <strong>Never show anyone your key.</strong></li><li>Type <code class="cmd">/fb reload</code>.</li><li>Stand close to a bot, look at it and say hi!</li></ol>
+<p>The <a href="ai.html" rel="noopener">AI setup guide</a> shows every step.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Talk to a bot in Simple Voice Chat and it answers out loud, in its own voice. Out of the box it answers greetings and short questions in a word or two ("Hi", "Good"), then gets back to fighting. Give it <strong>lore</strong> and longer answers (6.5.2) and it knows your server's story and its own past, and holds a real conversation. It uses your own key with an AI company: <strong>Groq</strong> (the default - it has a free plan), <strong>Google Gemini</strong> or <strong>OpenAI</strong>. A ChatGPT Plus or Claude Pro plan doesn't come with a key: a company's API is paid for separately, on its developer site.</p>
+<p><strong>Setting it up (Groq):</strong></p>
+<ol><li>Make a key at <strong>console.groq.com</strong> (API Keys &gt; Create API Key).</li><li>In <code class="cmd">config.yml</code>: <code class="cmd">ai.enabled: true</code>, <code class="cmd">ai.provider: groq</code>, and the key in <code class="cmd">ai.api-key</code>. The key only goes in <code class="cmd">config.yml</code>: neither editor can set or see it (6.6.0). The other settings can be changed in the web editor too.</li><li><code class="cmd">/fb reload</code>, then <code class="cmd">/fb ai</code>: it should say <strong>listening</strong>.</li></ol>
+<p><strong>Talking to a bot:</strong> stand within 8 blocks (<code class="cmd">ai.range</code>), look at it and say something. Only bots that talk in voice chat answer (<code class="cmd">/fb vc presence &lt;bot&gt; talks</code>). With CPM on the server, bots stay quiet and don't answer (see <a href="wiki-emotes-and-models.html#player-models" rel="noopener">Player models</a>). The first time a player is near one, they're told that what they say to it goes to the AI company. Nothing else they say is used. A bot remembers the last few things said in a chat (<code class="cmd">ai.memory</code>), so it can follow a conversation; after <code class="cmd">ai.chat-again-minutes</code> a new chat starts fresh. Asked whether it's a bot or an AI, it says yes, in its own way.</p>
+<p><strong><code class="cmd">/fb ai ask &lt;bot&gt; &lt;words&gt;</code></strong> (6.5.2) tries a bot by typing instead of talking - handy for testing lore without a microphone. It answers in chat, and out loud too if it can.</p>
+<h2 id="ai-lore">AI lore</h2>
+<p>What bots know goes in <code class="cmd">plugins/FightBot/ai-lore/</code> (6.5.2), as plain text, as long as you like. Bots use a change straight away: there's nothing to reload.</p>
+<div class="tw"><table class="two"><thead><tr><th>File</th><th>Who knows it</th></tr></thead><tbody><tr><td><code class="cmd">server.txt</code></td><td>Every bot: your server, its world, its story so far.</td></tr><tr><td><code class="cmd">groups/&lt;group&gt;.txt</code></td><td>Every bot in that group: its side, its plans, its enemies.</td></tr><tr><td><code class="cmd">bots/&lt;name&gt;.txt</code></td><td>One bot, by name: who it is, how it acts, what it remembers. A bot spawned with that name knows it straight away.</td></tr></tbody></table></div>
+<p><code class="cmd">.md</code> files work too. A file can start with settings, one a line, then the lore:</p>
+<pre>voice: troy
+personality: grumpy
+length: medium
+---
+Bob123 is the miller of the river village. The raiders burned his mill last week
+and stole his diamond sword. He remembers every one of their faces...</pre>
+<p>A bot's own file wins over its group's. <strong><code class="cmd">/fb ai lore &lt;bot&gt;</code></strong> shows what a bot knows. The web editor's <strong>AI lore</strong> tab writes, uploads and edits these files, and the <a href="tools.html#lore" rel="noopener">AI lore maker</a> on the Tools page turns one long document into a file for each bot, group and the server.</p>
+<p>All of a bot's lore goes to the AI company with every answer, so long lore costs more, and free plans run out sooner. <code class="cmd">ai.lore-limit</code> (16,000 characters) caps how much goes: a bot's own lore first, then its group's, then the server's.</p>
+<h2 id="voices-personalities-and-answer-length">Voices, personalities and answer length</h2>
+<p>Every bot has its own <strong>voice</strong> and <strong>personality</strong> (6.5.2), picked from its name, so different bots sound and talk differently and a bot always keeps its own. They're kept by name: a bot removed and spawned again with the same name sounds and talks the same (<code class="cmd">ai-lore/voices.yml</code> holds the ones changed by hand). A renamed bot keeps its own. Nothing else about a bot is kept this way.</p>
+<ul><li><strong>Personalities:</strong> friendly, cocky, chill, shy, grumpy, funny, tryhard, polite, hyper, mysterious and sarcastic, or <code class="cmd">none</code> (only its lore says how it talks). With Groq and OpenAI the bot says it in that tone of voice too.</li><li><strong>Voices:</strong> Groq has autumn, diana, hannah, austin, daniel and troy; OpenAI has 13 (alloy, ash, nova, onyx and more); Gemini 30 (Kore, Puck, Zephyr and more).</li><li><strong>Answer length:</strong> <code class="cmd">short</code> (a few words: <code class="cmd">ai.words</code>), <code class="cmd">medium</code> (a sentence or two) or <code class="cmd">long</code> (as long as the answer needs; <code class="cmd">ai.long-limit</code> caps it). Long answers are said in pieces: Groq's talking model takes 200 characters a go, so one long answer can use several of its free plan's requests.</li></ul>
+<div class="tw"><table class="two"><thead><tr><th>Command or button</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb ai voice &lt;bots&gt; [voice|random|default]</code></td><td>A bot's voice. No voice: lists them. <code class="cmd">default</code>: back to its own.</td></tr><tr><td><code class="cmd">/fb ai personality &lt;bots&gt; [personality|random|default]</code></td><td>How a bot talks.</td></tr><tr><td><code class="cmd">/fb ai length &lt;bots&gt; [short|medium|long|default]</code></td><td>How long its answers are.</td></tr><tr><td><strong>AI voice and personality</strong> in a bot's menu</td><td>The note block: click to change its voice, personality and answer length.</td></tr><tr><td>The web editor's <strong>AI lore</strong> tab</td><td>The same, for every bot at once.</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">ai.enabled</code></td><td><code class="cmd">false</code></td><td>AI chat at all.</td></tr><tr><td><code class="cmd">ai.provider</code></td><td><code class="cmd">groq</code></td><td><code class="cmd">groq</code>, <code class="cmd">gemini</code> or <code class="cmd">openai</code>.</td></tr><tr><td><code class="cmd">ai.api-key</code></td><td></td><td>Your key from that company. Only set in <code class="cmd">config.yml</code>, and never shown in either editor.</td></tr><tr><td><code class="cmd">ai.length</code></td><td><code class="cmd">short</code></td><td>How long answers are: <code class="cmd">short</code>, <code class="cmd">medium</code> or <code class="cmd">long</code> (6.5.2).</td></tr><tr><td><code class="cmd">ai.words</code></td><td><code class="cmd">3</code></td><td>Short answers: the most words (1-12).</td></tr><tr><td><code class="cmd">ai.long-limit</code></td><td><code class="cmd">0</code></td><td>Long answers: the most characters (<code class="cmd">0</code>: no limit).</td></tr><tr><td><code class="cmd">ai.memory</code></td><td><code class="cmd">6</code></td><td>How much of a chat a bot remembers (0-20).</td></tr><tr><td><code class="cmd">ai.lore-limit</code></td><td><code class="cmd">16000</code></td><td>The most lore sent with each answer, in characters (<code class="cmd">0</code>: no limit).</td></tr><tr><td><code class="cmd">ai.voice</code></td><td>blank</td><td>Blank: each bot its own voice. A voice's name: every bot uses it.</td></tr><tr><td><code class="cmd">ai.voices</code></td><td>blank</td><td>The voices bots get their own from (blank: all the company has).</td></tr><tr><td><code class="cmd">ai.personality</code></td><td>blank</td><td>Blank: each bot its own. One of the personalities: every bot.</td></tr><tr><td><code class="cmd">ai.model</code>, <code class="cmd">ai.listen-model</code>, <code class="cmd">ai.speak-model</code></td><td>blank</td><td>Blank: FightBot's defaults. Groq: <code class="cmd">openai/gpt-oss-20b</code> thinks, <code class="cmd">whisper-large-v3-turbo</code> listens, <code class="cmd">canopylabs/orpheus-v1-english</code> talks.</td></tr><tr><td><code class="cmd">ai.range</code></td><td><code class="cmd">8</code></td><td>How close you stand, facing the bot (2-32 blocks).</td></tr><tr><td><code class="cmd">ai.replies</code></td><td><code class="cmd">0</code></td><td>Answers per chat. <code class="cmd">0</code>: no limit.</td></tr><tr><td><code class="cmd">ai.limited-replies</code></td><td><code class="cmd">2</code></td><td>For players with <code class="cmd">fightbot.ai.limited</code> (see <a href="wiki-other-plugins.html#luckperms" rel="noopener">LuckPerms</a>).</td></tr><tr><td><code class="cmd">ai.chat-again-minutes</code></td><td><code class="cmd">5</code></td><td>After this long, a new chat starts, and what was said is forgotten.</td></tr><tr><td><code class="cmd">ai.max-per-hour</code></td><td><code class="cmd">120</code></td><td>Answers a server gives an hour at most (<code class="cmd">0</code>: no limit).</td></tr></tbody></table></div>
+<p>When the key hits its limit, bots just stop answering and fight; FightBot pauses and tries again later. <strong><code class="cmd">/fb ai</code></strong> shows whether it's listening, how long answers are, how much lore there is, which bots can answer, the last thing it heard and the last answer. <strong><code class="cmd">/fb ai watch</code></strong> shows each step live in your chat while you test - <em>hearing you</em>, what the AI heard, what the bot says, or why nothing happened. With debug on, every step goes in the debug log too.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-voice-chat.html"><small>Previous</small>Voice chat</a><a class="next" href="wiki-emotes-and-models.html"><small>Next</small>Emotes and player models</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

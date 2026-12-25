@@ -115,6 +115,7 @@ section{padding:var(--gap) 0}
 :focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-9999px;top:0;padding:12px 18px;background:var(--blood);color:#fff;z-index:99;border-radius:var(--r-md)}
 .skip:focus{left:12px;top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- the glass itself ----------
    One recipe, used by every panel: a sheet that is a touch lighter at the
@@ -416,6 +417,91 @@ tr:last-child td{border-bottom:0}
   box-shadow:inset 3px 0 0 var(--ember),inset 0 1px 0 var(--edge-hi),var(--lift)}
 .note b{color:var(--text);font-weight:700}
 .note.gold{box-shadow:inset 3px 0 0 var(--gold),inset 0 1px 0 var(--edge-hi),var(--lift)}
+
+/* ---------- the wiki's own pages (6.6.3) ----------
+   Both versions of a topic are in its page. wiki.js puts data-wiki on <html>
+   before anything is drawn; without scripts there's no attribute, and both show. */
+html[data-wiki="simple"] .lv-a,html[data-wiki="simple"] .adv-only,
+html[data-wiki="advanced"] .lv-s,html[data-wiki="advanced"] .only-simple{display:none}
+html:not([data-wiki]) .wiki-tools,html:not([data-wiki]) .wiki-more{display:none}
+html:not([data-wiki]) .lv-s + .lv-a{margin-top:48px;border-top:1px solid var(--hair);padding-top:36px}
+
+.wiki-head{padding-bottom:0}
+.wiki-back{margin:0 0 8px;font-size:16px}
+.wiki-back a{color:var(--text-2)}
+.wiki-back a:hover{color:var(--text)}
+.wiki-tools{display:flex;gap:12px;align-items:stretch;margin:0 0 18px;position:relative;z-index:5}
+.wiki-find{flex:1;position:relative;min-width:0}
+.wiki-find input{width:100%;height:52px;border-radius:var(--r-md);border:1px solid var(--edge);background:var(--well);
+  color:var(--text);font:inherit;font-size:17.5px;padding:0 18px}
+.wiki-find input::placeholder{color:var(--text-3)}
+.wiki-hits{position:absolute;left:0;right:0;top:60px;max-height:min(480px,64vh);overflow-y:auto;overscroll-behavior:contain;
+  background:#17131d;border:1px solid var(--edge-hi);border-radius:var(--r-md);padding:8px;box-shadow:0 26px 60px -18px #000}
+.wiki-hits a{display:block;padding:11px 13px;border-radius:var(--r-sm);text-decoration:none}
+.wiki-hits a:hover,.wiki-hits a.on{background:rgba(255,255,255,.08)}
+.wiki-hits b{display:block;color:var(--text);line-height:1.4;overflow-wrap:anywhere}
+.wiki-hits b i{font-style:normal;font-weight:500;font-size:14px;color:var(--gold);margin-left:9px;white-space:nowrap}
+.wiki-hits span{display:block;color:var(--text-2);font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.wiki-hits mark{background:rgba(255,90,71,.3);color:inherit;border-radius:3px}
+.wiki-hits .none{margin:0;padding:12px 13px;color:var(--text-2)}
+.wiki-level{display:flex;padding:5px;border-radius:var(--r-md);border:1px solid var(--edge);background:var(--well);height:52px}
+.wiki-level button{font:inherit;font-size:16.5px;font-weight:500;color:var(--text-2);background:none;border:0;border-radius:var(--r-sm);
+  padding:0 18px;cursor:pointer;transition:background .15s,color .15s}
+.wiki-level button:hover{color:var(--text)}
+.wiki-level button[aria-pressed="true"]{background:var(--blood);color:#fff}
+.linkish{font:inherit;color:var(--text);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;
+  text-decoration-color:var(--ember);text-underline-offset:4px}
+.wiki-more{margin:34px 0 0;color:var(--text-2)}
+.wiki-group{font-size:15px;font-weight:700;color:var(--text-3);padding:16px 13px 5px}
+.wiki-group:first-child{padding-top:6px}
+.wiki-toc{columns:2;column-gap:28px;margin:0 0 34px;padding:16px 20px 18px;border-radius:var(--r-md);background:rgba(0,0,0,.22)}
+.wiki-toc b{display:block;column-span:all;margin:0 0 6px}
+.wiki-toc a{display:block;padding:4px 0;color:var(--text-2);text-decoration:none;break-inside:avoid;line-height:1.45}
+.wiki-toc a:hover{color:var(--text);text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:4px}
+.wiki-step{display:flex;justify-content:space-between;gap:16px;margin:44px 0 0;padding-top:22px;border-top:1px solid var(--hair)}
+.wiki-step a{text-decoration:none;color:var(--text);font-weight:500;line-height:1.4}
+.wiki-step a:hover{text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:4px}
+.wiki-step small{display:block;color:var(--text-3);font-size:15px;font-weight:400}
+.wiki-step .next{text-align:right;margin-left:auto}
+.wiki-list{padding-top:22px}
+.wiki-set{padding:0;margin:0 0 38px}
+.wiki-set h2{font-size:clamp(24px,3.4vw,30px);margin:0 0 6px}
+.wiki-set ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.wiki-set li{border-bottom:1px solid var(--hair)}
+.wiki-set li a{display:block;padding:14px 0 15px;text-decoration:none}
+.wiki-set li b{display:block;font-size:18.5px}
+.wiki-set li a:hover b{text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:4px}
+.wiki-set li span{display:block;color:var(--text-2);font-size:16.5px;line-height:1.5}
+.code-file{margin:0 0 8px;border:1px solid var(--hair);border-radius:var(--r-sm);background:rgba(0,0,0,.2)}
+.code-file summary{cursor:pointer;padding:11px 16px;font-family:var(--mono);font-size:16px;color:var(--text)}
+.code-file summary::marker{color:var(--ember)}
+.code-file pre{margin:0;border:0;border-radius:0 0 var(--r-sm) var(--r-sm);max-height:70vh;overflow:auto;box-shadow:none;font-size:14.5px;line-height:1.6}
+.wiki-settings td:first-child code,.wiki-settings td:nth-child(2) code{white-space:normal;overflow-wrap:anywhere}
+.wiki-settings table{table-layout:fixed}
+.wiki-settings th:nth-child(1){width:31%}
+.wiki-settings th:nth-child(2){width:21%}
+.wiki-settings tr{scroll-margin-top:110px}
+.wiki-settings tr.found td{background:rgba(232,184,90,.13)}
+@media(max-width:860px){
+  .wiki-nav[data-pages] .wiki-group{display:none}
+  .wiki-set ul{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .wiki-tools{flex-direction:column}
+  .wiki-level button{flex:1}
+  .wiki-toc{columns:1}
+  /* a setting's name, default and text one under the other: three narrow columns can't be read */
+  .wiki-settings table,.wiki-settings tbody{display:block}
+  .wiki-settings thead{display:none}
+  .wiki-settings tr{display:block;padding:14px 0;border-bottom:1px solid var(--hair)}
+  .wiki-settings td{display:block;border:0;padding:3px 4px}
+  .wiki-body table.two,.wiki-body .two tbody{display:block}
+  .wiki-body .two thead{display:none}
+  .wiki-body .two tr{display:block;padding:12px 0;border-bottom:1px solid var(--hair)}
+  .wiki-body .two tr:last-child{border-bottom:0}
+  .wiki-body .two td{display:block;border:0;padding:2px 2px}
+  .wiki-body .two td code{white-space:normal;overflow-wrap:anywhere}
+}
 
 /* ---------- wiki notice ---------- */
 .banner{border-radius:var(--r-md);padding:18px 22px;margin:0 0 26px;color:#efe3c2;font-size:16.5px;line-height:1.7;

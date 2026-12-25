@@ -1,7 +1,7 @@
 /* Paper Fight Bot. Change CONFIG and every page follows. */
 
 const CONFIG = {
-  version:  "6.5.2",       // what the pages say until Modrinth answers (see liveFromModrinth)
+  version:  "6.6.3",       // what the pages say until Modrinth answers (see liveFromModrinth)
   downloads: "9.9K",
   minecraft: "1.20.5+",
   modrinth: "https://modrinth.com/plugin/paper-fight-bot",
@@ -177,14 +177,14 @@ function liveFromModrinth() {
   }).catch(() => {});
 }
 
-/* On the wiki, mark the section you are reading in the list down the side,
+/* On the long pages (the rules, the extension guide), mark the section you are
+   reading in the list down the side,
    and keep it in view as you go. The list is long enough to scroll on its
    own now, so without this you lose your place in it.
 
-   Everything is looked up fresh each time, because the list and the sections
-   are redrawn when the page's text comes down from Firebase. */
+   The wiki's list is of pages instead (assets/wiki.js looks after that one). */
 function wikiFollow() {
-  if (!document.querySelector(".wiki-nav")) return;
+  if (!document.querySelector(".wiki-nav:not([data-pages])")) return;
 
   let waiting = false;
   const mark = () => {
@@ -224,7 +224,7 @@ function wikiFollow() {
   const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(mark); } };
   addEventListener("scroll", soon, { passive: true });
   addEventListener("resize", soon, { passive: true });
-  // the wiki's own text arrives a moment later
+  // once the fonts are in and everything has settled
   setTimeout(mark, 300);
   setTimeout(mark, 1500);
   mark();

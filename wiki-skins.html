@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skins — Paper Fight Bot wiki</title>
+<meta name="description" content="Give bots any skin, from a player's name or a file.">
+<meta property="og:title" content="Skins — Paper Fight Bot wiki">
+<meta property="og:description" content="Give bots any skin, from a player's name or a file.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-skins.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Skins</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html" class="on" aria-current="page">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<p>You don't have to do anything: bots wear random skins that come with FightBot.</p>
+<p><strong>Your own skins:</strong> put the skin pictures (<code class="cmd">.png</code>) in <code class="cmd">plugins/FightBot/skins/</code>, set <code class="cmd">identity.skin-source</code> to <code class="cmd">folder</code> in <code class="cmd">/fb settings</code>, then type <code class="cmd">/fb reload</code>.</p>
+<p><strong>Skins for one team:</strong> put them in <code class="cmd">plugins/FightBot/skins/groups/&lt;group name&gt;/</code>.</p>
+<p><code class="cmd">/fb skins</code> shows if they're working.</p>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<nav class="wiki-toc" aria-label="On this page"><b>On this page</b><a href="#about-signing-the-wait-messages">About signing (the "wait" messages)</a><a href="#names-with-their-own-skins">Names with their own skins</a><a href="#a-name-you-type">A name you type</a><a href="#capes">Capes</a></nav>
+<p>Choose where skins come from with <code class="cmd">identity.skin-source</code> in <code class="cmd">config.yml</code>, then run <code class="cmd">/fb reload</code>:</p>
+<div class="tw"><table class="two"><thead><tr><th>Setting</th><th>What bots wear</th></tr></thead><tbody><tr><td><code class="cmd">random</code></td><td><strong>The default.</strong> FightBot's own skins: about 970 that come in the jar already signed (ready at once, nothing to download), a few looked up from Mojang, and real names with their own skins that it finds by itself. There's nothing else to do. See <a href="#names-with-their-own-skins" rel="noopener">Names with their own skins</a>.</td></tr><tr><td><code class="cmd">folder</code></td><td>Your own skin images. Put skin <code class="cmd">.png</code> files (64×64, or old-style 64×32) in <code class="cmd">plugins/FightBot/skins/</code>.</td></tr><tr><td><code class="cmd">mojang</code></td><td>The skins of real accounts. List their usernames under <code class="cmd">identity.skin-names</code>.</td></tr><tr><td><code class="cmd">none</code></td><td>Plain Steve and Alex.</td></tr></tbody></table></div>
+<p><code class="cmd">random</code> is the default from 6.0.1. A config still on <code class="cmd">none</code>, the old default, is switched to <code class="cmd">random</code> once when it updates. Set it back to <code class="cmd">none</code> and it stays.</p>
+<p><strong>Type <code class="cmd">/fb skins</code> in game at any time.</strong> It shows your current setting, how many skins are ready, what's still in progress, and anything that went wrong.</p>
+<p><strong>Skins for a group:</strong> a group can have skins of its own, in <code class="cmd">plugins/FightBot/skins/groups/&lt;group&gt;/</code>. See <a href="wiki-groups.html#group-skins" rel="noopener">Group skins</a>.</p>
+<p>Skins work the same on both builds. On Spigot and CraftBukkit, the bot heads in the menus show each bot's skin too.</p>
+<h2 id="about-signing-the-wait-messages">About signing (the "wait" messages)</h2>
+<p>Minecraft only shows a skin that Mojang has signed. In <code class="cmd">folder</code> mode, FightBot sends each image to a free signing service (MineSkin) the first time it sees it. It keeps the result, so each image is only ever signed once.</p>
+<p>The free service takes a few images at a time. <strong>When the console says the service asked FightBot to wait, that's normal.</strong> Nothing is broken and there's nothing to do. FightBot waits for as long as it's asked, then carries on by itself until every image is signed, with a line like <code class="cmd">Signed skin 4 of 12</code> for each one. If the service stays busy for a very long time, FightBot takes a break and signs the rest on the next restart or <code class="cmd">/fb reload</code>.</p>
+<ul><li>Until the first image is signed, new bots look like Steve or Alex. After that, each new bot wears one of the images signed so far.</li><li>A bot keeps the skin it spawned with. One that comes back after a restart gets a new skin if its old one isn't from the current <code class="cmd">skin-source</code>.</li><li>Want it faster? Get a free API key at <a href="https://mineskin.org" rel="noopener">mineskin.org</a> and put it in <code class="cmd">identity.skin-api-key</code>.</li><li>If an image can't be signed, FightBot names it and says why. The usual reason is that it isn't a real 64×64 skin. Fix or remove the image, then <code class="cmd">/fb reload</code>.</li><li>Added images while the server is running? Run <code class="cmd">/fb reload</code>.</li></ul>
+<p>Already have signed skin data? Save it as a small <code class="cmd">.yml</code> file in the skins folder, with a <code class="cmd">value:</code> line and a <code class="cmd">signature:</code> line. The <code class="cmd">README.txt</code> in that folder explains how.</p>
+<h2 id="names-with-their-own-skins">Names with their own skins</h2>
+<p>With <code class="cmd">skin-source: random</code>, FightBot finds more skins by itself. <strong>While nobody is on your server</strong> (bots don't count), every 10 seconds it:</p>
+<ol><li>Makes up a few names, the same way it makes up bot names (<code class="cmd">jake2011</code>, <code class="cmd">SleepyPanda</code>...).</li><li>Asks Mojang which of them are real accounts, and what they wear.</li><li><strong>No account, no skin, or one of the game's default skins</strong> (Steve, Alex and the other seven)? It skips the name. A skin worn by lots of accounts is skipped too.</li><li><strong>A skin of its own?</strong> It keeps the name and its skin.</li></ol>
+<p>Then, with <code class="cmd">name-source: random</code> (the default), <strong>new bots get those names, each wearing its own skin</strong>. Bots named another way (from <code class="cmd">botnames.yml</code>, or numbered) keep their names and wear one of the skins instead. A name you type yourself is different: see below.</p>
+<ul><li>It keeps at most one name each time, so up to 360 an hour. Fewer when the names it tries have no skin of their own.</li><li>Everything it finds is kept in <code class="cmd">skins/cache/names.txt</code>, so no name is checked twice. Delete the file to start over.</li><li>Until some are found, new bots get a made-up name and one of the built-in skins.</li><li>Names found by 5.20.3 and older came from the old Minecraft-themed made-up names (<code class="cmd">BlockBuddy22</code>, <code class="cmd">CreeperKidYT</code>). Bots don't get those names any more, but their skins are still worn. They don't count towards <code class="cmd">max</code>, and they make room for new ones once it's reached.</li><li><strong>The console says when it finds some:</strong> the first one straight away, then one line every 10 minutes at most (<em>"Found 8 more names with their own skin (42 in all)."</em>).</li><li><code class="cmd">/fb skins</code> shows how many it has found, how many are new since the server started, and what it's doing. If it's waiting for players to leave, it says who's on.</li><li>These are real people's names and skins. If the real owner joins your server, the bot steps aside, the same as with any other name.</li><li>Rather not see a certain skin? Add it to <code class="cmd">identity.skip-skins</code>: the long code at the end of its <code class="cmd">textures.minecraft.net</code> address, or the whole address.</li><li><strong><code class="cmd">/fb skins names</code></strong> lists every name it found, with a click-to-copy button (Paper build), and saves them all to <code class="cmd">skins/found-names.txt</code>.</li></ul>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">identity.find-skins.enabled</code></td><td><code class="cmd">true</code></td><td>Finding more skins.</td></tr><tr><td><code class="cmd">identity.find-skins.every-seconds</code></td><td><code class="cmd">10</code></td><td>How often it looks (5 to 3600).</td></tr><tr><td><code class="cmd">identity.find-skins.only-when-empty</code></td><td><code class="cmd">true</code></td><td>Only while nobody's on. <code class="cmd">false</code>: it keeps looking while players are on too.</td></tr><tr><td><code class="cmd">identity.find-skins.max</code></td><td><code class="cmd">5000</code></td><td>It stops once it has found this many (up to 50000).</td></tr></tbody></table></div>
+<p><code class="cmd">skin-source: name</code> from 5.18.0 is now part of <code class="cmd">random</code>. An old config is switched over by itself, and the names it found are kept.</p>
+<h2 id="a-name-you-type">A name you type</h2>
+<p><code class="cmd">/fb spawn --name Dream</code> (or <code class="cmd">/fb save 1 --name Dream</code>): when the name you type is a real Minecraft account, the bot wears <strong>that account's skin</strong>, and its cape if it has one. Spawn a bot with your own name from an alt account and it looks just like you. This is <code class="cmd">identity.skin-from-name</code>, on at first, and it works with any <code class="cmd">skin-source</code> except <code class="cmd">none</code>.</p>
+<ul><li>The first time, FightBot asks Mojang, which takes a second or so (never more than 4; after that the bot spawns with a skin as usual). The skin is then kept in <code class="cmd">skins/cache/</code>, so the next bot with that name is instant.</li><li><strong>Scripts don't wait.</strong> From the console, a command block or another plugin, the bot spawns straight away (so <code class="cmd">/fb spawn --name Guard1</code> followed by <code class="cmd">/fb kit Guard1 mace</code> keeps working), and the skin is looked up behind it: the next <code class="cmd">Guard1</code> wears it. Only a player typing the command waits for the skin.</li><li>A name with no account behind it gets a skin like any other bot, and isn't asked about again for half an hour.</li><li>Random names (<code class="cmd">--random</code>, a number) are left to <code class="cmd">skin-source</code>.</li><li><code class="cmd">identity.protect-real-names</code> still refuses the name of someone who has played on your server.</li><li>Some people would rather not see their name and skin on a bot: <code class="cmd">identity.skin-from-name: false</code> turns it off, and typed names get a skin like any other bot.</li></ul>
+<h2 id="capes">Capes</h2>
+<p>Minecraft only shows real capes, ones Mojang gave an account, so a cape can't be made from a picture. Bots wear capes that <strong>come with a borrowed skin</strong>: built-in skins, found names (<code class="cmd">random</code>) and <code class="cmd">skin-names</code> accounts (<code class="cmd">mojang</code>) that had a cape on.</p>
+<ul><li><code class="cmd">identity.capes.enabled</code> (<code class="cmd">true</code>): capes at all.</li><li><code class="cmd">identity.capes.chance</code> (<code class="cmd">30</code>): how many bots in 100 wear one, as near as the skins it has allow.</li><li><code class="cmd">/fb skins</code> shows how many found names have a cape.</li></ul>
+<p><code class="cmd">mojang</code> and <code class="cmd">random</code> mode download skins in the background the same way. The first bots after a fresh start may look plain for a moment. Mojang also asks for a short wait sometimes, and that's normal too.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-kits-and-saves.html"><small>Previous</small>Kits and saves</a><a class="next" href="wiki-names.html"><small>Next</small>Names</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

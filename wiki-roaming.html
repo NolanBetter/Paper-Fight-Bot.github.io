@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 6.6.0: what this page may load and run. Anything else - a script someone sneaks into a pack's text, say - is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://api.modrinth.com https://apis.google.com; frame-src https://pfbwebsite-45ce2.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking around and guarding — Paper Fight Bot wiki</title>
+<meta name="description" content="Bots that wander, guard a place or walk a route.">
+<meta property="og:title" content="Walking around and guarding — Paper Fight Bot wiki">
+<meta property="og:description" content="Bots that wander, guard a place or walk a route.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fightmc.xyz/wiki-roaming.html">
+<meta property="og:image" content="https://fightmc.xyz/assets/banner.png">
+<meta name="theme-color" content="#09070d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/wiki.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><span class="p">PAPER </span>FIGHT <b>BOT</b></span></a>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="wiki.html" aria-current="page"><span class="nav-hl" aria-hidden="true"></span>Wiki</a>
+      <a href="commands.html">Commands</a>
+      <a href="faq.html">FAQ</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="updates.html">Updates</a>
+      <a href="compare.html">Compare</a>
+      <a href="extensions.html">Extensions</a>
+      <a href="tools.html">Tools</a>
+      <a href="report.html">Report</a>
+      <a href="download.html" class="nav-dl">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="phead wiki-head">
+  <div class="wrap">
+    <p class="wiki-back"><a href="wiki.html">Wiki</a></p>
+    <h1>Walking around and guarding</h1>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="wiki-tools">
+      <div class="wiki-find">
+        <label class="sr" for="wikiFind">Search the wiki</label>
+        <input id="wikiFind" type="search" placeholder="Search the wiki" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="wikiHits">
+        <div id="wikiHits" class="wiki-hits" role="listbox" aria-label="Search results" hidden></div>
+      </div>
+      <div class="wiki-level" role="group" aria-label="How much detail">
+        <button type="button" data-level="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-level="advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <div class="wiki">
+      <nav class="wiki-nav" data-pages aria-label="Wiki topics">
+          <span class="wiki-group">Start here</span>
+          <a href="wiki-requirements.html">What you need</a>
+          <a href="wiki-quick-start.html">Quick start</a>
+          <a href="wiki-which-command.html">Which command do I use?</a>
+          <span class="wiki-group">Bots</span>
+          <a href="wiki-spawning.html">Adding and removing bots</a>
+          <a href="wiki-bot-menu.html">A bot's own menu</a>
+          <a href="wiki-equipment.html">Giving a bot gear</a>
+          <a href="wiki-kits-and-saves.html">Kits and saves</a>
+          <a href="wiki-skins.html">Skins</a>
+          <a href="wiki-names.html">Names</a>
+          <a href="wiki-kicks-and-bans.html">Kicking and banning bots</a>
+          <span class="wiki-group">Fighting</span>
+          <a href="wiki-fighting.html">Fighting</a>
+          <span class="wiki-group">Teams and armies</span>
+          <a href="wiki-groups.html">Groups (teams)</a>
+          <a href="wiki-allies.html">Allies</a>
+          <a href="wiki-roaming.html" class="on" aria-current="page">Walking around and guarding</a>
+          <span class="wiki-group">Voice and looks</span>
+          <a href="wiki-voice-chat.html">Voice chat</a>
+          <a href="wiki-ai.html">Talking to bots (AI)</a>
+          <a href="wiki-emotes-and-models.html">Emotes and player models</a>
+          <span class="wiki-group">Your server</span>
+          <a href="wiki-settings.html">Changing settings</a>
+          <a href="wiki-web-editor.html">Changing settings in your browser</a>
+          <a href="wiki-extensions.html">Extensions (add-ons)</a>
+          <a href="wiki-other-plugins.html">Using other plugins</a>
+          <a href="wiki-updates.html">Updates</a>
+          <a href="wiki-problems.html">Something's wrong</a>
+          <span class="wiki-group adv-only">Advanced</span>
+          <a href="wiki-config.html" class="adv-only">The config file</a>
+          <a href="wiki-every-setting.html" class="adv-only">Every setting</a>
+          <a href="wiki-networks.html" class="adv-only">Networks: Velocity and BungeeCord</a>
+          <a href="wiki-reloading.html" class="adv-only">Reloading FightBot</a>
+          <a href="wiki-for-developers.html" class="adv-only">For developers</a>
+          <a href="wiki-plugin-api.html" class="adv-only">The plugin API</a>
+          <a href="wiki-making-an-extension.html" class="adv-only">Making an extension</a>
+      </nav>
+
+      <div class="wiki-body" id="wikiBody">
+<div class="lv lv-s">
+<ul><li><strong>Just walk around:</strong> <code class="cmd">/fb roamingfree --all</code></li><li><strong>Follow a path:</strong> <code class="cmd">/fb roamingpointtool park</code>, then walk the path and right-click the emerald at each spot. Then <code class="cmd">/fb roamingstart BotName park</code>.</li><li><strong>Guard a path:</strong> <code class="cmd">/fb patrollingtargetadd park Steve</code>, then <code class="cmd">/fb patrollingstart BotName park</code>. They attack Steve if they see him.</li><li><strong>March behind you:</strong> <code class="cmd">/fb march --all</code></li><li><strong>Stop:</strong> <code class="cmd">/fb stop</code></li></ul>
+<p class="wiki-more">Want the details? <button type="button" class="linkish" data-level="advanced">Show the Advanced version</button></p>
+</div>
+<div class="lv lv-a">
+<p>Bots can walk a <strong>route</strong>, or wander about <strong>freely</strong>, when they aren't fighting. Routes are shared between roaming and patrolling. The route and point commands work with either prefix (<code class="cmd">roaming…</code> or <code class="cmd">patrolling…</code>).</p>
+<p>A route, free roaming, a patrol or a recording? See <a href="wiki-which-command.html#moving-bots-about" rel="noopener">Moving bots about</a>.</p>
+<h2 id="making-a-route">Making a route</h2>
+<ol><li><code class="cmd">/fb roamingroutecreate park</code> makes a route called <code class="cmd">park</code>.</li><li>Stand on each spot and run <code class="cmd">/fb roamingpointset park</code>. Each run adds the next point.</li><li>To move a point to where you're standing, use <code class="cmd">/fb roamingpointset park &lt;number&gt;</code>. To delete one, use <code class="cmd">/fb roamingpointdel park &lt;number&gt;</code>.</li></ol>
+<p><strong>Or make it by walking it:</strong> <code class="cmd">/fb roamingpointtool park</code> makes the route if it's new and lends you four things in your hotbar. Once a route exists, <code class="cmd">/fb pointtool park</code> gives you its tool too (6.4.10: <code class="cmd">/fb pointtool</code> with a name that isn't a route makes a single point instead - see <a href="wiki-spawning.html#points-walking-and-marching-somewhere" rel="noopener">Points</a>).</p>
+<div class="tw"><table class="two"><thead><tr><th>Item</th><th>Right-click</th></tr></thead><tbody><tr><td>Emerald</td><td>A point where you stand.</td></tr><tr><td>Red dye</td><td>Takes the last point back.</td></tr><tr><td>Lime dye</td><td>Done. Your hotbar comes back.</td></tr><tr><td>Barrier</td><td>Cancel. The points you put down this time are taken back too.</td></tr></tbody></table></div>
+<p>While you work, the route is drawn in the air for you only: a spark at each point (the first one blue) and a line on to the next. The tools can't be dropped, moved or placed. Your hotbar also comes back if you leave or die. The point tool and the point commands make the same routes, so you can mix them.</p>
+<p><code class="cmd">/fb roaming</code> or <code class="cmd">/fb patrolling</code> opens the same things as screens.</p>
+<h2 id="roaming">Roaming</h2>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb roamingstart &lt;bot|--all|--group &lt;group&gt;&gt; &lt;route&gt; [loop|back|stop]</code></td><td>Walks the route. At the end it loops, walks back, or stops.</td></tr><tr><td><code class="cmd">/fb roamingfree &lt;bot|--all|--group &lt;group&gt;&gt;</code></td><td>Wanders about near where it is, pausing now and then.</td></tr><tr><td><code class="cmd">/fb roamingfree --group &lt;group&gt; apart</code></td><td>Every bot in the group wanders its own way, in random directions, instead of together as a squad.</td></tr><tr><td><code class="cmd">/fb roamingfree --group &lt;group&gt; together</code></td><td>Together as a squad, even with <code class="cmd">roaming.free-apart: true</code>.</td></tr><tr><td><code class="cmd">/fb roamingstop &lt;bot|--all|--group &lt;group&gt;&gt;</code></td><td>Stops roaming.</td></tr></tbody></table></div>
+<p>A group sent on a route walks it together, as a squad. A group sent free roaming does too, behind a leader, unless you add <code class="cmd">apart</code>. With <code class="cmd">roaming.free-apart: true</code> (6.4.8, off at first), a group sent free roaming always spreads out, each its own way, so you can put every bot in one big group and still have them wander about at random. If a roaming bot is attacked, it fights back, then goes back to its walk.</p>
+<p><strong>Free roaming (6.4.8):</strong> roamers pick spots out in the open that they can walk to in a straight line, so they don't stand walking into walls. If there's no way to the spot they picked, they pick another. A crowd roaming in one place spreads out over more ground (200 bots over about 64 blocks), instead of all bumping into each other in a small circle. A roamer that no player is near enough to see stands about until someone comes (<code class="cmd">performance.unseen-roamers-rest</code>). That costs the server almost nothing.</p>
+<p>Free roamers now and then stop to look at a bit of grass. With Mining on, ones carrying a pickaxe sometimes pull it up. They don't go swimming. In the config:</p>
+<ul><li><code class="cmd">roaming.free-radius</code> sets how far a free roamer strays.</li><li><code class="cmd">pause-min-seconds</code> and <code class="cmd">pause-max-seconds</code> set how long it stands about between strolls.</li><li><code class="cmd">point-pause-seconds</code> sets how long a route walker waits at each point.</li><li><code class="cmd">stop-at-points: false</code> (6.4.4) walks a route straight on through each point, turning as it goes, without stopping or waiting. It reads as someone walking a path rather than going from mark to mark. The end of the route still loops, turns back or stops as you said. 6.4.8: it no longer slows almost to a stop at each point (stop, go, stop, go along points close together). It turns for the next one the moment it gets there.</li></ul>
+<h2 id="patrolling">Patrolling</h2>
+<p>A patrol walks a route and goes after <strong>that route's targets</strong>, and only those. After the fight it goes back to its route. Targets who are gone (logged off, removed, or a group that was deleted or emptied) come off the route once nobody is patrolling it. While a patrol runs, it keeps them, and goes after them again when they're back.</p>
+<div class="tw"><table class="two"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code class="cmd">/fb patrollingtargetadd &lt;route&gt; &lt;player|--bot &lt;bot&gt;|--group &lt;group&gt;|--ally &lt;ally&gt;&gt;</code></td><td>Gives the route's patrols a target. A plain name is a player (6.4.4). An ally is every group in it (6.4.13).</td></tr><tr><td><code class="cmd">/fb patrollingtargetdel &lt;route&gt; &lt;name&gt;</code></td><td>Removes a target.</td></tr><tr><td><code class="cmd">/fb patrollingtargetlist &lt;route&gt;</code></td><td>Who the route's patrols hunt.</td></tr><tr><td><code class="cmd">/fb patrollingstart &lt;bot|--all|--group &lt;group&gt;&gt; &lt;route&gt; [loop|back|stop]</code></td><td>Patrols the route. Started from a group's or a bot's menu on a route that has no targets yet, the route's targets screen opens straight after, so you can pick who they patrol for (6.4.8).</td></tr><tr><td><code class="cmd">/fb patrollingstop &lt;bot|--all|--group &lt;group&gt;&gt;</code></td><td>Stops patrolling.</td></tr></tbody></table></div>
+<p><code class="cmd">patrolling.spot-range</code> sets how close, and in sight, a target has to be before it's spotted. <code class="cmd">patrolling.give-up-seconds</code> sets how long a target can stay out of reach before the patrol goes back to its route.</p>
+</div>
+        <nav class="wiki-step" aria-label="Previous and next topic"><a class="previous" href="wiki-allies.html"><small>Previous</small>Allies</a><a class="next" href="wiki-voice-chat.html"><small>Next</small>Voice chat</a></nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <a href="install.html">Install</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="commands.html">Commands</a>
+    <a href="faq.html">FAQ</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a href="updates.html">Updates</a>
+    <a href="extensions.html">Extensions</a>
+    <a href="tools.html">Tools</a>
+    <a href="download.html">Download</a>
+    <a href="rules.html">Rules</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-modrinth>Modrinth</a>
+    <a href="#" data-discord>Discord</a>
+    <span class="credit">Paper Fight Bot &middot; not an official Minecraft service, not approved by Mojang</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
